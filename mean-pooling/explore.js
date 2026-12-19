@@ -1,16 +1,16 @@
 (() => {
-  const {inputs,evaluate}=window.PoolingExample;
+  const {inputs,evaluate,scenes,sentence}=window.PoolingExample;
   const one=selector=>document.querySelector(selector);
   const many=selector=>[...document.querySelectorAll(selector)];
   const signal=10; // 10 twentieths = 1/2
   const controls=one('[data-mini]');
 
+  const actions = ['knitted the scarf', 'made the hot chocolate', 'read the story', 'sang the carol'];
   function contentFor(row) {
-    const other=row.group.names.filter(n=>n!==row.name);
-    return row.name+(other.length ? ' shares a point with '+list(other)+'.' : ' has a unique point.');
-  }
-  function list(names) {
-    return names.length<2 ? names[0] : names.slice(0,-1).join(', ')+' and '+names.at(-1);
+    const n=row.group.names.length;
+    if(n===1)return 'This sentence has its own point.';
+    if(n===2)return 'Both sentences share this point.';
+    return n+' sentences share this point.';
   }
   if(controls) {
     // A directory link is canonical on Pages. Use the explicit file for a local preview.
@@ -19,16 +19,21 @@
     const toggle=one('.context-switch');
     const total=one('.mini-total');
     const caption=one('.mini-status');
-    let active=false, chosen='AAB';
+    const displayPair = many('.vignette > span');
+    let active=false, chosen=inputs[0];
     const globe=new MeanSphere(controls.querySelector('.orbit'),name=>{
       chosen=name;
+      const index=scenes.indexOf(sentence(name).scene);
+      displayPair.forEach((el,i)=>el.textContent=inputs[2*index+i]);
+      one('.feature .vignette+p').textContent='Can a single average tell us who '+actions[index]+'?';
       render(false);
     });
     function render(animate) {
       const state=evaluate(active?signal:0,0);
       toggle.setAttribute('aria-checked',String(active));
-      total.textContent='8 sequences · '+state.groups.length+' directions';
-      caption.textContent='Illustration · '+contentFor(state.rows[inputs.indexOf(chosen)]);
+      total.textContent='8 sentences · '+state.groups.length+' directions';
+      caption.textContent=active ? chosen+' Each sentence has its own point.' :
+        'Both '+sentence(chosen).scene.label.toLowerCase()+' sentences share a point.';
       globe.set(state,chosen,animate);
     }
     toggle.addEventListener('click',()=>{active=!active;render(true);});
@@ -48,14 +53,27 @@
   const round=one('.rounding');
   const range=one('#precision');
   const copyOne=description.textContent;
-  let step=0, selected='AAB', current;
+  let step=0, selected=inputs[0], current;
   const globe=new MeanSphere(one('.full-globe'),select);
+  const sceneOptions=one('.scene-options');
+  const buttons=new Map();
+  for(const scene of scenes) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=scene.label;
+    button.addEventListener('click',()=>{
+      const subject=sentence(selected).subject;
+      select(inputs.find(n=>sentence(n).scene===scene && sentence(n).subject===subject));
+    });
+    sceneOptions.append(button);
+  }
   for(const name of inputs) {
     const button=document.createElement('button');
     button.type='button';
     button.textContent=name;
     button.addEventListener('click',()=>select(name));
     strings.append(button);
+    buttons.set(name,button);
   }
   function select(name) {
     selected=name;
@@ -66,8 +84,11 @@
     current=evaluate(step===0?0:signal,0,step===2?Number(range.value):undefined);
     const chosen=current.rows[inputs.indexOf(selected)];
     chapterButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===step)));
-    for(const btn of strings.children) {
-      const name=btn.textContent;
+    const pair=sentence(selected).scene;
+    if(step===0)description.textContent=copyOne.replace(actions[0],actions[scenes.indexOf(pair)]);
+    scenes.forEach((scene,i)=>sceneOptions.children[i].setAttribute('aria-pressed',String(pair===scene)));
+    for(const [name,btn] of buttons) {
+      btn.hidden=sentence(name).scene!==pair;
       btn.setAttribute('aria-pressed',String(name===selected));
       btn.classList.toggle('matches',name!==selected && chosen.group.names.includes(name));
       btn.setAttribute('aria-label',name+' · '+(current.rows[inputs.indexOf(name)].group.names.length>1?'shared':'unique')+' point');
@@ -95,11 +116,10 @@
     step=i;
     round.hidden=i!==2;
     if (i===0) {
-      heading.innerHTML='Eight sequences. <br>Four directions.';
-      description.textContent=copyOne;
+      heading.innerHTML='Eight sentences. <br>Four directions.';
     } else if (i===1) {
-      heading.innerHTML='Eight sequences. <br>Eight directions.';
-      description.textContent='Let each token carry a signal from its predecessor. Now the same averaging step gives every sequence a distinct direction. Try AAB and ABA.';
+      heading.innerHTML='Eight sentences. <br>Eight directions.';
+      description.textContent='Let each verb carry a hint about the name just before it. The same averaging step now separates all eight sentences. Select either sentence below to trace its direction.';
     }
     advance.querySelector('span').textContent=['Add context','Try rounding','See the theorem'][i];
     story.classList.toggle('final-step',i===2);
@@ -124,23 +144,35 @@
   const labels=many('.parameters output');
   const chart=one('.parameter-map');
   const focusPoint=one('.cursor');
-  const lines=many('.loci path');
   const presets=many('.presets button');
-  // One vertex per string and exactly one edge per unordered pair.
+  // One vertex per sentence and exactly one edge per unordered pair.
   const svg=(tag,attributes,parent)=>{
     const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
     for(const [key,value] of Object.entries(attributes))node.setAttribute(key,value);
     parent.append(node);
     return node;
   };
+  // Draw the portion of 2 alpha + v beta = 0 inside the unit square.
+  const lines=scenes.map(({v,verb})=>{
+    const dx=218*Math.min(1,Math.abs(v)/2);
+    const dy=160*2*(dx/218)/v;
+    const path=svg('path',{d:'M'+(250-dx)+' '+(177-dy)+'L'+(250+dx)+' '+(177+dy)},one('.loci'));
+    svg('title',{},path).textContent=verb;
+    return path;
+  });
   const vertices=inputs.map((name,i)=>{
-    const angle=(i+.5)*Math.PI/4-Math.PI/2;
+    const {scene,subject}=sentence(name);
+    const slot=i%2===0 ? i/2 : 7-Math.floor(i/2);
+    const angle=(slot+.5)*Math.PI/4-Math.PI/2;
     const x=Math.cos(angle),y=Math.sin(angle);
     const node=svg('g',{},one('.pair-nodes'));
     const pos={cx:220+135*x,cy:181+135*y};
     svg('circle',{...pos,r:11,filter:'url(#flare)',opacity:.65},node);
     svg('circle',{...pos,r:6,stroke:'#082622','stroke-width':2},node);
-    svg('text',{x:220+178*x,y:181+169*y,'text-anchor':'middle','dominant-baseline':'middle'},node).textContent=name;
+    svg('title',{},node).textContent=name;
+    const label=svg('text',{x:220+189*x,y:181+170*y-8,'text-anchor':'middle','dominant-baseline':'middle'},node);
+    label.textContent=subject;
+    svg('tspan',{x:220+189*x,dy:18},label).textContent=scene.verb;
     return {node,x:pos.cx,y:pos.cy};
   });
   const edges=[];
@@ -159,7 +191,7 @@
     });
     presets.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.a)===a&&Number(btn.dataset.b)===b)));
     focusPoint.setAttribute('transform','translate('+(250+218*a/20)+' '+(177-160*b/20)+')');
-    [a,a+3*b,2*a+3*b].forEach((v,i)=>lines[i].classList.toggle('hit',v===0));
+    scenes.forEach(({v},i)=>lines[i].classList.toggle('hit',2*a+v*b===0));
     const shared=results.groups.filter(g=>g.names.length>1);
     focusPoint.classList.toggle('hit',shared.length>0);
     let numCollisions=0;
@@ -177,7 +209,7 @@
     if(shared.length){
       for(const group of shared){
         const text=document.createElement('span');
-        text.textContent=group.names.join(' = ');
+        text.textContent=shared.length===1 ? 'Both '+sentence(group.names[0]).scene.label.toLowerCase()+' sentences coincide.' : sentence(group.names[0]).scene.label+' × 2';
         caption.append(text);
       }
     } else caption.textContent='Every pair has two different outputs.';

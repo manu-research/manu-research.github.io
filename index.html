@@ -14,6 +14,7 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mean-pooling/pooling.css">
+  <script defer src="mean-pooling/edition.js"></script>
   <script defer src="mean-pooling/model.js"></script>
   <script defer src="mean-pooling/sphere.js"></script>
   <script defer src="mean-pooling/explore.js"></script>
@@ -102,7 +103,12 @@
         <div class="feature-copy">
           <p class="eyebrow">Featured research</p>
           <h2 id="research-title"><a href="mean-pooling/">Does Mean Pooling <i>Erase Text?</i></a></h2>
-          <p>Averaging ignores order. How can a Transformer still tell AAB from ABA? Our theorem shows when every sequence of a fixed length keeps its own direction after pooling.</p>
+          <div class="vignette">
+            <span>Grandma knits Mia a scarf.</span>
+            <em>Twenty <span class="years">years</span><span class="christmases">Christmases</span> later</em>
+            <span>Mia knits Grandma a scarf.</span>
+          </div>
+          <p>Can a single average tell us who knitted the scarf?</p>
           <div class="feature-links">
             <a class="primary-link" href="mean-pooling/">Explore the proof <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="paper-link" href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -111,7 +117,7 @@
         </div>
         <div class="mini" data-mini hidden>
           <div class="orbit">
-            <canvas tabindex="0" role="img" aria-label="Unit sphere showing eight sequences. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+            <canvas tabindex="0" role="img" aria-label="Unit sphere showing eight sentences in four pairs. Switch on context to separate them. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
             <button type="button" class="reset-view" aria-label="Reset sphere rotation" title="Reset rotation"><svg aria-hidden="true"><use href="#reset"/></svg></button>
           </div>
           <div class="mini-controls">

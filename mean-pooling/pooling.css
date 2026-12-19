@@ -7,8 +7,16 @@
 .paper .article-title {padding:52px 0 32px}
 .article-title h1 {font-size:clamp(46px,6.35vw,82px); letter-spacing:-.035em; font-weight:455; line-height:1.03; margin:16px 0 9px -.036em; text-wrap:balance}
 .article-title h1 i,.statement i {color:var(--accent); font-weight:440}
-.article-title p:last-child {font-size:clamp(17px,1.6vw,21px); letter-spacing:-.018em; text-wrap:pretty}
-.article-title b {font:inherit; color:var(--ink); font-weight:620}
+.vignette {font:450 clamp(20px,2vw,27px)/1.28 var(--serif);letter-spacing:-.02em;color:var(--ink)}
+.vignette em {font:italic 455 .79em/1.4 var(--serif);color:var(--accent);letter-spacing:0}
+.vignette em::before,.vignette em::after {content:""; display:inline-block; width:1.6em; height:1px; background:currentColor; opacity:.55; vertical-align:middle; margin:0 .65em .16em}
+.vignette .christmases,[data-christmas] .vignette .years {display:none}
+[data-christmas] .vignette .christmases {display:inline}
+.article-title .vignette {display:flex; align-items:baseline;gap:.35em; margin-top:18px}
+.feature .vignette {display:grid; justify-items:start; gap:4px; color:#fff9ee; font-size:clamp(21px,2vw,27px)}
+.feature .vignette em {color:var(--gilt,var(--sea)); font-size:.74em}
+.feature .vignette em::before {margin-left:0}
+.feature .vignette+p {margin-top:13px}
 .night {
   --sea:#87f1d0; --honey:#ffca85; --faint:#b4ccc5; --edge:#a5dacc40;
   background:radial-gradient(ellipse 70% 120% at 78% 34%,#0b332f 0%,transparent 75%),linear-gradient(130deg,#0a2421,#071e1d 57%,#061c20);
@@ -36,11 +44,11 @@
 .night .primary-link:hover {background:#c4f9e7; color:#071d19}
 .night .primary-link svg,.outro .primary-link svg {width:18px; height:18px; stroke-width:1.9}
 .feature {display:grid; grid-template-columns:1fr .99fr; align-items:center; gap:1%; margin-bottom:53px}
-.feature-copy {padding:50px 0 48px clamp(28px,4.25vw,60px)}
+.feature-copy {padding:40px 0 39px clamp(28px,4.25vw,60px)}
 .feature h2 {font-size:clamp(33px,3.85vw,52px); margin:23px 0 16px; text-wrap:balance; letter-spacing:-.035em; line-height:1.02}
 .feature h2 i {display:block; color:var(--sea); font-weight:440; white-space:nowrap}
 .feature h2 a:hover {text-decoration:none}
-.feature h2+p {font-size:17px; color:#d3e1dc; line-height:1.56; max-width:43ch; text-wrap:pretty}
+.feature .vignette+p {font-size:17px; color:#d3e1dc; line-height:1.56; max-width:43ch; text-wrap:pretty}
 .feature-links,.paper-link,.mini-controls,.context-switch,.plot-key,.rotate,.inspector,.chapters,.presets,.outro,.map-reading {display:flex;align-items:center}
 .feature-links {margin:27px 0 20px; gap:26px}
 .paper-link {gap:5px; font-size:15px}
@@ -52,7 +60,7 @@
 .orbit .reset-view {width:36px; height:36px; position:absolute; z-index:1;right:4%;top:5%; border:1px solid var(--edge);border-radius:50%;display:grid;place-items:center;color:var(--faint);background:#0416124d}
 .reset-view:hover {background:#d0fff81c}
 .reset-view svg {width:17px;height:17px}
-.mini .orbit {height:clamp(260px,27.6vw,360px)}
+.mini .orbit {height:clamp(260px,29vw,384px)}
 .mini-controls {justify-content:center; gap:22px; font-size:14px; font-weight:490}
 .mini-total {font-variant-numeric:tabular-nums}
 .context-switch {gap:8px; color:var(--faint); min-height:38px; font-size:14px}
@@ -60,7 +68,7 @@
 .context-switch span::before {content:""; width:14px; height:14px; background:white; display:block; border-radius:50%; transition:transform .22s}
 .context-switch[aria-checked="true"] span {background:var(--sea)}
 .context-switch[aria-checked="true"] span::before {transform:translateX(14px);background:#122c25}
-.mini-status {text-align:center; text-wrap:balance; margin-top:3px}
+.mini-status {padding-inline:10px;min-height:2.8em;text-align:center; text-wrap:balance; margin-top:3px}
 .feature noscript {padding:3rem}
 .feature noscript img {max-width:80%; margin:auto}
 .story {display:grid; grid-template-columns:45% 1fr; grid-template-rows:auto auto; padding:0 clamp(24px,3.8vw,54px) 0; column-gap:1%; border-radius:19px}
@@ -90,14 +98,18 @@
 .shared::before {background:var(--honey);outline:1px solid var(--honey);outline-offset:2px}
 .rotate {gap:6px; border-left:1px solid var(--edge);padding-left:20px}
 .rotate svg{width:20px;height:20px}
-.inspector {grid-column:1/-1;justify-content:space-between; gap:20px; border-top:1px solid var(--edge); padding:21px 0 23px;min-height:100px}
-.strings {display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
-.strings button {min-width:48px;min-height:38px; border:1px solid var(--edge); padding:0 10px; border-radius:6px; color:#dfede9;font:14px var(--mono)}
-.strings button:hover {border-color:var(--sea)}
-.strings .matches {color:var(--honey); border-color:#e39e567f}
-.strings button[aria-pressed=true] {color:#091f1b;background:var(--sea);border-color:var(--sea)}
-.reading {text-align:right; font-size:15px; line-height:1.45; color:#f7fffc; text-wrap:pretty}
-.reading span {display:block; color:var(--faint); margin-top:4px; font:13px/1.5 var(--mono)}
+.inspector {grid-column:1/-1; display:grid; grid-template-columns:auto minmax(256px,1fr) auto;gap:4%;border-top:1px solid var(--edge);padding:20px 0 24px}
+.scene-options {display:grid; grid-template-columns:repeat(2,1fr);gap:7px}
+.scene-options button,.strings button {border:1px solid var(--edge);color:#e3f1ed;border-radius:6px;padding:7px 16px;font-size:14px;line-height:1.4;min-height:38px}
+.scene-options button {min-width:88px}
+.scene-options button:hover,.strings button:hover {border-color:var(--sea)}
+.scene-options button[aria-pressed=true] {border-color:var(--sea);color:var(--sea);background:#8feac410}
+.strings {display:grid;gap:7px}
+.strings button {text-align:left;font-size:15px}
+.strings .matches {color:var(--honey);border-color:#e39e567f}
+.strings button[aria-pressed=true] {background:var(--sea);color:#091f1b;border-color:var(--sea);font-weight:560}
+.reading {text-align:right; font-size:15px; line-height:1.45; color:#f7fffc; text-wrap:pretty;min-width:299px}
+.reading span {display:block;color:var(--faint);margin-top:5px;font:13px/1.5 var(--mono)}
 .after-figure {margin-top:18px; display:grid; grid-template-columns:1fr auto; gap:16px 32px; align-items:baseline}
 .after-figure>p {max-width:76ch; color:var(--muted); font-size:14px; text-wrap:pretty}
 .after-figure em {font:italic 450 17px var(--serif);color:var(--accent)}
@@ -148,7 +160,8 @@
 .pair-lines path.hit {stroke:var(--honey);stroke-opacity:1;stroke-width:3;filter:drop-shadow(0 0 4px #ffaf5999)}
 .pair-nodes g {fill:var(--sea)}
 .pair-nodes .hit {fill:var(--honey)}
-.pair-nodes text {font:16px var(--mono)}
+.pair-nodes text {font:540 16px var(--sans)}
+.pair-nodes tspan {font-weight:400}
 .parameters {display:grid;grid-template-columns:1fr 1fr;gap:24px}
 .parameters label {display:grid;grid-template-columns:auto 1fr 48px;align-items:center;gap:8px;min-width:0}
 .parameters label span {font:italic 500 23px var(--serif);color:var(--sea)}
@@ -186,7 +199,7 @@
 
 @media (max-width:1030px) {
   .feature-copy {padding:35px 0 35px 32px}
-  .feature h2+p,.chapter-copy p {font-size:16px}
+  .feature .vignette+p,.chapter-copy p {font-size:16px}
   .feature-links {gap:15px;flex-wrap:wrap}
   .feature .primary-link {font-size:14px;gap:10px; padding-inline:13px}
   .paper-link {font-size:14px}
@@ -195,8 +208,13 @@
   .chapters {gap:15px; margin-bottom:28px}
   .chapters button {font-size:13px}
   .chapters button span {font-size:11px;margin-right:1px}
-  .strings {grid-template-columns:repeat(4,1fr)}
-  .reading {font-size:14px}
+  .inspector {gap:14px}
+  .reading {font-size:14px;min-width:253px}
+  .reading span {font-size:11.5px}
+  .strings button {font-size:14px;padding:7px 10px}
+  .scene-options button {padding:6px 10px;min-width:65px}
+  .article-title .vignette {font-size:1.98vw}
+  .article-title .vignette em::before,.article-title .vignette em::after {width:1em}
   .theorem-intro {gap:4%}
   .map-reading {gap:12px;font-size:14px}
   .map-reading strong {padding-right:12px}
@@ -208,6 +226,9 @@
 }
 @media (max-width:860px) {
   .chapter-copy p {font-size:15px}
+  .inspector {grid-template-columns:auto 1fr;row-gap:12px}
+  .reading {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;text-align:left}
+  .reading span {margin:0}
   .story {grid-template-columns:48% 1fr;padding:0 23px}
   .narrative {padding-block:30px}
   .full-globe {min-height:327px}
@@ -216,20 +237,20 @@
   .theorem-intro {grid-template-columns:1fr; gap:20px}
   .proof-controls {justify-content:center; padding:18px 0 16px; gap:14px}
   .presets button {padding:8px 12px}
-  .pair-nodes text,.axis-text {font-size:18px}
+  .axis-text {font-size:18px}
   .after-figure {grid-template-columns:1fr;gap:5px}
   .feature-copy {padding:34px 0 34px 28px}
   .mini-controls {gap:12px;font-size:13px}
   .feature-links {gap:15px}
   .feature .primary-link {font-size:13px;gap:5px;padding-inline:12px}
   .feature .eyebrow {font-size:11px}
-  .feature h2+p {font-size:15px}
+  .feature .vignette+p {font-size:15px}
 }
 @media (max-width:735px) {
   .feature {grid-template-columns:100%;gap:4px;margin-bottom:34px}
   .feature-copy {padding:32px 6% 0}
   .feature h2 {margin:17px 0 13px;font-size:clamp(37px,7.8vw,51px)}
-  .feature h2+p {font-size:16px; max-width:none}
+  .feature .vignette+p {font-size:16px; max-width:none}
   .feature-links {margin:20px 0 10px; gap:18px}
   .feature .primary-link {font-size:14px;gap:9px;padding-inline:14px}
   .mini {padding:0 6px 20px}
@@ -241,6 +262,11 @@
   .paper .article-title {padding:36px 0 25px}
   .article-title h1 {margin:14px 0 9px -.03em;font-size:min(10vw,64px)}
   .article-title h1 i {display:block}
+  .article-title .vignette {display:grid;align-items:center;gap:2px;font-size:clamp(19px,4vw,24px)}
+  .article-title .vignette em::before {margin-left:0}
+  .article-title .vignette em::before,.article-title .vignette em::after {width:1.5em}
+  .feature .vignette {font-size:clamp(19px,5.1vw,24px);gap:1px}
+  .feature .vignette+p {margin-top:11px}
   .eyebrow {font-size:11.5px}
   .story {grid-template-columns:100%;padding:0 5%;border-radius:15px;column-gap:0}
   .narrative {display:contents}
@@ -255,9 +281,11 @@
   .full-globe {height:clamp(222px,74vw,356px); min-height:0; flex:none; margin:0 -4%}
   .full-globe .reset-view {right:2%;top:0}
   .inspector {grid-row:6;display:block;padding:18px 0 20px}
-  .strings {grid-template-columns:repeat(8,1fr); gap:5px}
-  .strings button {padding:0;min-width:0;font-size:13px}
-  .reading {text-align:left;margin-top:13px}
+  .scene-options {grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:10px}
+  .scene-options button {padding:6px 3px;min-width:0;font-size:13px}
+  .strings button {padding:8px 9px;font-size:14px;text-align:center}
+  .reading {display:block;min-width:0;text-align:center;margin-top:13px}
+  .reading span {margin-top:4px}
   .reading span{font-size:12px}
   .article-section {margin-top:40px;padding-top:40px}
   .article-section>h2 {font-size:38px; margin:10px 0 18px}
@@ -266,7 +294,7 @@
   .parameter-figure {border-right:none;padding:0}
   .pair-figure {border-top:1px solid var(--edge);padding:20px 0 0}
   .parameter-map,.pair-map {height:auto;max-width:440px;margin:10px auto 8px}
-  .pair-map {width:90%;max-width:370px}
+  .pair-map {width:100%;max-width:400px}
   .parameters {max-width:440px; margin:auto}
   .proof-panel {padding:0 4% 21px; border-radius:15px}
   .map-panels h4 {font-size:12px}
@@ -284,7 +312,6 @@
   .paper .article-section .primary-link {font-size:14px;gap:10px;padding:11px 14px}
 }
 @media (max-width:570px) {
-  .strings {grid-template-columns:repeat(4,1fr)}
   .presets {gap:5px;justify-content:center;width:100%}
   .presets button {padding:10px 2%;font-size:clamp(11px,3.15vw,13px);white-space:nowrap;flex:1}
   .map-reading {font-size:clamp(11px,3.3vw,14px);gap:9px}
@@ -317,13 +344,83 @@
   .feature .eyebrow {letter-spacing:.01em;font-size:10.5px}
   .mini .orbit {height:228px}
   .reading span {font-size:11px}
+  .scene-options button {font-size:12px}
+  .strings button {font-size:13px;padding-inline:5px}
+  .feature .vignette {font-size:18px}
 }
 /* The text and its background should switch theme in the same frame. */
 .masthead nav a:not(:hover),.masthead .cv:not(:hover),.primary-link:not(:hover) {transition:none}
 @media (prefers-reduced-motion:reduce){
   .context-switch span::before,.masthead nav a,.masthead .cv,.primary-link {transition:none}
 }
+/* December changes only the illustration and its storybook caption. */
+[data-christmas] .night {
+  --honey:#ffda8e; --gilt:#ffe1a2; --edge:#c1e1dc40;
+  background:radial-gradient(ellipse 53% 84% at 73% 41%,#063c39 0%,transparent 82%),
+             linear-gradient(125deg,#0a3029 0%,#062429 46%,#061831 100%);
+}
+[data-christmas] .vignette em::before,[data-christmas] .vignette em::after {
+  height:.55em; opacity:.95; margin-bottom:.16em; color:var(--gilt,#92621c);
+  clip-path:polygon(0 47%,68% 45%,78% 35%,83% 0,88% 35%,100% 50%,88% 65%,83% 100%,78% 65%,68% 55%,0 53%);
+}
+[data-christmas] .vignette em::after {transform:scaleX(-1)}
+@media (min-width:736px) {
+  [data-christmas] .mini .orbit::before {content:"";position:absolute;left:50%;bottom:100%;width:1px;height:160px;background:#ffdfa1;pointer-events:none}
+}
+[data-christmas] .night .eyebrow,[data-christmas] .feature h2 i,
+[data-christmas] .chapters button[aria-pressed=true],[data-christmas] .scene-options button[aria-pressed=true] {color:var(--gilt)}
+[data-christmas] .night .primary-link,[data-christmas] .strings button[aria-pressed=true] {
+  background:linear-gradient(106deg,#ffe8ba,#ffd787);
+  border-color:#ffdf95; color:#132b25;
+}
+[data-christmas] .night .primary-link:hover {background:#fff0ce}
+[data-christmas] .story h2,[data-christmas] .feature h2 {color:#fff8e8}
+[data-christmas] .story h2::first-line {font-style:italic; color:#ffe3ab}
+[data-christmas] .scene-options button[aria-pressed=true] {border-color:currentColor}
+[data-christmas] .strings button:hover {border-color:#ffe0a4}
+[data-christmas] .night:is(.feature,.story)::before,
+[data-christmas] .night:is(.feature,.story)::after {
+  content:""; position:absolute; pointer-events:none; inset:0; z-index:-1;
+  background-image:
+    radial-gradient(circle at 11px 64px,#fff9dfd9 .8px,transparent 1.7px),
+    radial-gradient(circle at 77px 14px,#f1fffec2 1.1px,transparent 2px),
+    radial-gradient(circle at 151px 123px,#ffedbd99 .9px,transparent 1.6px),
+    radial-gradient(circle at 118px 175px,#effffc9c .7px,transparent 1.4px),
+    radial-gradient(circle at 30px 150px,#e3feff99 1.5px,transparent 2.7px);
+  background-position:0 0; background-size:189px 201px;
+  mask-image:linear-gradient(90deg,#0004,#0001 30%,#000e 55%,#000c);
+  opacity:.7;
+}
+[data-christmas] .night:is(.feature,.story)::after {background-size:271px 246px; background-position:90px 110px;opacity:.44;filter:blur(.45px)}
+.snow-switch {display:none}
+@media (prefers-reduced-motion:no-preference) {
+  [data-christmas] .night:is(.feature,.story)::before {animation:drift 25s linear infinite}
+  [data-christmas] .night:is(.feature,.story)::after {animation:drift-near 16s linear infinite}
+  [data-snow-paused][data-christmas] .night:is(.feature,.story)::before,
+  [data-snow-paused][data-christmas] .night:is(.feature,.story)::after {animation-play-state:paused}
+  [data-christmas] .snow-switch {
+    position:absolute; display:grid; place-items:center; left:4%; top:5%;
+    width:36px; height:36px; border-radius:50%; color:var(--faint);
+    border:1px solid var(--edge); background:#0416124d;
+  }
+  [data-christmas] .full-globe .snow-switch {left:0;top:7%}
+  .snow-switch::before {content:""; width:4px; height:11px; border-inline:2px solid}
+  [data-snow-paused] .snow-switch::before {width:0;height:0;border-block:6px solid transparent;border-inline-start:10px solid currentColor;border-inline-end:none;margin-left:3px}
+}
+@keyframes drift {0% {background-position:0 0} 50% {background-position:14px 100.5px} 100% {background-position:0 201px}}
+@keyframes drift-near {0% {background-position:90px 110px} 50% {background-position:67px 233px} 100% {background-position:90px 356px}}
+@media (max-width:735px) {
+  [data-christmas] .full-globe .snow-switch {top:0;left:2%}
+  [data-christmas] .night:is(.feature,.story)::before,[data-christmas] .night:is(.feature,.story)::after {
+    mask-image:linear-gradient(180deg,transparent,#000 18%,#000 36%,transparent 55%);
+  }
+  [data-christmas] .night.feature::before,[data-christmas] .night.feature::after {
+    mask-image:linear-gradient(180deg,transparent 26%,#000 56%,#000 84%,transparent);
+  }
+}
+
 @media print {
+  .night::before,.night::after {display:none}
   .story,.presets,.parameters,.mini,.outro {display:none}
   .feature {display:block; background:white;color:black}
   .feature * {color:black!important}

@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#fafaf7">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Does Mean Pooling Erase Text?">
-  <meta property="og:description" content="Eight sequences, a unit sphere and a proof about the information a single vector can retain.">
+  <meta property="og:description" content="Grandma knits Mia a scarf. Mia knits Grandma a scarf. Can a single average tell us who knitted the scarf?">
   <meta property="og:url" content="https://manu-research.github.io/mean-pooling/">
   <meta property="og:image" content="https://manu-research.github.io/mean-pooling/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Does Mean Pooling Erase Text? Four points on a sphere show the shared directions of eight three-token sequences.">
+  <meta property="og:image:alt" content="Does Mean Pooling Erase Text? Four points on a sphere show the shared directions of eight five-word sentences.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://manu-research.github.io/mean-pooling/">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
@@ -27,6 +27,7 @@
     } catch {}
   </script>
   <script defer src="../site.js"></script>
+  <script defer src="edition.js"></script>
   <script defer src="model.js"></script>
   <script defer src="sphere.js"></script>
   <script defer src="explore.js"></script>
@@ -59,10 +60,14 @@
     <div class="article-title">
       <p class="eyebrow">ICLR 2027 <span>·</span> Manu, first author</p>
       <h1>Does Mean Pooling <i>Erase Text?</i></h1>
-      <p>Averaging ignores order. How can a single vector still tell <b>AAB</b> from <b>ABA</b>?</p>
+      <div class="vignette">
+        <span>Grandma knits Mia a scarf.</span>
+        <em>Twenty <span class="years">years</span><span class="christmases">Christmases</span> later</em>
+        <span>Mia knits Grandma a scarf.</span>
+      </div>
     </div>
 
-    <section class="story night" id="illustration" aria-label="An interactive example with three tokens" hidden>
+    <section class="story night" id="illustration" aria-label="An interactive example with eight five-word sentences" hidden>
       <div class="narrative">
         <div role="group" aria-label="Illustration step" class="chapters">
           <button type="button" data-step="0" aria-pressed="true"><span>01</span> Mean</button>
@@ -70,8 +75,8 @@
           <button type="button" data-step="2" aria-pressed="false"><span>03</span> Precision</button>
         </div>
         <div class="chapter-copy" aria-live="polite" aria-atomic="true">
-          <h2>Eight sequences. <br>Four directions.</h2>
-          <p>Use a fixed vector for A and another for B. Average the three vectors, then keep only the direction. AAB, ABA and BAA have the same counts, so they land on one point.</p>
+          <h2>Eight sentences. <br>Four directions.</h2>
+          <p>Who knitted the scarf? Give each word a fixed vector and average all five. Swapping Grandma and Mia leaves the average unchanged. Each pair of sentences lands on a single point.</p>
         </div>
         <div class="rounding" hidden>
           <label for="precision">Fractional bits <output for="precision">1</output></label>
@@ -82,26 +87,29 @@
       </div>
       <div class="stage-plot">
         <div class="orbit full-globe">
-          <canvas tabindex="0" role="img" aria-label="Eight sequences projected onto the unit sphere. Use the arrow keys to rotate or Home to reset. Select a sequence below for a text reading."></canvas>
+          <canvas tabindex="0" role="img" aria-label="Eight sentences projected onto the unit sphere. Use the arrow keys to rotate or Home to reset. Select a sentence below for a text reading."></canvas>
           <button type="button" class="reset-view" aria-label="Reset sphere rotation" title="Reset rotation"><svg aria-hidden="true"><use href="#reset"/></svg></button>
         </div>
         <div class="plot-key"><span class="single">Unique</span><span class="shared">Shared</span><span class="rotate"><svg aria-hidden="true"><use href="#rotate"/></svg>Drag to rotate</span></div>
       </div>
       <div class="inspector">
-        <div class="strings" role="group" aria-label="Select a sequence"></div>
+        <div class="scene-options" role="group" aria-label="Choose a pair of sentences"></div>
+        <div class="strings" role="group" aria-label="Select a sentence"></div>
         <p class="reading" aria-live="polite"></p>
       </div>
     </section>
-    <noscript><p class="prose">With just two tokens, the eight strings of length three produce four different averages if each token has a fixed vector. Giving each token a signal from its predecessor separates all eight strings in the example below. Turn on JavaScript to rotate the sphere and explore this example.</p></noscript>
+    <noscript><p class="prose">With fixed word vectors, swapping Grandma and Mia leaves the average unchanged. Letting each verb carry a signal from the preceding name separates all eight sentences. Enable JavaScript to rotate the sphere and vary the weights.</p></noscript>
     <div class="after-figure">
-      <p><em>Figure 1.</em> An illustrative model with three tokens per sequence. Each dot shows a vector’s direction. The last step rounds the coordinates and projects the stored vectors back onto the sphere.</p>
+      <p><em>Figure 1.</em> A toy model of eight sentences. Each word counts as one token. Each dot represents the direction of an average. In the last step we round the coordinates before projecting the stored vectors back onto the sphere.</p>
       <details class="derivation">
         <summary>How the points are calculated</summary>
-        <p>Give A the value +1 and B the value −1. Write a sequence as <var>(a, b, c)</var>. At position <var>i</var>, use the vector <var>(current value, α × previous value, 1)</var>. The first token uses itself as its predecessor.</p>
-        <p>The sum of the three vectors is</p>
-        <p class="equation">S = (a + b + c, α(2a + b), 3).</p>
-        <p>Dividing by three gives the mean. Normalising either the sum or the mean gives the same direction <var>S/‖S‖</var>. The last coordinate of the sum is always 3, so two sums have the same direction exactly when they are equal.</p>
-        <p>Step 1 sets α to 0. Step 2 sets α to ½, so AAB and ABA give sums (1, 1.5, 3) and (1, 0.5, 3). In step 3 we round each normalised coordinate to the nearest multiple of 2<sup>−n</sup>, where <var>n</var> is the number of fractional bits. We count distinct stored triples before projecting them onto the sphere for display. This simple fixed-point grid illustrates rounding in isolation.</p>
+        <p>Each sentence has five words. The two names exchange places while the verb and the last two words stay fixed. We chose the following numbers to make the geometry easy to see.</p>
+        <p>Every word contributes ⅗ to the third coordinate. For the first coordinate, Grandma contributes +1, Mia contributes −1, and the last two words each contribute zero. The verb contributes its value <var>v</var>. We use 3 for “knits”, 1 for “makes”, −1 for “reads” and −3 for “sings”.</p>
+        <p>Only the verb contributes to the second coordinate. It reads the sign <var>s</var> of the preceding name and contributes <var>s(2α + vβ)</var>. The names cancel in the first coordinate, so the five vectors sum to</p>
+        <p class="equation">S = (v, s(2α + vβ), 3).</p>
+        <p>Dividing by five gives the mean. Normalising either the sum or the mean gives the direction <var>S/‖S‖</var>. Since the last coordinate is always 3, two sums have the same direction exactly when they are equal.</p>
+        <p>Step 1 sets both weights to zero. Both scarf sentences give (3, 0, 3). Step 2 sets α to ½ and keeps β at zero. Now “Grandma knits Mia a scarf” gives (3, 1, 3) and “Mia knits Grandma a scarf” gives (3, −1, 3).</p>
+        <p>Step 3 rounds each normalised coordinate to the nearest multiple of 2<sup>−n</sup>, where <var>n</var> is the number of fractional bits. We count distinct stored triples before projecting them onto the sphere for display.</p>
       </details>
     </div>
 
@@ -118,14 +126,14 @@
         <div class="map-copy">
           <p class="eyebrow">A worked example</p>
           <h3 id="map-title">Where can two sequences coincide?</h3>
-          <p>Give the model two weights. The first, α, controls the signal from one token back. The second, β, controls the signal from two tokens back. Each point on the grid picks both weights.</p>
-          <p>Eight sequences give 28 pairs. In 22 of them, the token counts already differ. The other six can share a direction only on the three amber lines. Try “On a line” to see which pairs coincide.</p>
+          <p>In this example the verb can carry a hint about who performed the action. The weight α sets a common strength for that hint. The weight β lets it vary with the verb. Each point on the grid picks both weights.</p>
+          <p>Eight sentences give 28 pairs. In 24 of them the verbs already differ. Each of the other four pairs shares a direction along one amber line. Try “On a line” to find out when we lose track of who knitted the scarf.</p>
         </div>
         <div id="pairs" class="night proof-panel">
           <div class="proof-controls">
             <div class="presets" role="group" aria-label="Choose example weights">
               <button data-a="10" data-b="0" aria-pressed="true">Off the lines</button>
-              <button data-a="12" data-b="-4" aria-pressed="false">On a line</button>
+              <button data-a="12" data-b="-8" aria-pressed="false">On a line</button>
               <button data-a="0" data-b="0" aria-pressed="false">At the origin</button>
             </div>
             <div class="map-reading" aria-live="polite" aria-atomic="true">
@@ -136,13 +144,13 @@
             <figure class="parameter-figure">
               <h4>Parameter space</h4>
               <svg class="parameter-map" viewBox="0 0 500 362" role="img" aria-labelledby="map-desc">
-                <title id="map-desc">Parameter space. Amber lines show the three possible conditions for overlap. Drag the highlighted point or use the weight sliders to choose both parameters.</title>
+                <title id="map-desc">Parameter space. Amber lines show the four conditions for overlap, one for each verb. Drag the highlighted point or use the weight sliders to choose both parameters.</title>
                 <defs>
                   <pattern id="grid" x="32" y="17" width="27.25" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H27.25" fill="none" stroke="currentColor" opacity=".25" stroke-width="1"/></pattern>
                 </defs>
                 <rect x="32" y="17" width="436" height="320" fill="url(#grid)" stroke="currentColor" stroke-opacity=".32"/>
-                <path d="M32 177H468" stroke="currentColor" opacity=".6"/>
-                <g class="loci" fill="none"><path d="M250 17V337"/><path d="M32 123.6667L468 230.3333"/><path d="M32 70.3333L468 283.6667"/></g>
+                <path d="M32 177H468M250 17V337" stroke="currentColor" opacity=".6"/>
+                <g class="loci" fill="none"></g>
                 <g class="axis-text">
                   <text x="250" y="13" text-anchor="middle">β</text><text x="478" y="181">α</text>
                   <text x="23" y="22" text-anchor="end">1</text><text x="23" y="341" text-anchor="end">−1</text>
@@ -160,7 +168,7 @@
             </figure>
             <figure class="pair-figure">
               <h4>All 28 pairs</h4>
-              <svg class="pair-map" viewBox="0 0 440 362" role="img" aria-label="Each line joins a pair of sequences. Bright amber curves connect sequences with the same output.">
+              <svg class="pair-map" viewBox="0 0 440 362" role="img" aria-label="Each curve joins two sentences. Labels give each sentence’s first two words. Amber curves connect sentences with the same output.">
                 <defs>
                   <radialGradient id="dial">
                     <stop stop-color="#1b6556" stop-opacity=".48"/>
@@ -181,21 +189,20 @@
         </div>
       </section>
       <div class="after-figure map-note">
-        <p><em>Figure 2.</em> Three lines have zero area in the plane. Every choice of real weights outside those lines separates all 28 pairs at once. That’s what “almost every” means here.</p>
+        <p><em>Figure 2.</em> Four lines have zero area in the plane. Every choice of real weights outside those lines separates all 28 pairs at once. That’s what “almost every” means here.</p>
         <details class="derivation">
-          <summary>Why exactly three lines?</summary>
-          <p>For a two-token lookback, use the first token when the offset would reach past the beginning. All three positions then see <var>a</var>. The new sum is</p>
-          <p class="equation">S = (a + b + c, α(2a + b) + 3βa, 3).</p>
-          <p>AAB, ABA and BAA all sum to 1 in the first coordinate. Their second coordinates are 3α + 3β, α + 3β and −α − 3β. Equating them two at a time gives the following conditions.</p>
+          <summary>Why exactly four lines?</summary>
+          <p>For each verb, the two sums have opposite second coordinates. They agree exactly when <var>2α + vβ = 0</var>. Sentences with different verbs have different first coordinates and the same nonzero last coordinate, so their directions can never coincide.</p>
           <table class="equations">
-            <thead><tr><th>Pair</th><th>Same direction when</th></tr></thead>
+            <thead><tr><th>Verb and value</th><th>Same direction when</th></tr></thead>
             <tbody>
-              <tr><td>AAB and ABA</td><td>α = 0</td></tr>
-              <tr><td>ABA and BAA</td><td>α + 3β = 0</td></tr>
-              <tr><td>AAB and BAA</td><td>2α + 3β = 0</td></tr>
+              <tr><td>knits (3)</td><td>2α + 3β = 0</td></tr>
+              <tr><td>makes (1)</td><td>2α + β = 0</td></tr>
+              <tr><td>reads (−1)</td><td>2α − β = 0</td></tr>
+              <tr><td>sings (−3)</td><td>2α − 3β = 0</td></tr>
             </tbody>
           </table>
-          <p>Exchanging A and B flips both variable coordinates and gives the other three pairs, with the same three conditions. The sliders sample a grid. The lines describe all real-valued weights, and they have zero area in the continuous plane.</p>
+          <p>On a single line away from the origin, just one pair coincides. That leaves seven directions. At the origin all four pairs coincide with their respective partners, leaving four directions. The sliders sample a grid, while the lines describe real-valued weights.</p>
         </details>
       </div>
 
