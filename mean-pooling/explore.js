@@ -1,11 +1,31 @@
 (() => {
-  const {inputs,evaluate,scenes,sentence}=window.PoolingExample;
+  const model=window.PoolingExample;
+  const {evaluate,sentence}=model;
   const one=selector=>document.querySelector(selector);
   const many=selector=>[...document.querySelectorAll(selector)];
   const signal=10; // 10 twentieths = 1/2
   const controls=one('[data-mini]');
 
-  const actions = ['knitted the scarf', 'made the hot chocolate', 'read the story', 'sang the carol'];
+  // Selections are positions in the eight-sentence example. The wording
+  // can change at midnight without changing the rotation or the selected pair.
+  function renderVignette(index=0) {
+    const {inputs,scenes,when,ending}=model.story;
+    const pair=Math.floor(index/2);
+    many('.vignette > span').forEach((el,i)=>el.textContent=inputs[2*pair+i]);
+    one('.vignette em').textContent=when;
+    const question='Can a single average tell us who '+scenes[pair].action+'?';
+    const caption=one('.vignette + p');
+    if(pair===0 && ending) {
+      const [first,reply]=ending.map(text=>{
+        const span=document.createElement('span');
+        span.textContent=text;
+        return span;
+      });
+      caption.replaceChildren(first,' ',reply);
+    } else {
+      caption.textContent=controls ? question : '';
+    }
+  }
   function contentFor(row) {
     const n=row.group.names.length;
     if(n===1)return 'This sentence has its own point.';
@@ -19,24 +39,23 @@
     const toggle=one('.context-switch');
     const total=one('.mini-total');
     const caption=one('.mini-status');
-    const displayPair = many('.vignette > span');
-    let active=false, chosen=inputs[0];
+    let active=false, chosen=0;
     const globe=new MeanSphere(controls.querySelector('.orbit'),name=>{
-      chosen=name;
-      const index=scenes.indexOf(sentence(name).scene);
-      displayPair.forEach((el,i)=>el.textContent=inputs[2*index+i]);
-      one('.feature .vignette+p').textContent='Can a single average tell us who '+actions[index]+'?';
+      chosen=model.inputs.indexOf(name);
       render(false);
     });
     function render(animate) {
+      renderVignette(chosen);
+      const name=model.inputs[chosen];
       const state=evaluate(active?signal:0,0);
       toggle.setAttribute('aria-checked',String(active));
       total.textContent='8 sentences · '+state.groups.length+' directions';
-      caption.textContent=active ? chosen+' Each sentence has its own point.' :
-        'Both '+sentence(chosen).scene.label.toLowerCase()+' sentences share a point.';
-      globe.set(state,chosen,animate);
+      caption.textContent=active ? name+' Each sentence has its own point.' :
+        'Both sentences with “'+sentence(name).scene.verb+'” share a point.';
+      globe.set(state,name,animate);
     }
     toggle.addEventListener('click',()=>{active=!active;render(true);});
+    document.addEventListener('editionchange',()=>render(false));
     render(false);
     return;
   }
@@ -52,47 +71,39 @@
   const description=one('.chapter-copy p');
   const round=one('.rounding');
   const range=one('#precision');
-  const copyOne=description.textContent;
-  let step=0, selected=inputs[0], current;
-  const globe=new MeanSphere(one('.full-globe'),select);
+  let step=0, selected=0;
+  const globe=new MeanSphere(one('.full-globe'),name=>select(model.inputs.indexOf(name)));
   const sceneOptions=one('.scene-options');
-  const buttons=new Map();
-  for(const scene of scenes) {
+  function makeButton(container,choose) {
     const button=document.createElement('button');
     button.type='button';
-    button.textContent=scene.label;
-    button.addEventListener('click',()=>{
-      const subject=sentence(selected).subject;
-      select(inputs.find(n=>sentence(n).scene===scene && sentence(n).subject===subject));
-    });
-    sceneOptions.append(button);
+    button.addEventListener('click',choose);
+    container.append(button);
+    return button;
   }
-  for(const name of inputs) {
-    const button=document.createElement('button');
-    button.type='button';
-    button.textContent=name;
-    button.addEventListener('click',()=>select(name));
-    strings.append(button);
-    buttons.set(name,button);
-  }
-  function select(name) {
-    selected=name;
+  const sceneButtons=model.story.scenes.map((_,i)=>makeButton(sceneOptions,()=>select(2*i+selected%2)));
+  const buttons=model.inputs.map((_,i)=>makeButton(strings,()=>select(i)));
+  function select(index) {
+    selected=index;
     refresh(false);
   }
   const format=x=>x.toFixed(3).replace('-','−');
   function refresh(move=true) {
-    current=evaluate(step===0?0:signal,0,step===2?Number(range.value):undefined);
-    const chosen=current.rows[inputs.indexOf(selected)];
+    const {inputs,scenes,people,count}=model.story;
+    const current=evaluate(step===0?0:signal,0,step===2?Number(range.value):undefined);
+    const chosen=current.rows[selected];
+    const pair=Math.floor(selected/2);
     chapterButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===step)));
-    const pair=sentence(selected).scene;
-    if(step===0)description.textContent=copyOne.replace(actions[0],actions[scenes.indexOf(pair)]);
-    scenes.forEach((scene,i)=>sceneOptions.children[i].setAttribute('aria-pressed',String(pair===scene)));
-    for(const [name,btn] of buttons) {
-      btn.hidden=sentence(name).scene!==pair;
-      btn.setAttribute('aria-pressed',String(name===selected));
-      btn.classList.toggle('matches',name!==selected && chosen.group.names.includes(name));
-      btn.setAttribute('aria-label',name+' · '+(current.rows[inputs.indexOf(name)].group.names.length>1?'shared':'unique')+' point');
+    if(step===0) {
+      description.textContent='Who '+scenes[pair].action+'? Give each word a fixed vector and average all '+count+'. Swapping '+people.join(' and ')+' leaves the average unchanged. Each pair of sentences lands on a single point.';
     }
+    sceneButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===pair)));
+    buttons.forEach((btn,i)=>{
+      btn.hidden=Math.floor(i/2)!==pair;
+      btn.setAttribute('aria-pressed',String(i===selected));
+      btn.classList.toggle('matches',i!==selected && current.rows[i].group===chosen.group);
+      btn.setAttribute('aria-label',inputs[i]+' · '+(current.rows[i].group.names.length>1?'shared':'unique')+' point');
+    });
     const reading=one('.reading');
     reading.textContent=contentFor(chosen);
     const components=document.createElement('span');
@@ -109,7 +120,7 @@
         'Rounding merges some of the eight directions. Increase precision to recover the distinctions.' :
         'All eight survive at this precision. Lower it to see which vectors merge first.';
     }
-    globe.set(current,selected,move);
+    globe.set(current,chosen.name,move);
   }
   function go(i){
     const move=i!==step;
@@ -134,7 +145,6 @@
       location.hash='theorem';section.scrollIntoView();
     } else go(step+1);
   });
-  go(0);
 
   // Two-dimensional slice of the toy family. Every grid point is evaluated
   // against all eight sequences, including the presets and pointer gestures.
@@ -153,15 +163,14 @@
     return node;
   };
   // Draw the portion of 2 alpha + v beta = 0 inside the unit square.
-  const lines=scenes.map(({v,verb})=>{
+  const lines=model.story.scenes.map(({v})=>{
     const dx=218*Math.min(1,Math.abs(v)/2);
     const dy=160*2*(dx/218)/v;
     const path=svg('path',{d:'M'+(250-dx)+' '+(177-dy)+'L'+(250+dx)+' '+(177+dy)},one('.loci'));
-    svg('title',{},path).textContent=verb;
+    svg('title',{},path);
     return path;
   });
-  const vertices=inputs.map((name,i)=>{
-    const {scene,subject}=sentence(name);
+  const vertices=model.inputs.map((_,i)=>{
     const slot=i%2===0 ? i/2 : 7-Math.floor(i/2);
     const angle=(slot+.5)*Math.PI/4-Math.PI/2;
     const x=Math.cos(angle),y=Math.sin(angle);
@@ -169,11 +178,11 @@
     const pos={cx:220+135*x,cy:181+135*y};
     svg('circle',{...pos,r:11,filter:'url(#flare)',opacity:.65},node);
     svg('circle',{...pos,r:6,stroke:'#082622','stroke-width':2},node);
-    svg('title',{},node).textContent=name;
+    const title=svg('title',{},node);
     const label=svg('text',{x:220+189*x,y:181+170*y-8,'text-anchor':'middle','dominant-baseline':'middle'},node);
-    label.textContent=subject;
-    svg('tspan',{x:220+189*x,dy:18},label).textContent=scene.verb;
-    return {node,x:pos.cx,y:pos.cy};
+    const subject=svg('tspan',{},label);
+    const verb=svg('tspan',{x:220+189*x,dy:18},label);
+    return {node,title,subject,verb,x:pos.cx,y:pos.cy};
   });
   const edges=[];
   vertices.forEach((p,i)=>vertices.slice(i+1).forEach((q,k)=>{
@@ -191,7 +200,7 @@
     });
     presets.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.a)===a&&Number(btn.dataset.b)===b)));
     focusPoint.setAttribute('transform','translate('+(250+218*a/20)+' '+(177-160*b/20)+')');
-    scenes.forEach(({v},i)=>lines[i].classList.toggle('hit',2*a+v*b===0));
+    model.story.scenes.forEach(({v},i)=>lines[i].classList.toggle('hit',2*a+v*b===0));
     const shared=results.groups.filter(g=>g.names.length>1);
     focusPoint.classList.toggle('hit',shared.length>0);
     let numCollisions=0;
@@ -209,7 +218,8 @@
     if(shared.length){
       for(const group of shared){
         const text=document.createElement('span');
-        text.textContent=shared.length===1 ? 'Both '+sentence(group.names[0]).scene.label.toLowerCase()+' sentences coincide.' : sentence(group.names[0]).scene.label+' × 2';
+        const {scene}=sentence(group.names[0]);
+        text.textContent=shared.length===1 ? 'Both sentences with “'+scene.verb+'” coincide.' : scene.label+' × 2';
         caption.append(text);
       }
     } else caption.textContent='Every pair has two different outputs.';
@@ -226,5 +236,40 @@
     chart.setPointerCapture(e.pointerId); place(e);
   });
   chart.addEventListener('pointermove',e=>{if(chart.hasPointerCapture(e.pointerId))place(e);});
-  weights(signal,0);
+  function renderStory() {
+    const {people,scenes,sentences,inputs,count,fraction,neutral}=model.story;
+    const details={
+      first:people[0], second:people[1], count, fraction, neutral, verb:scenes[0].verb,
+      forward:inputs[0].slice(0,-1), reverse:inputs[1].slice(0,-1), action:scenes[0].action
+    };
+    renderVignette();
+    story.setAttribute('aria-label','An interactive example with eight '+details.count+'-word sentences');
+    many('[data-story]').forEach(el=>el.textContent=details[el.dataset.story]);
+    const examples=many('.examples tbody tr');
+    const conditions=many('.map-note tbody tr');
+    scenes.forEach(({label,verb,v},i)=>{
+      sceneButtons[i].textContent=label;
+      lines[i].querySelector('title').textContent=verb;
+      const value=String(v).replace('-','−');
+      examples[i].cells[0].textContent=inputs[2*i];
+      examples[i].cells[1].textContent=inputs[2*i+1];
+      examples[i].cells[2].textContent=value;
+      conditions[i].cells[0].textContent=verb+' ('+value+')';
+    });
+    sentences.forEach(({name,subject,scene},i)=>{
+      buttons[i].textContent=name;
+      vertices[i].title.textContent=name;
+      vertices[i].subject.textContent=subject;
+      vertices[i].verb.textContent=scene.verb;
+    });
+    go(step);
+    weights(Number(axes[0].value),Number(axes[1].value));
+  }
+  function revealSentences() {
+    if(location.hash==='#sentences') one('#sentences').open=true;
+  }
+  window.addEventListener('hashchange',revealSentences);
+  document.addEventListener('editionchange',renderStory);
+  renderStory();
+  revealSentences();
 })();

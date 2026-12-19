@@ -9,12 +9,12 @@
   <meta name="theme-color" content="#fafaf7">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Does Mean Pooling Erase Text?">
-  <meta property="og:description" content="Grandma knits Mia a scarf. Mia knits Grandma a scarf. Can a single average tell us who knitted the scarf?">
+  <meta property="og:description" content="Same words, different order. Can a single average tell us who did what? Explore eight sentences and a proof about mean pooling.">
   <meta property="og:url" content="https://manu-research.github.io/mean-pooling/">
   <meta property="og:image" content="https://manu-research.github.io/mean-pooling/share.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Does Mean Pooling Erase Text? Four points on a sphere show the shared directions of eight five-word sentences.">
+  <meta property="og:image:alt" content="Does Mean Pooling Erase Text? Four points on a sphere show the shared directions of eight sentences.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://manu-research.github.io/mean-pooling/">
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
@@ -58,13 +58,14 @@
   </header>
   <main class="wrap" id="main">
     <div class="article-title">
-      <p class="eyebrow">ICLR 2027 <span>·</span> Manu, first author</p>
+      <p class="eyebrow">ICLR 2027 <span>·</span> Manu, first author <span class="letter-title">The Christmas letter</span></p>
       <h1>Does Mean Pooling <i>Erase Text?</i></h1>
       <div class="vignette">
         <span>Grandma knits Mia a scarf.</span>
-        <em>Twenty <span class="years">years</span><span class="christmases">Christmases</span> later</em>
+        <em>Twenty years later</em>
         <span>Mia knits Grandma a scarf.</span>
       </div>
+      <p class="letter-ending"></p>
     </div>
 
     <section class="story night" id="illustration" aria-label="An interactive example with eight five-word sentences" hidden>
@@ -101,14 +102,24 @@
     <noscript><p class="prose">With fixed word vectors, swapping Grandma and Mia leaves the average unchanged. Letting each verb carry a signal from the preceding name separates all eight sentences. Enable JavaScript to rotate the sphere and vary the weights.</p></noscript>
     <div class="after-figure">
       <p><em>Figure 1.</em> A toy model of eight sentences. Each word counts as one token. Each dot represents the direction of an average. In the last step we round the coordinates before projecting the stored vectors back onto the sphere.</p>
-      <details class="derivation">
-        <summary>How the points are calculated</summary>
-        <p>Each sentence has five words. The two names exchange places while the verb and the last two words stay fixed. We chose the following numbers to make the geometry easy to see.</p>
-        <p>Every word contributes ⅗ to the third coordinate. For the first coordinate, Grandma contributes +1, Mia contributes −1, and the last two words each contribute zero. The verb contributes its value <var>v</var>. We use 3 for “knits”, 1 for “makes”, −1 for “reads” and −3 for “sings”.</p>
-        <p>Only the verb contributes to the second coordinate. It reads the sign <var>s</var> of the preceding name and contributes <var>s(2α + vβ)</var>. The names cancel in the first coordinate, so the five vectors sum to</p>
+      <details class="derivation" id="sentences">
+        <summary>All eight sentences and how the points are calculated</summary>
+        <p>Each sentence has <span data-story="count">five</span> words. Only the two names trade places within a pair. We chose the following verb values to make the geometry easy to see.</p>
+        <table class="equations examples">
+          <thead><tr><th scope="col" data-story="first">Grandma</th><th scope="col" data-story="second">Mia</th><th scope="col">Value <var>v</var></th></tr></thead>
+          <tbody>
+            <tr><td>Grandma knits Mia a scarf.</td><td>Mia knits Grandma a scarf.</td><td>3</td></tr>
+            <tr><td>Grandma makes Mia hot chocolate.</td><td>Mia makes Grandma hot chocolate.</td><td>1</td></tr>
+            <tr><td>Grandma reads Mia a story.</td><td>Mia reads Grandma a story.</td><td>−1</td></tr>
+            <tr><td>Grandma sings Mia a carol.</td><td>Mia sings Grandma a carol.</td><td>−3</td></tr>
+          </tbody>
+        </table>
+        <p>In the first coordinate, <span data-story="first">Grandma</span> contributes +1 and <span data-story="second">Mia</span> contributes −1. The verb contributes its value <var>v</var>. <span data-story="neutral">The last two words each contribute zero.</span></p>
+        <p>Only the verb contributes to the second coordinate. It reads the sign <var>s</var> of the preceding name and contributes <var>s(2α + vβ)</var>.</p>
+        <p>Every word contributes <span data-story="fraction">⅗</span> to the third coordinate. The names cancel in the first coordinate, so the <span data-story="count">five</span> vectors sum to</p>
         <p class="equation">S = (v, s(2α + vβ), 3).</p>
-        <p>Dividing by five gives the mean. Normalising either the sum or the mean gives the direction <var>S/‖S‖</var>. Since the last coordinate is always 3, two sums have the same direction exactly when they are equal.</p>
-        <p>Step 1 sets both weights to zero. Both scarf sentences give (3, 0, 3). Step 2 sets α to ½ and keeps β at zero. Now “Grandma knits Mia a scarf” gives (3, 1, 3) and “Mia knits Grandma a scarf” gives (3, −1, 3).</p>
+        <p>Dividing by <span data-story="count">five</span> gives the mean. Normalising either the sum or the mean gives the direction <var>S/‖S‖</var>. Since the last coordinate is always 3, two sums have the same direction exactly when they are equal.</p>
+        <p>Step 1 sets both weights to zero. Both sentences with “<span data-story="verb">knits</span>” give (3, 0, 3). Step 2 sets α to ½ and keeps β at zero. Now “<span data-story="forward">Grandma knits Mia a scarf</span>” gives (3, 1, 3) and “<span data-story="reverse">Mia knits Grandma a scarf</span>” gives (3, −1, 3).</p>
         <p>Step 3 rounds each normalised coordinate to the nearest multiple of 2<sup>−n</sup>, where <var>n</var> is the number of fractional bits. We count distinct stored triples before projecting them onto the sphere for display.</p>
       </details>
     </div>
@@ -127,7 +138,7 @@
           <p class="eyebrow">A worked example</p>
           <h3 id="map-title">Where can two sequences coincide?</h3>
           <p>In this example the verb can carry a hint about who performed the action. The weight α sets a common strength for that hint. The weight β lets it vary with the verb. Each point on the grid picks both weights.</p>
-          <p>Eight sentences give 28 pairs. In 24 of them the verbs already differ. Each of the other four pairs shares a direction along one amber line. Try “On a line” to find out when we lose track of who knitted the scarf.</p>
+          <p>Eight sentences give 28 pairs. In 24 of them the verbs already differ. Each of the other four pairs shares a direction along one amber line. Try “On a line” to find out when we lose track of who <span data-story="action">knitted the scarf</span>.</p>
         </div>
         <div id="pairs" class="night proof-panel">
           <div class="proof-controls">
