@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Does Mean Pooling Erase Text? — An interactive explanation by Manu</title>
+  <meta name="description" content="Explore how a Transformer can preserve token order through mean pooling. An interactive guide to generic spherical injectivity, numerical precision and text recovery by Manu.">
+  <meta name="author" content="Manu">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does Mean Pooling Erase Text?">
+  <meta property="og:description" content="Eight sequences, a unit sphere and a proof about the information a single vector can retain.">
+  <meta property="og:url" content="https://manu-research.github.io/mean-pooling/">
+  <meta property="og:image" content="https://manu-research.github.io/mean-pooling/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Does Mean Pooling Erase Text? Four points on a sphere show the shared directions of eight three-token sequences.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://manu-research.github.io/mean-pooling/">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="pooling.css">
+  <script>
+    try {
+      const preference = localStorage.getItem('appearance');
+      if (preference === 'light' || preference === 'dark') document.documentElement.dataset.theme = preference;
+    } catch {}
+  </script>
+  <script defer src="../site.js"></script>
+  <script defer src="model.js"></script>
+  <script defer src="sphere.js"></script>
+  <script defer src="explore.js"></script>
+</head>
+<body class="paper" id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M7 17C4 16 1 14 1 12c0-3 5-5 11-5s11 2 11 5c0 2.7-4 5-10 5m3-3-3 3 3 3"/></symbol>
+  </svg>
+  <header class="wrap masthead">
+    <a href="../index.html" class="brand" aria-label="Manu, home"><img src="../mark.svg" width="53" height="40" alt=""> Manu</a>
+    <nav id="menu" aria-label="Article">
+      <a href="#illustration" aria-current="location">Illustration</a>
+      <a href="#theorem">Theorem</a>
+      <a href="#results">Results</a>
+    </nav>
+    <a class="cv" href="https://openreview.net/forum?id=zJD5hkamGW">Paper <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme icon-button" aria-label="Switch to dark mode" hidden>
+      <svg class="light-only" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.25A9.15 9.15 0 0 1 9.75 3.3 9 9 0 1 0 20.7 14.25Z"/></svg>
+      <svg class="dark-only" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+    </button>
+    <button class="toggle icon-button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+    </button>
+  </header>
+  <main class="wrap" id="main">
+    <div class="article-title">
+      <p class="eyebrow">ICLR 2027 <span>·</span> Manu, first author</p>
+      <h1>Does Mean Pooling <i>Erase Text?</i></h1>
+      <p>Averaging ignores order. How can a single vector still tell <b>AAB</b> from <b>ABA</b>?</p>
+    </div>
+
+    <section class="story night" id="illustration" aria-label="An interactive example with three tokens" hidden>
+      <div class="narrative">
+        <div role="group" aria-label="Illustration step" class="chapters">
+          <button type="button" data-step="0" aria-pressed="true"><span>01</span> Mean</button>
+          <button type="button" data-step="1" aria-pressed="false"><span>02</span> Context</button>
+          <button type="button" data-step="2" aria-pressed="false"><span>03</span> Precision</button>
+        </div>
+        <div class="chapter-copy" aria-live="polite" aria-atomic="true">
+          <h2>Eight sequences. <br>Four directions.</h2>
+          <p>Use a fixed vector for A and another for B. Average the three vectors, then keep only the direction. AAB, ABA and BAA have the same counts, so they land on one point.</p>
+        </div>
+        <div class="rounding" hidden>
+          <label for="precision">Fractional bits <output for="precision">1</output></label>
+          <input type="range" id="precision" min="0" max="4" step="1" value="1">
+          <div aria-hidden="true"><span>Coarse</span><span>Fine</span></div>
+        </div>
+        <button type="button" class="primary-link advance"><span>Add context</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="stage-plot">
+        <div class="orbit full-globe">
+          <canvas tabindex="0" role="img" aria-label="Eight sequences projected onto the unit sphere. Use the arrow keys to rotate or Home to reset. Select a sequence below for a text reading."></canvas>
+          <button type="button" class="reset-view" aria-label="Reset sphere rotation" title="Reset rotation"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+        </div>
+        <div class="plot-key"><span class="single">Unique</span><span class="shared">Shared</span><span class="rotate"><svg aria-hidden="true"><use href="#rotate"/></svg>Drag to rotate</span></div>
+      </div>
+      <div class="inspector">
+        <div class="strings" role="group" aria-label="Select a sequence"></div>
+        <p class="reading" aria-live="polite"></p>
+      </div>
+    </section>
+    <noscript><p class="prose">With just two tokens, the eight strings of length three produce four different averages if each token has a fixed vector. Giving each token a signal from its predecessor separates all eight strings in the example below. Turn on JavaScript to rotate the sphere and explore this example.</p></noscript>
+    <div class="after-figure">
+      <p><em>Figure 1.</em> An illustrative model with three tokens per sequence. Each dot shows a vector’s direction. The last step rounds the coordinates and projects the stored vectors back onto the sphere.</p>
+      <details class="derivation">
+        <summary>How the points are calculated</summary>
+        <p>Give A the value +1 and B the value −1. Write a sequence as <var>(a, b, c)</var>. At position <var>i</var>, use the vector <var>(current value, α × previous value, 1)</var>. The first token uses itself as its predecessor.</p>
+        <p>The sum of the three vectors is</p>
+        <p class="equation">S = (a + b + c, α(2a + b), 3).</p>
+        <p>Dividing by three gives the mean. Normalising either the sum or the mean gives the same direction <var>S/‖S‖</var>. The last coordinate of the sum is always 3, so two sums have the same direction exactly when they are equal.</p>
+        <p>Step 1 sets α to 0. Step 2 sets α to ½, so AAB and ABA give sums (1, 1.5, 3) and (1, 0.5, 3). In step 3 we round each normalised coordinate to the nearest multiple of 2<sup>−n</sup>, where <var>n</var> is the number of fractional bits. We count distinct stored triples before projecting them onto the sphere for display. This simple fixed-point grid illustrates rounding in isolation.</p>
+      </details>
+    </div>
+
+    <section class="article-section" id="theorem" aria-labelledby="theorem-heading">
+      <p class="eyebrow">The theoretical result</p>
+      <h2 id="theorem-heading">Generic spherical injectivity</h2>
+      <div class="theorem-intro">
+        <p class="statement">For <i>almost every</i> parameter setting, <i>every</i> distinct sequence has its own direction.</p>
+        <p class="scope">For the Transformer families we studied, fix a supported sequence length. Average all final token states of each unprompted input, then normalise the result. The theorem assumes exact arithmetic and makes no guarantee for any particular trained model.</p>
+      </div>
+      <p class="prose">The proof starts with just one pair of sequences at a time. We can use a different parameter setting to separate each pair. How does that tell us that almost every setting separates all pairs at once?</p>
+
+      <section class="map-demo" aria-labelledby="map-title" hidden>
+        <div class="map-copy">
+          <p class="eyebrow">A worked example</p>
+          <h3 id="map-title">Where can two sequences coincide?</h3>
+          <p>Give the model two weights. The first, α, controls the signal from one token back. The second, β, controls the signal from two tokens back. Each point on the grid picks both weights.</p>
+          <p>Eight sequences give 28 pairs. In 22 of them, the token counts already differ. The other six can share a direction only on the three amber lines. Try “On a line” to see which pairs coincide.</p>
+        </div>
+        <div class="night proof-panel">
+          <div class="proof-controls">
+            <div class="presets" role="group" aria-label="Choose example weights">
+              <button data-a="10" data-b="0" aria-pressed="true">Off the lines</button>
+              <button data-a="12" data-b="-4" aria-pressed="false">On a line</button>
+              <button data-a="0" data-b="0" aria-pressed="false">At the origin</button>
+            </div>
+            <div class="map-reading" aria-live="polite" aria-atomic="true">
+              <strong></strong><span></span>
+            </div>
+          </div>
+          <div class="map-panels">
+            <figure class="parameter-figure">
+              <h4>Parameter space</h4>
+              <svg class="parameter-map" viewBox="0 0 500 362" role="img" aria-labelledby="map-desc">
+                <title id="map-desc">Parameter space. Amber lines show the three possible conditions for overlap. Drag the highlighted point or use the weight sliders to choose both parameters.</title>
+                <defs>
+                  <pattern id="grid" x="32" y="17" width="27.25" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0H27.25" fill="none" stroke="currentColor" opacity=".25" stroke-width="1"/></pattern>
+                </defs>
+                <rect x="32" y="17" width="436" height="320" fill="url(#grid)" stroke="currentColor" stroke-opacity=".32"/>
+                <path d="M32 177H468" stroke="currentColor" opacity=".6"/>
+                <g class="loci" fill="none"><path d="M250 17V337"/><path d="M32 123.6667L468 230.3333"/><path d="M32 70.3333L468 283.6667"/></g>
+                <g class="axis-text">
+                  <text x="250" y="13" text-anchor="middle">β</text><text x="478" y="181">α</text>
+                  <text x="23" y="22" text-anchor="end">1</text><text x="23" y="341" text-anchor="end">−1</text>
+                  <text x="32" y="355" text-anchor="middle">−1</text><text x="250" y="355" text-anchor="middle">0</text><text x="468" y="355" text-anchor="middle">1</text>
+                </g>
+                <g class="cursor" transform="translate(359 177)">
+                  <circle r="17" opacity=".16"/><circle r="8"/><circle r="2.5"/>
+                </g>
+              </svg>
+              <div class="parameters">
+                <label for="alpha"><span>α</span> <input type="range" id="alpha" aria-label="Alpha" min="-20" max="20" step="1" value="10"><output for="alpha">0.50</output></label>
+                <label for="beta"><span>β</span> <input type="range" id="beta" aria-label="Beta" min="-20" max="20" step="1" value="0"><output for="beta">0.00</output></label>
+              </div>
+              <figcaption>Drag the point or use the sliders. Each step is 0.05.</figcaption>
+            </figure>
+            <figure class="pair-figure">
+              <h4>All 28 pairs</h4>
+              <svg class="pair-map" viewBox="0 0 440 362" role="img" aria-label="Each line joins a pair of sequences. Bright amber curves connect sequences with the same output.">
+                <defs>
+                  <radialGradient id="dial">
+                    <stop stop-color="#1b6556" stop-opacity=".48"/>
+                    <stop offset=".76" stop-color="#138574" stop-opacity=".08"/>
+                    <stop offset="1" stop-color="#15836f" stop-opacity="0"/>
+                  </radialGradient>
+                  <filter id="flare" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+                </defs>
+                <circle cx="220" cy="181" r="172" fill="url(#dial)"/>
+                <circle cx="220" cy="181" r="146" stroke="#71efce" stroke-opacity=".38" stroke-dasharray="1 5"/>
+                <circle cx="220" cy="181" r="135" stroke="#71efce" stroke-opacity=".28"/>
+                <g class="pair-lines"></g><g class="pair-nodes"></g>
+              </svg>
+              <div class="plot-key"><span class="single">Separated</span><span class="shared">Same output</span></div>
+              <figcaption class="pairs-text"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <div class="after-figure map-note">
+        <p><em>Figure 2.</em> Three lines have zero area in the plane. Every choice of real weights outside those lines separates all 28 pairs at once. That’s what “almost every” means here.</p>
+        <details class="derivation">
+          <summary>Why exactly three lines?</summary>
+          <p>For a two-token lookback, use the first token when the offset would reach past the beginning. All three positions then see <var>a</var>. The new sum is</p>
+          <p class="equation">S = (a + b + c, α(2a + b) + 3βa, 3).</p>
+          <p>AAB, ABA and BAA all sum to 1 in the first coordinate. Their second coordinates are 3α + 3β, α + 3β and −α − 3β. Equating them two at a time gives the following conditions.</p>
+          <table class="equations">
+            <thead><tr><th>Pair</th><th>Same direction when</th></tr></thead>
+            <tbody>
+              <tr><td>AAB and ABA</td><td>α = 0</td></tr>
+              <tr><td>ABA and BAA</td><td>α + 3β = 0</td></tr>
+              <tr><td>AAB and BAA</td><td>2α + 3β = 0</td></tr>
+            </tbody>
+          </table>
+          <p>Exchanging A and B flips both variable coordinates and gives the other three pairs, with the same three conditions. The sliders sample a grid. The lines describe all real-valued weights, and they have zero area in the continuous plane.</p>
+        </details>
+      </div>
+
+      <div class="proof">
+        <h3>From one pair to every pair</h3>
+        <p>The toy model has straight lines. In the paper the parameter space has many more dimensions, and the exceptional sets can be curved. The proof uses a property they share.</p>
+        <ol>
+          <li><strong>Separate one pair.</strong> For any two different sequences, construct a legal parameter setting where their pooled vectors point in noncollinear directions. This setting is a <em>witness</em> for that pair.</li>
+          <li><strong>Exclude a set of measure zero.</strong> Choose two coordinates that show the separation at the witness. Their determinant is a real analytic function of the parameters. It vanishes whenever that pair collides. Since it is nonzero at the witness, its zero set has measure zero.</li>
+          <li><strong>Take all pairs together.</strong> A finite vocabulary at a fixed length gives finitely many pairs. The union of their exceptional sets still has measure zero. We also exclude settings where any pooled vector vanishes. Every remaining setting separates every pair.</li>
+        </ol>
+        <details class="derivation">
+          <summary>Formal statement and proof assumptions</summary>
+          <p>Fix a finite input set <var>𝒳 ⊆ 𝒱<sup>T</sup></var> and an open, connected domain <var>Ω ⊆ ℝ<sup>p</sup></var> of independent real parameters. For each input assume the mean <var>m<sub>θ</sub>(x) ∈ ℝ<sup>d</sup></var>, with <var>d ≥ 2</var>, is real analytic in θ. Let</p>
+          <math display="block" aria-label="F theta of x is the pooled mean divided by its Euclidean norm">
+            <msub><mi>F</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+            <mfrac><mrow><msub><mi>m</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>‖</mo><msub><mi>m</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mo>‖</mo><mn>2</mn></msub></mrow></mfrac><mo>.</mo>
+          </math>
+          <p>Suppose each input has a witness with a nonzero mean and each distinct pair has a witness with noncollinear means. Then on a relatively open, dense subset of Ω whose complement has Lebesgue measure zero, <var>F<sub>θ</sub></var> is defined and injective on all of <var>𝒳</var>.</p>
+          <p>For each pair, choose coordinates <var>j,k</var> at its witness so that the following determinant is nonzero, writing <var>u = m<sub>θ</sub>(x)</var> and <var>v = m<sub>θ</sub>(x′)</var>.</p>
+          <p class="equation">D(θ) = u<sub>j</sub> v<sub>k</sub> − u<sub>k</sub> v<sub>j</sub></p>
+          <p>Equal directions imply D = 0. The converse need not hold. A nontrivial real analytic function on a connected open set has a zero set of measure zero. Apply this fact to the selected determinants and to each squared norm. Their finite union is relatively closed and null.</p>
+        </details>
+        <details class="derivation">
+          <summary>How the Transformer construction works</summary>
+          <p>Count tokens while looking back a fixed number of positions, stopping at position one. At offset zero this counts the original tokens. At the largest offset it counts only the first token. Decreasing the offset one step at a time reveals the other tokens in order. So some offset and token must distinguish any chosen pair.</p>
+          <p>In the paper, we construct a rotary position embedding (RoPE) attention head that approximates a separating offset with finite softmax scores. A shared anchor and a token marker preserve the separation through the residual path, final RMSNorm and pooling. The construction establishes the existence of a witness. A trained head may behave differently.</p>
+          <p>The specific causal construction uses all positions, unprompted fixed-length inputs and freedom to choose embeddings, projections and other parameters as specified in the paper. For the Llama-2 family the result covers each fixed length from 2 to 4,096. The grouped-query and bidirectional extensions have their own conditions. See the proof appendix on <a href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview</a> for the exact architectural scope.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="results" class="article-section" aria-labelledby="result-title">
+      <p class="eyebrow">The experiment</p>
+      <h2 id="result-title">Can we recover the text?</h2>
+      <p class="prose">Two directions can be distinct and still be too close to tell apart after rounding. Even when the stored vector is unique, a search can miss the original text. We tested recovery separately.</p>
+      <figure class="results-figure">
+        <div class="score">
+          <strong>72.6%</strong>
+          <p>We recovered all eight tokens, in order, for <b>726 of 1,000</b> AG-News passages.</p>
+        </div>
+        <div class="result-grid" role="img" aria-label="726 exact matches in green and 274 other outcomes in grey, out of 1,000 trials"><div></div></div>
+        <figcaption>Each dot represents one passage. Outcomes are grouped by exact match. The 95% bootstrap interval for exact match was 69.9% to 75.3%.</figcaption>
+      </figure>
+      <p class="prose">We embedded each eight-token window separately with Nemotron-3-Embed-8B and its public passage prefix. We had access to the model weights and could query the model. Across individual token positions, accuracy was 87.54%. The theorem concerns unprompted inputs, so it doesn’t directly apply to this experiment.</p>
+      <p class="prose">In separate experiments without a passage prefix, exact recovery fell sharply at 16 and 32 tokens. The question I took away from this work is how to tell whether a representation has lost information or our reconstruction method has simply missed it.</p>
+      <div class="outro"><a class="primary-link" href="https://openreview.net/forum?id=zJD5hkamGW">Read the paper on OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a><a href="../index.html#research" class="inline-link">More research <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../index.html">← Manu’s profile</a><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

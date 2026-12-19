@@ -13,6 +13,10 @@
   <meta property="og:description" content="Research in natural language processing, language model evaluation and reinforcement learning at Western Sydney University and UNSW.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mean-pooling/pooling.css">
+  <script defer src="mean-pooling/model.js"></script>
+  <script defer src="mean-pooling/sphere.js"></script>
+  <script defer src="mean-pooling/explore.js"></script>
   <script>
     try {
       const preference = localStorage.getItem('appearance');
@@ -94,8 +98,32 @@
       </figure>
     </section>
     <section id="research" class="section" aria-labelledby="research-title">
+      <article id="pooling" class="feature night" aria-labelledby="research-title">
+        <div class="feature-copy">
+          <p class="eyebrow">Featured research</p>
+          <h2 id="research-title"><a href="mean-pooling/">Does Mean Pooling <i>Erase Text?</i></a></h2>
+          <p>Averaging ignores order. How can a Transformer still tell AAB from ABA? Our theorem shows when every sequence of a fixed length keeps its own direction after pooling.</p>
+          <div class="feature-links">
+            <a class="primary-link" href="mean-pooling/">Explore the proof <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="paper-link" href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+          <p class="paper-credit">First author · Accepted at ICLR 2027</p>
+        </div>
+        <div class="mini" data-mini hidden>
+          <div class="orbit">
+            <canvas tabindex="0" role="img" aria-label="Unit sphere showing eight sequences. Drag or use the arrow keys to rotate. Press Home to reset."></canvas>
+            <button type="button" class="reset-view" aria-label="Reset sphere rotation" title="Reset rotation"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+          </div>
+          <div class="mini-controls">
+            <span class="mini-total" aria-live="polite"></span>
+            <button type="button" role="switch" aria-checked="false" class="context-switch"><span aria-hidden="true"></span>Context</button>
+          </div>
+          <p class="mini-status" aria-live="polite">Illustration · Select a point to inspect it</p>
+        </div>
+        <noscript><img class="diagram" src="art/pooling.svg" width="240" height="154" alt="Illustration of three layers of token representations"></noscript>
+      </article>
       <div class="section-head">
-        <h2 id="research-title">Selected research</h2>
+        <h2>More research &amp; projects</h2>
         <div class="filters" role="group" aria-label="Filter research" hidden>
           <button type="button" data-show="all" aria-pressed="true">All</button>
           <button type="button" data-show="paper" aria-pressed="false">Papers</button>
@@ -104,25 +132,6 @@
         <span aria-live="polite" class="visually-hidden" id="count"></span>
       </div>
       <div class="works">
-        <article class="work" data-kind="paper" id="pooling">
-          <img class="diagram" src="art/pooling.svg" alt="" width="240" height="154">
-          <div>
-            <p class="meta"><strong>ICLR 2027</strong> <span>Accepted</span></p>
-            <h3><a href="https://openreview.net/forum?id=zJD5hkamGW">Does Mean Pooling Erase Text?</a></h3>
-            <p>In one test, we recovered the exact text of 72.6% of eight-token passages from their Nemotron-3 embeddings.</p>
-            <div class="actions">
-              <a href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a>
-              <details>
-                <summary>Research note</summary>
-                <div class="note">
-                  <p>I expected averaging to make word order particularly hard to recover. In this experiment, the input was a single vector for the whole passage. We counted a match only if every token appeared in the right place. The result depends on the model, the passage length and our access to the embedding model.</p>
-                  <p>The question I took away from this work is how to tell whether a representation has lost information or our reconstruction method has simply missed it.</p>
-                  <p class="credit">I led this study and wrote the original draft.</p>
-                </div>
-              </details>
-            </div>
-          </div>
-        </article>
         <article class="work" data-kind="paper" id="over-generation">
           <img class="diagram" src="art/generation.svg" alt="" width="240" height="154">
           <div>

@@ -1,0 +1,332 @@
+@font-face{font-family:Newsreader;src:url("../fonts/newsreader-italic.woff2") format("woff2");font-style:italic;font-weight:200 800;font-display:swap}
+.eyebrow {font:400 12.5px/1.55 var(--mono); color:var(--accent); text-transform:uppercase; letter-spacing:.066em}
+.eyebrow span {margin-inline:.26em}
+.paper .brand {font:520 29px/1 var(--serif); letter-spacing:-.04em; gap:12px; align-items:flex-end}
+.paper .brand img {width:45px}
+.paper .masthead .cv {padding-inline:16px}
+.paper .article-title {padding:52px 0 32px}
+.article-title h1 {font-size:clamp(46px,6.35vw,82px); letter-spacing:-.035em; font-weight:455; line-height:1.03; margin:16px 0 9px -.036em; text-wrap:balance}
+.article-title h1 i,.statement i {color:var(--accent); font-weight:440}
+.article-title p:last-child {font-size:clamp(17px,1.6vw,21px); letter-spacing:-.018em; text-wrap:pretty}
+.article-title b {font:inherit; color:var(--ink); font-weight:620}
+.night {
+  --sea:#87f1d0; --honey:#ffca85; --faint:#b4ccc5; --edge:#a5dacc40;
+  background:radial-gradient(ellipse 70% 120% at 78% 34%,#0b332f 0%,transparent 75%),linear-gradient(130deg,#0a2421,#071e1d 57%,#061c20);
+  color:#f4fbf7; position:relative; isolation:isolate; overflow:hidden;
+  border-radius:20px;
+}
+.night::before {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(#cffffc2b .8px,transparent 1px) 0 0 / 22px 22px;
+  mask-image:linear-gradient(90deg,transparent 10%,#000 80%,transparent 110%);
+}
+.night .eyebrow {color:var(--sea)}
+.night h2 {color:inherit}
+.night ::selection {color:#0c2b24;background:var(--sea)}
+.night :focus-visible {outline-color:var(--sea)}
+.night input:focus-visible {outline-offset:0}
+.night button:hover,.night a:hover {color:white}
+.primary-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:15px; min-height:46px;
+  font:560 15px/1.35 var(--sans); padding:12px 19px;
+  transition:background-color .15s,color .15s; background:var(--accent); border-radius:8px; color:var(--paper);
+}
+.primary-link:hover {color:var(--paper); background:var(--accent-hover); text-decoration:none}
+.night .primary-link {background:var(--sea); color:#0c2b24}
+.night .primary-link:hover {background:#c4f9e7; color:#071d19}
+.night .primary-link svg,.outro .primary-link svg {width:18px; height:18px; stroke-width:1.9}
+.feature {display:grid; grid-template-columns:1fr .99fr; align-items:center; gap:1%; margin-bottom:53px}
+.feature-copy {padding:50px 0 48px clamp(28px,4.25vw,60px)}
+.feature h2 {font-size:clamp(33px,3.85vw,52px); margin:23px 0 16px; text-wrap:balance; letter-spacing:-.035em; line-height:1.02}
+.feature h2 i {display:block; color:var(--sea); font-weight:440; white-space:nowrap}
+.feature h2 a:hover {text-decoration:none}
+.feature h2+p {font-size:17px; color:#d3e1dc; line-height:1.56; max-width:43ch; text-wrap:pretty}
+.feature-links,.paper-link,.mini-controls,.context-switch,.plot-key,.rotate,.inspector,.chapters,.presets,.outro,.map-reading {display:flex;align-items:center}
+.feature-links {margin:27px 0 20px; gap:26px}
+.paper-link {gap:5px; font-size:15px}
+.paper-link svg {width:15px; height:15px}
+.paper-credit,.mini-status {color:var(--faint); font-size:13px}
+.mini {padding:15px 20px 25px 0; min-width:0}
+.orbit {position:relative; isolation:isolate}
+.orbit canvas {width:100%;height:100%;aspect-ratio:auto;outline-offset:-5px; border-radius:12px; touch-action:pan-y}
+.orbit .reset-view {width:36px; height:36px; position:absolute; z-index:1;right:4%;top:5%; border:1px solid var(--edge);border-radius:50%;display:grid;place-items:center;color:var(--faint);background:#0416124d}
+.reset-view:hover {background:#d0fff81c}
+.reset-view svg {width:17px;height:17px}
+.mini .orbit {height:clamp(260px,27.6vw,360px)}
+.mini-controls {justify-content:center; gap:22px; font-size:14px; font-weight:490}
+.mini-total {font-variant-numeric:tabular-nums}
+.context-switch {gap:8px; color:var(--faint); min-height:38px; font-size:14px}
+.context-switch span {width:34px; height:20px; background:#4c6664; border-radius:20px; padding:3px; text-align:left}
+.context-switch span::before {content:""; width:14px; height:14px; background:white; display:block; border-radius:50%; transition:transform .22s}
+.context-switch[aria-checked="true"] span {background:var(--sea)}
+.context-switch[aria-checked="true"] span::before {transform:translateX(14px);background:#122c25}
+.mini-status {text-align:center; text-wrap:balance; margin-top:3px}
+.feature noscript {padding:3rem}
+.feature noscript img {max-width:80%; margin:auto}
+.story {display:grid; grid-template-columns:45% 1fr; grid-template-rows:auto auto; padding:0 clamp(24px,3.8vw,54px) 0; column-gap:1%; border-radius:19px}
+.narrative {padding:42px 0; align-self:center; z-index:1; min-width:0}
+.chapters {gap:clamp(14px,2.1vw,29px); margin-bottom:35px}
+.chapters button {position:relative; border-bottom:2px solid transparent; color:#b2c7c3; font-size:14px; font-weight:510; padding:8px 0; white-space:nowrap}
+.chapters button span {font:12px var(--mono); margin-right:3px}
+.chapters button[aria-pressed=true] {color:var(--sea); border-color:currentColor}
+.chapter-copy {max-width:400px; padding-right:4px}
+.chapter-copy h2 {font-size:clamp(37px,4.1vw,55px); letter-spacing:-.038em; font-weight:440; line-height:1.03; padding-top:0; margin-bottom:13px}
+.chapter-copy p {font-size:17px; line-height:1.56; color:#d4e6e0; text-wrap:pretty}
+.advance {margin-top:25px; min-width:163px; justify-content:space-between}
+.final-step .advance svg {transform:rotate(90deg)}
+.final-step .chapter-copy h2 {font-size:clamp(34px,3.6vw,48px)}
+.rounding {margin-top:18px; max-width:365px; padding-right:10px}
+.rounding input {color-scheme:dark;display:block;width:100%; margin:0; height:29px; accent-color:var(--sea); cursor:pointer}
+.rounding label,.rounding>div {display:flex; justify-content:space-between; color:var(--faint);font-size:13px}
+.rounding output {color:var(--sea);font:13px var(--mono)}
+.rounding>div {font-size:12px; margin-top:-2px}
+.stage-plot {min-width:0; padding:0 0 19px;display:flex;flex-direction:column}
+.full-globe {min-height:390px; height:100%; flex:1; margin-right:-4%}
+.full-globe canvas {position:absolute;inset:0}
+.full-globe .reset-view {right:0;top:7%}
+.plot-key {font-size:13px; gap:20px; color:var(--faint); padding:0 1% 0 5%; justify-content:center}
+.single,.shared {display:inline-flex; align-items:center; gap:7px}
+.single::before,.shared::before {display:inline-block;content:"";width:8px;height:8px;border-radius:50%;background:var(--sea)}
+.shared::before {background:var(--honey);outline:1px solid var(--honey);outline-offset:2px}
+.rotate {gap:6px; border-left:1px solid var(--edge);padding-left:20px}
+.rotate svg{width:20px;height:20px}
+.inspector {grid-column:1/-1;justify-content:space-between; gap:20px; border-top:1px solid var(--edge); padding:21px 0 23px;min-height:100px}
+.strings {display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.strings button {min-width:48px;min-height:38px; border:1px solid var(--edge); padding:0 10px; border-radius:6px; color:#dfede9;font:14px var(--mono)}
+.strings button:hover {border-color:var(--sea)}
+.strings .matches {color:var(--honey); border-color:#e39e567f}
+.strings button[aria-pressed=true] {color:#091f1b;background:var(--sea);border-color:var(--sea)}
+.reading {text-align:right; font-size:15px; line-height:1.45; color:#f7fffc; text-wrap:pretty}
+.reading span {display:block; color:var(--faint); margin-top:4px; font:13px/1.5 var(--mono)}
+.after-figure {margin-top:18px; display:grid; grid-template-columns:1fr auto; gap:16px 32px; align-items:baseline}
+.after-figure>p {max-width:76ch; color:var(--muted); font-size:14px; text-wrap:pretty}
+.after-figure em {font:italic 450 17px var(--serif);color:var(--accent)}
+.derivation summary {color:var(--accent); font-weight:550; font-size:15px; padding:8px 4px 8px 0}
+.derivation[open] {grid-column:1/-1}
+.derivation[open] summary {margin-bottom:8px}
+.derivation p,.derivation table {font-size:16px; line-height:1.68; max-width:75ch; text-wrap:pretty}
+.derivation p+p,.derivation table+p {margin-top:12px}
+.derivation .equation {font:450 23px/1.65 var(--serif);color:var(--ink); letter-spacing:.01em; margin:16px 0; text-align:center; padding:14px 12px 10px; background:var(--subtle); border-radius:6px; max-width:720px}
+.derivation var {font:italic 450 1.15em var(--serif);color:var(--ink)}
+.derivation a {color:var(--accent); text-decoration:underline}
+.article-section {border-top:1px solid var(--rule);margin:64px auto 0;padding:60px 0 0}
+.article-section>h2 {margin:12px 0 26px; font-size:clamp(41px,4.3vw,59px); line-height:1.12}
+.theorem-intro {display:grid; grid-template-columns:1.1fr 1fr;align-items:start;gap:6%; background:var(--wash); padding:clamp(28px,3.6vw,48px); border-radius:15px;margin-bottom:32px}
+.statement {font:450 clamp(27px,2.65vw,37px)/1.18 var(--serif); color:var(--ink); letter-spacing:-.028em;text-wrap:pretty}
+.statement i {font-weight:520}
+.scope,.prose,.proof>p,.proof li,.map-copy p:not(.eyebrow),.score p {font-size:clamp(16px,1.38vw,18px);line-height:1.63; text-wrap:pretty}
+.scope {align-self:center;color:var(--ink)}
+.prose,.proof {max-width:750px;margin-inline:auto}
+.map-demo {padding-top:38px}
+.map-copy {max-width:750px;margin:0 auto 28px}
+.map-demo h3,.proof h3 {font:485 clamp(29px,2.72vw,38px)/1.12 var(--serif); letter-spacing:-.034em; margin:12px 0 15px}
+.map-copy p+p {margin-top:9px}
+.proof-panel {padding:0 clamp(24px,3.7vw,48px) 30px}
+.proof-controls {display:flex;align-items:center;justify-content:space-between;gap:17px;flex-wrap:wrap;border-bottom:1px solid var(--edge);padding:24px 0}
+.presets {gap:8px}
+.presets button {color:#e1f1eb; border:1px solid var(--edge); font-size:14px; border-radius:7px; padding:8px 13px;font-weight:510}
+.presets button[aria-pressed=true] {background:var(--sea);color:#0c2b24;border-color:var(--sea)}
+.presets button[aria-pressed=false]:hover {border-color:var(--sea)}
+.map-reading {gap:18px;font-size:15px;font-variant-numeric:tabular-nums}
+.map-reading strong {font-weight:560;color:var(--sea);border-right:1px solid var(--edge);padding-right:18px}
+.map-panels {display:grid;grid-template-columns:1fr 1fr;margin-top:30px}
+.map-panels figure {min-width:0;text-align:center}
+.parameter-figure {border-right:1px solid var(--edge);padding-right:7%}
+.pair-figure {padding-left:7%}
+.map-panels h4 {font:400 13px/1.5 var(--mono);color:#c8e9df;letter-spacing:.08em;text-transform:uppercase}
+.parameter-map,.pair-map {display:block;width:100%;height:clamp(200px,25.5vw,338px);max-height:342px;fill:none;stroke:none;overflow:visible;margin:18px auto;color:#91bdb1;stroke-width:1}
+.parameter-map {cursor:crosshair;touch-action:none}
+.axis-text {font:16px var(--mono);fill:var(--faint)}
+.loci {stroke:var(--honey);stroke-width:2;stroke-opacity:.8}
+.loci .hit {stroke-width:3.5;stroke-opacity:1;filter:drop-shadow(0 0 5px #ffb76a90)}
+.cursor {fill:var(--sea);cursor:grab}
+.cursor.hit {fill:var(--honey)}
+.cursor circle:nth-child(2) {stroke:#082522;stroke-width:2}
+.cursor circle:last-child {fill:#082522}
+.pair-lines path {stroke:#65ffda;stroke-opacity:.56;stroke-width:1.35}
+.colliding .pair-lines path {stroke-opacity:.22}
+.pair-lines path.hit {stroke:var(--honey);stroke-opacity:1;stroke-width:3;filter:drop-shadow(0 0 4px #ffaf5999)}
+.pair-nodes g {fill:var(--sea)}
+.pair-nodes .hit {fill:var(--honey)}
+.pair-nodes text {font:16px var(--mono)}
+.parameters {display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.parameters label {display:grid;grid-template-columns:auto 1fr 48px;align-items:center;gap:8px;min-width:0}
+.parameters label span {font:italic 500 23px var(--serif);color:var(--sea)}
+.parameters output {text-align:right;font:14px var(--mono);color:var(--sea)}
+.parameters input {margin:0; height:34px; min-width:0; width:100%;accent-color:var(--sea);cursor:pointer;color-scheme:dark}
+.map-panels .plot-key {min-height:34px;padding:0}
+.map-panels figcaption {color:var(--faint);justify-content:center;padding:0;margin:8px 0 0; text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+  .loci path,.pair-lines path {transition:stroke .2s,stroke-width .2s,stroke-opacity .2s}
+  .pair-nodes g {transition:fill .2s}
+}
+.pairs-text {gap:4px 18px;flex-wrap:wrap}
+.pairs-text span {color:var(--honey);font:13px/1.5 var(--mono)}
+.map-note {margin-top:18px}
+.equations {border-collapse:collapse; width:100%; margin-top:16px}
+.equations td,.equations th {border-bottom:1px solid var(--rule);padding:6px 10px;text-align:left; font-size:15px}
+.equations td:first-child {font:14px var(--mono)}
+.proof {margin-top:56px}
+.proof ol {list-style:decimal-leading-zero;padding:0 0 0 2.2em; margin:24px 0}
+.proof li {margin-bottom:18px;padding-left:10px}
+.proof li::marker {color:var(--accent);font:15px var(--mono)}
+.proof strong {font-weight:620;color:var(--ink)}
+.proof .derivation {border-top:1px solid var(--rule);padding:9px 0}
+.proof .derivation[open]{padding-bottom:24px}
+.proof .derivation summary {font-size:16px}
+.proof math {margin:24px 0;font-size:1.37em;color:var(--ink)}
+.results-figure {display:grid;grid-template-columns:.83fr 1.18fr; align-items:center;gap:26px 5%;margin:36px 0;padding:44px 5% 27px;background:var(--wash); border-radius:16px}
+.score strong {font:465 clamp(70px,7.6vw,102px)/1 var(--serif);letter-spacing:-.065em;color:var(--accent)}
+.score p {max-width:37ch; color:var(--ink)}
+.results-figure figcaption {grid-column:1/-1;font-size:14px;padding:16px 0 0;margin:0;border-top:1px solid var(--rule)}
+.result-grid {position:relative;aspect-ratio:50/20; background:color-mix(in srgb,var(--body) 30%,transparent);mask:radial-gradient(circle closest-side,#000 59%,transparent 75%) 0 0/2% 5%}
+.result-grid>div {position:absolute;inset:0;background:var(--accent);clip-path:polygon(0 0,100% 0,100% 70%,52% 70%,52% 75%,0 75%)}
+.prose+.prose {margin-top:16px}
+.outro {gap:30px; max-width:750px; margin:30px auto 70px;flex-wrap:wrap}
+
+@media (max-width:1030px) {
+  .feature-copy {padding:35px 0 35px 32px}
+  .feature h2+p,.chapter-copy p {font-size:16px}
+  .feature-links {gap:15px;flex-wrap:wrap}
+  .feature .primary-link {font-size:14px;gap:10px; padding-inline:13px}
+  .paper-link {font-size:14px}
+  .mini {padding-right:8px}
+  .story {padding:0 30px;grid-template-columns:46% 1fr}
+  .chapters {gap:15px; margin-bottom:28px}
+  .chapters button {font-size:13px}
+  .chapters button span {font-size:11px;margin-right:1px}
+  .strings {grid-template-columns:repeat(4,1fr)}
+  .reading {font-size:14px}
+  .theorem-intro {gap:4%}
+  .map-reading {gap:12px;font-size:14px}
+  .map-reading strong {padding-right:12px}
+  .proof-panel {padding-inline:24px}
+  .parameters {gap:12px}
+  .parameters label {gap:4px;grid-template-columns:auto 1fr 42px}
+  .parameters output {font-size:12px}
+  .presets button {padding:8px 10px;font-size:13px}
+}
+@media (max-width:860px) {
+  .chapter-copy p {font-size:15px}
+  .story {grid-template-columns:48% 1fr;padding:0 23px}
+  .narrative {padding-block:30px}
+  .full-globe {min-height:327px}
+  .plot-key {font-size:12px;gap:13px;padding:0}
+  .rotate {padding-left:13px}
+  .theorem-intro {grid-template-columns:1fr; gap:20px}
+  .proof-controls {justify-content:center; padding:18px 0 16px; gap:14px}
+  .presets button {padding:8px 12px}
+  .pair-nodes text,.axis-text {font-size:18px}
+  .after-figure {grid-template-columns:1fr;gap:5px}
+  .feature-copy {padding:34px 0 34px 28px}
+  .mini-controls {gap:12px;font-size:13px}
+  .feature-links {gap:15px}
+  .feature .primary-link {font-size:13px;gap:5px;padding-inline:12px}
+  .feature .eyebrow {font-size:11px}
+  .feature h2+p {font-size:15px}
+}
+@media (max-width:735px) {
+  .feature {grid-template-columns:100%;gap:4px;margin-bottom:34px}
+  .feature-copy {padding:32px 6% 0}
+  .feature h2 {margin:17px 0 13px;font-size:clamp(37px,7.8vw,51px)}
+  .feature h2+p {font-size:16px; max-width:none}
+  .feature-links {margin:20px 0 10px; gap:18px}
+  .feature .primary-link {font-size:14px;gap:9px;padding-inline:14px}
+  .mini {padding:0 6px 20px}
+  .mini .orbit {height:clamp(228px,72vw,333px)}
+  .mini-controls {gap:15px}
+  .paper .brand {font-size:26px;gap:8px}
+  .paper .brand img {width:37px}
+  .paper .masthead .cv {padding-inline:11px}
+  .paper .article-title {padding:36px 0 25px}
+  .article-title h1 {margin:14px 0 9px -.03em;font-size:min(10vw,64px)}
+  .article-title h1 i {display:block}
+  .eyebrow {font-size:11.5px}
+  .story {grid-template-columns:100%;padding:0 5%;border-radius:15px;column-gap:0}
+  .narrative {display:contents}
+  .chapters {grid-row:1; gap:14px;justify-content:space-between;margin:12px 0 6px}
+  .chapters button {font-size:14px}
+  .chapter-copy {grid-row:3; max-width:none;padding:0;margin-top:18px}
+  .chapter-copy h2,.final-step .chapter-copy h2 {font-size:clamp(31px,6.6vw,41px); line-height:1.05;margin-bottom:9px}
+  .chapter-copy h2 br {display:none}
+  .rounding {grid-row:4;max-width:none; padding:0}
+  .advance {grid-row:5;justify-self:start;margin:16px 0 19px;padding:10px 15px;min-height:43px; min-width:153px}
+  .stage-plot {grid-row:2;padding:0}
+  .full-globe {height:clamp(222px,74vw,356px); min-height:0; flex:none; margin:0 -4%}
+  .full-globe .reset-view {right:2%;top:0}
+  .inspector {grid-row:6;display:block;padding:18px 0 20px}
+  .strings {grid-template-columns:repeat(8,1fr); gap:5px}
+  .strings button {padding:0;min-width:0;font-size:13px}
+  .reading {text-align:left;margin-top:13px}
+  .reading span{font-size:12px}
+  .article-section {margin-top:40px;padding-top:40px}
+  .article-section>h2 {font-size:38px; margin:10px 0 18px}
+  .theorem-intro {padding:24px 21px;margin-bottom:22px}
+  .map-panels {grid-template-columns:1fr; gap:22px; margin-top:21px}
+  .parameter-figure {border-right:none;padding:0}
+  .pair-figure {border-top:1px solid var(--edge);padding:20px 0 0}
+  .parameter-map,.pair-map {height:auto;max-width:440px;margin:10px auto 8px}
+  .pair-map {width:90%;max-width:370px}
+  .parameters {max-width:440px; margin:auto}
+  .proof-panel {padding:0 4% 21px; border-radius:15px}
+  .map-panels h4 {font-size:12px}
+  .map-panels figcaption {margin-top:3px}
+  .map-reading {font-size:13px}
+  .map-copy {margin-bottom:21px}
+  .map-demo h3,.proof h3 {font-size:31px}
+  .proof {margin-top:34px}
+  .results-figure {grid-template-columns:1fr;padding:28px 7%;gap:20px}
+  .score p{max-width:none}
+  .outro {margin:24px 0 40px;gap:13px 20px}
+  .after-figure>p,.results-figure figcaption {font-size:13px}
+  .derivation .equation {font-size:20px}
+  .derivation summary {font-size:15px}
+  .paper .article-section .primary-link {font-size:14px;gap:10px;padding:11px 14px}
+}
+@media (max-width:570px) {
+  .strings {grid-template-columns:repeat(4,1fr)}
+  .presets {gap:5px;justify-content:center;width:100%}
+  .presets button {padding:10px 2%;font-size:clamp(11px,3.15vw,13px);white-space:nowrap;flex:1}
+  .map-reading {font-size:clamp(11px,3.3vw,14px);gap:9px}
+  .map-reading strong {padding-right:9px}
+  .parameters label span {font-size:19px}
+  .map-panels figcaption {font-size:12px}
+  .chapter-copy h2 br {display:block}
+  .derivation table {table-layout:fixed}
+  .equations th,.equations td {padding-inline:3px}
+  .equations td:first-child {font-size:13px}
+  .plot-key {font-size:12px;gap:13px}
+  .rotate {padding-left:12px}
+  .feature h2 {font-size:min(9.2vw,42px)}
+  .mini-status {font-size:12px}
+}
+@media(max-width:380px){
+  .chapters {gap:6px}
+  .chapters button {font-size:13px}
+  .chapters button span {font-size:10px}
+  .plot-key {gap:9px;font-size:11px}
+  .rotate {padding-left:8px}
+  .rotate svg {display:none}
+  .mini-controls {font-size:12px;gap:9px}
+  .context-switch {font-size:12px}
+  .paper .brand {font-size:22px}
+  .paper .brand img {width:34px}
+  .feature-links {gap:10px}
+  .feature .primary-link {font-size:12.5px;padding-inline:9px;gap:4px}
+  .paper-link {font-size:12.5px;gap:2px}
+  .feature .eyebrow {letter-spacing:.01em;font-size:10.5px}
+  .mini .orbit {height:228px}
+  .reading span {font-size:11px}
+}
+/* The text and its background should switch theme in the same frame. */
+.masthead nav a:not(:hover),.masthead .cv:not(:hover),.primary-link:not(:hover) {transition:none}
+@media (prefers-reduced-motion:reduce){
+  .context-switch span::before,.masthead nav a,.masthead .cv,.primary-link {transition:none}
+}
+@media print {
+  .story,.presets,.parameters,.mini,.outro {display:none}
+  .feature {display:block; background:white;color:black}
+  .feature * {color:black!important}
+  .feature-copy {padding:0}
+  .results-figure,.map-demo {break-inside:avoid}
+}
