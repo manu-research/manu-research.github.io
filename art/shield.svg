@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 154" fill="none">
+ <defs>
+   <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".59" fill="#6389b7" opacity=".48"/></pattern>
+   <path id="s" d="M0-53C-12-46-25-41-44-39V-6C-44 23-26 41 0 56C26 41 44 23 44-6V-39C25-41 12-46 0-53Z"/>
+   <g id="arm"><path d="M0 0h-41l-17-14h-35M0 17h-53l-17 14h-15M0-17h-32l-21-20h-30M-24 9h-76M-42 35l-9 9h-14"/><g fill="#456e9e"><circle cx="-93" cy="-14" r="2.2"/><circle cx="-85" cy="31" r="2.2"/><circle cx="-83" cy="-37" r="2"/><circle cx="-65" cy="44" r="2"/><circle cx="-100" cy="9" r="2.2"/></g></g>
+ </defs>
+ <rect width="240" height="154" fill="#e5edf7"/><rect width="240" height="154" fill="url(#grid)"/>
+ <g transform="translate(120 76)" stroke="#567fb0" stroke-linejoin="round">
+   <use href="#arm"/><use href="#arm" transform="scale(-1 1)"/>
+   <use href="#s" fill="#c1d5ea"/><use href="#s" transform="scale(.89)"/><use href="#s" transform="scale(.78)"/><use href="#s" transform="scale(.67)"/><use href="#s" transform="scale(.56)"/><use href="#s" transform="scale(.45)"/><use href="#s" transform="scale(.34)" fill="#4675ae"/><use href="#s" transform="scale(.23)" fill="#204e88"/>
+ </g>
+</svg>

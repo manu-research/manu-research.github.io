@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manu — AI researcher</title>
+  <meta name="description" content="Manu is an AI researcher in Sydney interested in natural language processing, representation learning, reasoning, model evaluation and reinforcement learning.">
+  <meta name="author" content="Manu">
+  <link rel="canonical" href="https://manu-research.github.io/">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Manu — AI researcher">
+  <meta property="og:description" content="Research in natural language processing, language model evaluation and reinforcement learning at Western Sydney University and UNSW.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      const preference = localStorage.getItem('appearance');
+      if (preference === 'light' || preference === 'dark') document.documentElement.dataset.theme = preference;
+    } catch {}
+  </script>
+  <script src="site.js" defer></script>
+  <script src="figure.js" defer></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Manu",
+      "description": "AI researcher based in Sydney, Australia",
+      "affiliation": {"@type":"CollegeOrUniversity","name":"Western Sydney University"},
+      "sameAs": ["https://orcid.org/0009-0000-2256-1501","https://www.linkedin.com/in/manuonrun","https://github.com/22081105"]
+    }
+  </script>
+</head>
+<body id="about">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.18c-3.21.7-3.88-1.35-3.88-1.35-.53-1.32-1.29-1.67-1.29-1.67-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.3-.51-1.47.11-3.06 0 0 .98-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.06.74.8 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.15v3.16c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Zm3.06 3.08a1.76 1.76 0 1 0 0 3.52 1.76 1.76 0 1 0 0-3.52ZM5 9.56v9.86h3.11V9.56Zm5.1 0v9.86h3.1v-4.87c0-1.34.26-2.51 1.88-2.51s1.64 1.53 1.64 2.6v4.78h3.09V14c0-2.77-.59-4.66-3.68-4.66a3.24 3.24 0 0 0-3.07 1.7V9.56Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 .5A11.5 11.5 0 1 0 12 23.5 11.5 11.5 0 1 0 12 .5ZM7.32 4.63a.96.96 0 1 0 0 1.92.96.96 0 1 0 0-1.92Zm-.73 3.12v10.07h1.46V7.75Zm3.74 0v10.07h3.87c3.33 0 5.44-2.29 5.44-5.04s-2.07-5.03-5.44-5.03Zm1.45 1.31h2.27c2.79 0 4.08 1.82 4.08 3.72 0 2.07-1.5 3.72-4.08 3.72h-2.27Z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 14.25A9.15 9.15 0 0 1 9.75 3.3 9 9 0 1 0 20.7 14.25Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M7 17C4 16 1 14 1 12c0-3 5-5 11-5s11 2 11 5c0 2.7-4 5-10 5m3-3-3 3 3 3"/></symbol>
+  </svg>
+
+  <header class="wrap masthead">
+    <a href="#about" class="brand" aria-label="Manu, home"><img src="mark.svg" width="53" height="40" alt=""></a>
+    <nav id="menu" aria-label="Main">
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research">Research</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="Manu-CV.pdf" class="cv" download>CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+    <button type="button" class="theme icon-button" aria-label="Switch to dark mode" hidden>
+      <svg class="light-only" aria-hidden="true"><use href="#moon"/></svg>
+      <svg class="dark-only" aria-hidden="true"><use href="#sun"/></svg>
+    </button>
+    <button class="toggle icon-button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <div class="bio">
+        <p class="where"><svg aria-hidden="true"><use href="#pin"/></svg>Sydney, Australia</p>
+        <h1 id="name">Manu<span>.</span></h1>
+        <p class="position">AI researcher at <a href="https://www.westernsydney.edu.au/">Western Sydney University</a></p>
+        <p class="summary">I work on natural language processing and reinforcement learning. I’m interested in how language models develop new skills, what information they use when reasoning and why those skills don’t always transfer to new tasks.</p>
+        <div class="social">
+          <a href="mailto:manuonrun@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
+          <a href="https://github.com/22081105"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/manuonrun"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
+          <a href="https://orcid.org/0009-0000-2256-1501" rel="me"><svg aria-hidden="true"><use href="#orcid"/></svg>ORCID</a>
+        </div>
+      </div>
+      <figure class="visual">
+        <div class="frame">
+          <span aria-hidden="true"></span>
+          <noscript><img class="static-art" src="art/manifold.png" width="1120" height="720" alt="An illustration of a twisting three-dimensional surface made of green dots."></noscript>
+          <canvas hidden width="1120" height="720" role="img" aria-label="A green point cloud on a folded surface. Use the arrow keys to rotate it or Home to reset." tabindex="0"></canvas>
+        </div>
+        <figcaption><span><em>Fig. 1</em> &nbsp; Latent space</span>
+          <button class="spin" type="button" title="Click to rotate or use the arrow keys on the illustration" hidden><svg aria-hidden="true"><use href="#rotate"/></svg><span>Drag to rotate</span></button>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="research" class="section" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title">Selected research</h2>
+        <div class="filters" role="group" aria-label="Filter research" hidden>
+          <button type="button" data-show="all" aria-pressed="true">All</button>
+          <button type="button" data-show="paper" aria-pressed="false">Papers</button>
+          <button type="button" data-show="project" aria-pressed="false">Projects</button>
+        </div>
+        <span aria-live="polite" class="visually-hidden" id="count"></span>
+      </div>
+      <div class="works">
+        <article class="work" data-kind="paper" id="pooling">
+          <img class="diagram" src="art/pooling.svg" alt="" width="240" height="154">
+          <div>
+            <p class="meta"><strong>ICLR 2027</strong> <span>Accepted</span></p>
+            <h3><a href="https://openreview.net/forum?id=zJD5hkamGW">Does Mean Pooling Erase Text?</a></h3>
+            <p>In one test, we recovered the exact text of 72.6% of eight-token passages from their Nemotron-3 embeddings.</p>
+            <div class="actions">
+              <a href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <details>
+                <summary>Research note</summary>
+                <div class="note">
+                  <p>I expected averaging to make word order particularly hard to recover. In this experiment, the input was a single vector for the whole passage. We counted a match only if every token appeared in the right place. The result depends on the model, the passage length and our access to the embedding model.</p>
+                  <p>The question I took away from this work is how to tell whether a representation has lost information or our reconstruction method has simply missed it.</p>
+                  <p class="credit">I led this study and wrote the original draft.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-kind="paper" id="over-generation">
+          <img class="diagram" src="art/generation.svg" alt="" width="240" height="154">
+          <div>
+            <p class="meta"><strong>arXiv</strong> <span>Preprint, 2025</span></p>
+            <h3><a href="https://arxiv.org/abs/2512.23779">Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark</a></h3>
+            <p>I developed the Over-Generation Factor with my collaborators to compare how long different models keep generating under a fixed output budget.</p>
+            <div class="actions">
+              <a href="https://arxiv.org/abs/2512.23779">arXiv <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://arxiv.org/pdf/2512.23779">PDF <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <details>
+                <summary>Authors &amp; citation</summary>
+                <div class="note">
+                  <p><b>Manu</b>, Yi Guo, Kanchana Thilakarathna, Nirhoshan Sivaroopan, Jo Plested, Tim Lynar, Jack Yang and Wangli Yang</p>
+                  <a href="https://doi.org/10.48550/arXiv.2512.23779">doi.org/10.48550/arXiv.2512.23779</a>
+                  <button class="copy" data-copy="bib-ogf" hidden>Copy BibTeX</button>
+                  <pre id="bib-ogf">@misc{manu2025overgeneration,
+  title = {Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark},
+  author = {{Manu} and Guo, Yi and Thilakarathna, Kanchana and Sivaroopan, Nirhoshan and Plested, Jo and Lynar, Tim and Yang, Jack and Yang, Wangli},
+  year = {2025},
+  eprint = {2512.23779},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2512.23779}
+}</pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-kind="paper" id="shield">
+          <img class="diagram" src="art/shield.svg" alt="" width="240" height="154">
+          <div>
+            <p class="meta"><strong>arXiv</strong> <span>Preprint, 2026</span></p>
+            <h3><a href="https://arxiv.org/abs/2601.19174">SHIELD: An Auto-Healing Agentic Defense Framework for LLM Resource Exhaustion Attacks</a></h3>
+            <p>I contributed technical review and research coordination to SHIELD, a defence that learns from missed detections of resource exhaustion attacks.</p>
+            <div class="actions">
+              <a href="https://arxiv.org/abs/2601.19174">arXiv <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://arxiv.org/pdf/2601.19174">PDF <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <details>
+                <summary>Authors &amp; citation</summary>
+                <div class="note">
+                  <p>Nirhoshan Sivaroopan, Kanchana Thilakarathna, Albert Zomaya, <b>Manu</b>, Yi Guo, Jo Plested, Tim Lynar, Jack Yang and Wangli Yang</p>
+                  <a href="https://doi.org/10.48550/arXiv.2601.19174">doi.org/10.48550/arXiv.2601.19174</a>
+                  <button class="copy" data-copy="bib-shield" hidden>Copy BibTeX</button>
+                  <pre id="bib-shield">@misc{sivaroopan2026shield,
+  title = {{SHIELD}: An Auto-Healing Agentic Defense Framework for {LLM} Resource Exhaustion Attacks},
+  author = {Sivaroopan, Nirhoshan and Thilakarathna, Kanchana and Zomaya, Albert and {Manu} and Guo, Yi and Plested, Jo and Lynar, Tim and Yang, Jack and Yang, Wangli},
+  year = {2026},
+  eprint = {2601.19174},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2601.19174}
+}</pre>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-kind="project" id="control">
+          <img class="diagram" src="art/energy.svg" alt="" width="240" height="154">
+          <div>
+            <p class="meta"><strong>Research project</strong> <span>UNSW Sydney</span></p>
+            <h3>Continual learning for solar battery control</h3>
+            <p>How should a battery controller adapt as solar output, electricity prices and demand change? I tested forecasting and control methods in a digital twin.</p>
+            <div class="actions">
+              <details>
+                <summary>Project details</summary>
+                <div class="note">
+                  <p>I built day-ahead forecasts and compared a reinforcement learning controller with rule-based strategies across 24 successive evaluation periods. The most revealing tests were the ones where the battery approached its charging limits.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+        <article class="work" data-kind="project" id="multilingual-qa">
+          <img class="diagram" src="art/questions.svg" alt="" width="240" height="154">
+          <div>
+            <p class="meta"><strong>AI engineering</strong> <span>Western Sydney University</span></p>
+            <h3>Answering student questions in three languages</h3>
+            <p>I led a four-person team building a system that used university webpages and PDFs to answer questions in English, Chinese and Vietnamese.</p>
+            <div class="actions">
+              <details>
+                <summary>Project details</summary>
+                <div class="note">
+                  <p>For Western Sydney University International College, I fine-tuned Qwen2.5 and combined keyword search, semantic search and a knowledge graph to find relevant guidance. I compared our multi-agent system with a single agent and tested how much each component contributed to answer accuracy.</p>
+                  <p class="credit"><a href="https://researchers.westernsydney.edu.au/en/persons/yi-guo/">Associate Professor Yi Guo</a> supervised this work-integrated learning project.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="background" class="section" aria-labelledby="background-title">
+      <div class="section-head">
+        <h2 id="background-title">Background</h2>
+        <a href="bios.html" class="inline-link">Short &amp; long bios <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="columns">
+        <div>
+          <h3>Experience</h3>
+          <ul class="timeline">
+            <li>
+              <p class="date">Oct 2025 – Apr 2026</p>
+              <h4>Research Associate, Deep Learning</h4>
+              <p>University of New South Wales</p>
+            </li>
+            <li>
+              <p class="date">Jan – Oct 2025</p>
+              <h4>Research Assistant, Generative AI</h4>
+              <p>Western Sydney University</p>
+            </li>
+            <li>
+              <p class="date">Jul 2024 – Jun 2025</p>
+              <h4>AI Engineer, Work-Integrated Learning</h4>
+              <p>Western Sydney University International College · <a href="#multilingual-qa">Project</a></p>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <ul class="timeline">
+            <li>
+              <p class="date">2025 – 2026 <span>(expected)</span></p>
+              <h4>Master of Artificial Intelligence (Research)</h4>
+              <p>Western Sydney University<br>Supervised by <a href="https://researchers.westernsydney.edu.au/en/persons/yi-guo/">Associate Professor Yi Guo</a></p>
+            </li>
+            <li>
+              <p class="date">2023 – 2025</p>
+              <h4>Master of Data Science</h4>
+              <p>Western Sydney University</p>
+            </li>
+            <li>
+              <p class="date">2015 – 2018</p>
+              <h4>Bachelor of Commerce</h4>
+              <p>Mahatma Gandhi Kashi Vidyapith University, India</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="honours">Western Sydney University named me to the Dean’s Merit List in 2024 for Data Science and in 2025 for Artificial Intelligence (Research).</p>
+    </section>
+
+    <section class="section contact" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contact</h2>
+        <p>For questions about a paper or a possible collaboration, email me.</p>
+      </div>
+      <div class="address">
+        <a id="email" href="mailto:manuonrun@gmail.com">manuonrun@gmail.com</a>
+        <button class="icon-button copy" data-copy="email" aria-label="Copy email address" title="Copy email address" hidden><svg aria-hidden="true"><use href="#copy"/></svg></button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Manu</span><a href="#about">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+  <div class="toast" role="status"></div>
+</body>
+</html>

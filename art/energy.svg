@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 154" fill="none">
+ <defs>
+   <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 12V0h12" stroke="#bd9c91" opacity=".4" stroke-width=".7"/></pattern>
+   <pattern id="stripes" width="5" height="1" patternUnits="userSpaceOnUse"><path d="M.5 0v1" stroke="#b66b4a"/></pattern>
+ </defs>
+ <rect width="240" height="154" fill="#f6e7e0"/><rect width="240" height="154" fill="url(#grid)"/>
+ <circle cx="121" cy="76" r="47" fill="url(#stripes)" stroke="#a66945" stroke-width=".8"/>
+ <path d="M0 113C72 113 59 55 112 55S150 113 240 113V155H0Z" fill="#f3d0bd" stroke="#ba6d51" stroke-width="1.3"/>
+ <path d="M0 87h36v9h18V85h20V73h20V60h20V42h20v10h20v6h20v18h20v-8h19v22h28" stroke="#8d472d" stroke-width="1.65"/>
+ <path d="M20 125h200M20 38h200" stroke="#9b5942" stroke-dasharray="2 3"/>
+ <g fill="#8d472d"><circle cx="36" cy="87" r="2.6"/><circle cx="94" cy="60" r="2.6"/><circle cx="134" cy="42" r="2.6"/><circle cx="194" cy="68" r="2.6"/></g>
+</svg>
