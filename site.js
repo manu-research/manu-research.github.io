@@ -46,7 +46,8 @@
       if (!toggle.contains(e.target)) showMenu(false);
     });
     const updateLink = () => {
-      const section = navLinks.find(a=>a.hash === location.hash) || navLinks[0];
+      const id = document.getElementById(location.hash.slice(1))?.closest('section[id]')?.id;
+      const section = navLinks.find(a=>a.hash === (id ? '#' + id : location.hash)) || navLinks[0];
       navLinks.forEach(a=>a.removeAttribute('aria-current'));
       section.setAttribute('aria-current','location');
     };
@@ -57,7 +58,7 @@
   const filters = document.querySelector('.filters');
   if (filters) {
     const buttons = [...filters.querySelectorAll('button')];
-    const works = [...document.querySelectorAll('.work')];
+    const works = [...document.querySelectorAll('#research article[data-kind]')];
     function show(kind) {
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === kind)));
       works.forEach(work => {
@@ -65,7 +66,7 @@
         work.classList.remove('first','last');
       });
       const visible = works.filter(work => !work.hidden);
-      visible[0]?.classList.add('first');
+      visible.find(work=>work.classList.contains('work'))?.classList.add('first');
       visible.at(-1)?.classList.add('last');
       document.getElementById('count').textContent = visible.length + ' items shown';
     }

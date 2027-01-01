@@ -14,6 +14,8 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mean-pooling/pooling.css">
+  <link rel="stylesheet" href="energy.css">
+  <script defer src="energy.js"></script>
   <script defer src="mean-pooling/edition.js"></script>
   <script defer src="mean-pooling/model.js"></script>
   <script defer src="mean-pooling/sphere.js"></script>
@@ -79,7 +81,7 @@
         <p class="where"><svg aria-hidden="true"><use href="#pin"/></svg>Sydney, Australia</p>
         <h1 id="name">Manu<span>.</span></h1>
         <p class="position">AI researcher at <a href="https://www.westernsydney.edu.au/">Western Sydney University</a></p>
-        <p class="summary">I work on natural language processing and reinforcement learning. I’m interested in how language models develop new skills, what information they use when reasoning and why those skills don’t always transfer to new tasks.</p>
+        <p class="summary">I work on <a href="#pooling">natural language processing</a> and <a href="#control">reinforcement learning</a>. I’m interested in how language models develop new skills, what information they use when reasoning and why those skills don’t always transfer to new tasks.</p>
         <div class="social">
           <a href="mailto:manuonrun@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
           <a href="https://github.com/22081105"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
@@ -99,10 +101,19 @@
       </figure>
     </section>
     <section id="research" class="section" aria-labelledby="research-title">
-      <article id="pooling" class="feature night" aria-labelledby="research-title">
+      <div class="section-head">
+        <h2 id="research-title">Selected research</h2>
+        <div class="filters" role="group" aria-label="Filter research" hidden>
+          <button type="button" data-show="all" aria-pressed="true">All</button>
+          <button type="button" data-show="paper" aria-pressed="false">Papers</button>
+          <button type="button" data-show="project" aria-pressed="false">Projects</button>
+        </div>
+        <span aria-live="polite" class="visually-hidden" id="count"></span>
+      </div>
+      <article id="pooling" class="feature night" data-kind="paper" aria-labelledby="pooling-title">
         <div class="feature-copy">
-          <p class="eyebrow"><span class="regular-title">Featured research</span><span class="letter-title">The Christmas letter</span></p>
-          <h2 id="research-title"><a href="mean-pooling/">Does Mean Pooling <i>Erase Text?</i></a></h2>
+          <p class="eyebrow"><span class="regular-title">Representation learning</span><span class="letter-title">The Christmas letter</span></p>
+          <h3 id="pooling-title"><a href="mean-pooling/">Does Mean Pooling <i>Erase Text?</i></a></h3>
           <div class="vignette">
             <span>Grandma knits Mia a scarf.</span>
             <em>Twenty years later</em>
@@ -128,48 +139,59 @@
         </div>
         <noscript><img class="diagram" src="art/pooling.svg" width="240" height="154" alt="Illustration of three layers of token representations"></noscript>
       </article>
-      <div class="section-head">
-        <h2>More research &amp; projects</h2>
-        <div class="filters" role="group" aria-label="Filter research" hidden>
-          <button type="button" data-show="all" aria-pressed="true">All</button>
-          <button type="button" data-show="paper" aria-pressed="false">Papers</button>
-          <button type="button" data-show="project" aria-pressed="false">Projects</button>
-        </div>
-        <span aria-live="polite" class="visually-hidden" id="count"></span>
-      </div>
-      <div class="works">
-        <article class="work" data-kind="paper" id="over-generation">
-          <img class="diagram" src="art/generation.svg" alt="" width="240" height="154">
-          <div>
-            <p class="meta"><strong>arXiv</strong> <span>Preprint, 2025</span></p>
-            <h3><a href="https://arxiv.org/abs/2512.23779">Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark</a></h3>
-            <p>I developed the Over-Generation Factor with my collaborators to compare how long different models keep generating under a fixed output budget.</p>
-            <div class="actions">
-              <a href="https://arxiv.org/abs/2512.23779">arXiv <svg aria-hidden="true"><use href="#external"/></svg></a>
-              <a href="https://arxiv.org/pdf/2512.23779">PDF <svg aria-hidden="true"><use href="#external"/></svg></a>
-              <details>
-                <summary>Authors &amp; citation</summary>
-                <div class="note">
-                  <p><b>Manu</b>, Yi Guo, Kanchana Thilakarathna, Nirhoshan Sivaroopan, Jo Plested, Tim Lynar, Jack Yang and Wangli Yang</p>
-                  <a href="https://doi.org/10.48550/arXiv.2512.23779">doi.org/10.48550/arXiv.2512.23779</a>
-                  <button class="copy" data-copy="bib-ogf" hidden>Copy BibTeX</button>
-                  <pre id="bib-ogf">@misc{manu2025overgeneration,
-  title = {Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark},
-  author = {{Manu} and Guo, Yi and Thilakarathna, Kanchana and Sivaroopan, Nirhoshan and Plested, Jo and Lynar, Tim and Yang, Jack and Yang, Wangli},
-  year = {2025},
-  eprint = {2512.23779},
-  archivePrefix = {arXiv},
-  url = {https://arxiv.org/abs/2512.23779}
-}</pre>
-                </div>
-              </details>
-            </div>
+      <article id="control" class="solar" data-kind="project" aria-labelledby="control-title">
+        <div class="solar-copy">
+          <p class="eyebrow">UNSW Canberra <span>·</span> Jan – Apr 2026</p>
+          <h3 id="control-title">Continual <span>reinforcement learning</span> <i>for solar battery control</i></h3>
+          <p>When should a shared battery store solar energy, and when should it power the building? I built a digital twin to compare an adaptive controller with fixed charging rules over 24 consecutive periods.</p>
+          <button class="solar-disclosure" type="button" aria-controls="solar-details" aria-expanded="false" hidden>Project details</button>
+          <div class="solar-sources">
+            <a href="https://trace.org.au/unsw-and-industry-partner-secure-1-2-million-trace-grant-to-bring-solar-battery-storage-to-apartment-residents/">A$1.2 million TRaCE grant <svg aria-hidden="true"><use href="#external"/></svg></a>
+            <a href="https://trace.org.au/apartment-solar-pilot-reaches-first-building-in-wolli-creek/">Wolli Creek pilot <svg aria-hidden="true"><use href="#external"/></svg></a>
           </div>
-        </article>
+        </div>
+
+        <div id="solar-details">
+          <div>
+            <h4>What I tested</h4>
+            <p>I built day-ahead forecasts of solar generation, electricity demand and prices for the Modular Power Portal System (MPPS). I carried the learned policy from one period into the next and found that the controller struggled when the battery was nearly full or empty.</p>
+          </div>
+          <div>
+            <h4>The industry pilot</h4>
+            <p>TRaCE awarded A$1.2 million to the partnership between UNSW Canberra, Voltval and JT Solar Technology. In November 2026, TRaCE reported that installation had begun at the first pilot site, an apartment building in Wolli Creek, Sydney.</p>
+          </div>
+          <p class="demo-note">The illustration uses synthetic data and a simple rule. Surplus solar power charges the battery, which helps meet demand when generation falls short. The grid absorbs the remaining surplus or covers the shortfall.</p>
+        </div>
+        <figure class="solar-day" aria-label="An illustrative day of solar generation, battery storage and grid use" hidden>
+          <canvas width="1120" height="584" role="img" aria-label="Rooftop solar panels, apartments, a battery and the grid. Arrows show the direction of power flow." aria-describedby="energy-status"></canvas>
+          <div class="meters" aria-hidden="true">
+            <div><span>Solar</span><b data-meter="solar"></b></div>
+            <div><span>Demand</span><b data-meter="load"></b></div>
+            <div><span>Battery</span><b data-meter="charge"></b></div>
+            <div><span data-grid>Grid</span><b data-meter="grid"></b></div>
+          </div>
+          <div class="day-controls">
+            <button class="play-day" type="button" aria-label="Play simulated day">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z"/></svg>
+            </button>
+            <div class="time-track">
+              <input type="range" id="solar-time" aria-label="Time of simulated day" min="0" max="1440" step="15" value="630">
+              <div aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            </div>
+            <span class="clock" aria-hidden="true"></span>
+          </div>
+          <figcaption><label for="solar-time">Simulated day</label><span class="flow-summary"></span></figcaption>
+          <p class="visually-hidden" id="energy-status"></p>
+        </figure>
+        <noscript><img src="art/energy.svg" width="240" height="154" alt="An illustration of solar generation and battery control"></noscript>
+      </article>
+
+      <h2 class="other-work">Other research &amp; projects</h2>
+      <div class="works">
         <article class="work" data-kind="paper" id="shield">
           <img class="diagram" src="art/shield.svg" alt="" width="240" height="154">
           <div>
-            <p class="meta"><strong>arXiv</strong> <span>Preprint, 2026</span></p>
+            <p class="meta"><strong>arXiv</strong> <span>Preprint · Jan 2026</span></p>
             <h3><a href="https://arxiv.org/abs/2601.19174">SHIELD: An Auto-Healing Agentic Defense Framework for LLM Resource Exhaustion Attacks</a></h3>
             <p>I contributed technical review and research coordination to SHIELD, a defence that learns from missed detections of resource exhaustion attacks.</p>
             <div class="actions">
@@ -194,20 +216,29 @@
             </div>
           </div>
         </article>
-        <article class="work" data-kind="project" id="control">
-          <img class="diagram" src="art/energy.svg" alt="" width="240" height="154">
+        <article class="work" data-kind="paper" id="over-generation">
+          <img class="diagram" src="art/generation.svg" alt="" width="240" height="154">
           <div>
-            <p class="meta"><strong>UNSW Canberra</strong> <span>Jan – Apr 2026</span></p>
-            <h3>Continual reinforcement learning for solar battery control</h3>
-            <p>When should a shared battery store solar energy, and when should it power the building? I built a digital twin for the Modular Power Portal System (MPPS) to test those decisions.</p>
+            <p class="meta"><strong>arXiv</strong> <span>Preprint · Dec 2025</span></p>
+            <h3><a href="https://arxiv.org/abs/2512.23779">Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark</a></h3>
+            <p>I developed the Over-Generation Factor with my collaborators to compare how long different models keep generating under a fixed output budget.</p>
             <div class="actions">
-              <a href="https://trace.org.au/unsw-and-industry-partner-secure-1-2-million-trace-grant-to-bring-solar-battery-storage-to-apartment-residents/">A$1.2 million TRaCE grant <svg aria-hidden="true"><use href="#external"/></svg></a>
-              <a href="https://trace.org.au/apartment-solar-pilot-reaches-first-building-in-wolli-creek/">Wolli Creek pilot <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://arxiv.org/abs/2512.23779">arXiv <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a href="https://arxiv.org/pdf/2512.23779">PDF <svg aria-hidden="true"><use href="#external"/></svg></a>
               <details>
-                <summary>Project details</summary>
+                <summary>Authors &amp; citation</summary>
                 <div class="note">
-                  <p>I built day-ahead forecasts of solar generation, electricity demand and prices. In the digital twin, I compared a continual reinforcement learning controller with rule-based strategies over 24 consecutive periods. The most revealing tests were those where the battery was nearly full or empty.</p>
-                  <p>TRaCE awarded A$1.2 million to support the partnership between UNSW Canberra, Voltval and JT Solar Technology. In November 2026, TRaCE reported that installation had begun at the first pilot site, an apartment building in Wolli Creek, Sydney.</p>
+                  <p><b>Manu</b>, Yi Guo, Kanchana Thilakarathna, Nirhoshan Sivaroopan, Jo Plested, Tim Lynar, Jack Yang and Wangli Yang</p>
+                  <a href="https://doi.org/10.48550/arXiv.2512.23779">doi.org/10.48550/arXiv.2512.23779</a>
+                  <button class="copy" data-copy="bib-ogf" hidden>Copy BibTeX</button>
+                  <pre id="bib-ogf">@misc{manu2025overgeneration,
+  title = {Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark},
+  author = {{Manu} and Guo, Yi and Thilakarathna, Kanchana and Sivaroopan, Nirhoshan and Plested, Jo and Lynar, Tim and Yang, Jack and Yang, Wangli},
+  year = {2025},
+  eprint = {2512.23779},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2512.23779}
+}</pre>
                 </div>
               </details>
             </div>
@@ -216,9 +247,9 @@
         <article class="work" data-kind="project" id="multilingual-qa">
           <img class="diagram" src="art/questions.svg" alt="" width="240" height="154">
           <div>
-            <p class="meta"><strong>AI engineering</strong> <span>Western Sydney University</span></p>
+            <p class="meta"><strong>AI engineering</strong> <span>Jul 2024 – Jun 2025</span></p>
             <h3>Answering student questions in three languages</h3>
-            <p>I led a four-person team building a system that used university webpages and PDFs to answer questions in English, Chinese and Vietnamese.</p>
+            <p>At Western Sydney University, I led a four-person team building a system that answered student questions in English, Chinese and Vietnamese using university webpages and PDFs.</p>
             <div class="actions">
               <details>
                 <summary>Project details</summary>
@@ -289,7 +320,7 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><span>© 2026 Manu</span><a href="#about">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+  <footer class="wrap"><span>© 2027 Manu</span><a href="#about">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
   <div class="toast" role="status"></div>
 </body>
 </html>
