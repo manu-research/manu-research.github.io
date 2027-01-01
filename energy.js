@@ -14,50 +14,90 @@
   if (!screen) return;
   const play = figure.querySelector('.play-day');
   const plot = figure.querySelector('.charge-plot');
-  const choices = [...figure.querySelectorAll('[data-limit]')];
+  const choices = [...figure.querySelectorAll('[data-day]')];
   const status = figure.querySelector('#energy-status');
-  const findings = document.querySelectorAll('#control [data-finding]');
   const time = figure.querySelector('#solar-time');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin, cos, exp, PI, max, min, round, abs} = Math;
   const clamp = n => min(1, max(0, n));
 
-  // This is a new, synthetic example of the failure mode. Neither the trained
-  // policy nor the project's input series or results are part of the demo.
-  // Power is in kW, stored energy in kWh. Each point is the start of a slot.
+  // A teaching model using generated days only. Power is kW, energy kWh,
+  // and the price of grid electricity is in cents per kWh.
   const capacity=250, step=.5, efficiency=.95, floor=capacity*.1, ceiling=capacity*.9;
-  function conditions(hour) {
-    const peak=(at,width)=>exp(-(((hour-at)/width)**2));
-    const sun=max(0,sin((hour-6)*PI/12));
-    const solar=75*sun**2;
-    const demand=145+35*peak(8,2)+60*peak(19,2);
-    const price=50-20*peak(3,2.2)+45*peak(7.5,1.7)-30*peak(13,2.6)+55*peak(19,2);
-    return {solar,demand,price};
-  }
-  const weather=Array.from({length:48},(_,i)=>conditions(i*step));
-  const average=weather.reduce((sum,x)=>sum+x.price,0)/weather.length;
-  function simulate(limit) {
-    let stored=capacity/2;
-    return Array.from({length:49},(_,i)=>{
-      const charge=100*stored/capacity;
-      if(i===48) return {charge,power:0,state:'End of day'};
-      const {solar,demand,price}=weather[i];
-      // Simplified comparison: a stuck request versus a rule that buys low
-      // and discharges at peaks, using the mean of the day's price forecast.
-      const gap=average-price;
-      const request=limit==='lower'?-125:limit==='upper'?125:
-        Math.sign(gap)*min(36,max(0,abs(gap)-6)*(gap>0 ? .91 : 1.35));
-      // Positive power charges. Cap both actions before updating storage,
-      // so a discharge can only meet local demand and cannot export.
-      const power=request>0 ? min(request,(ceiling-stored)/(step*efficiency))
-                  : -min(-request,(stored-floor)*efficiency/step,max(0,demand-solar));
-      stored=max(floor,min(ceiling,stored+power*step*(power>0?efficiency:1/efficiency)));
-      const state=abs(power)<1e-8?(abs(request)>1e-8?'Blocked':'Holding'):
-        power>0?'Charging':'Discharging';
-      return {charge,power,state};
+  const slots=24/step;
+  function conditions(scenario,day) {
+    const phase=day*1.6;
+    const late=scenario==='late';
+    return Array.from({length:slots+1},(_,index)=>{
+      const h=index===slots?0:index*step;
+      const peak=(at,width)=>exp(-(((h-at)/width)**2));
+      const sunlight=max(0,sin((h-6)*PI/12));
+      const cloud=scenario==='cloudy'?1-.46*peak(11.5,2.8):1;
+      const solar=round(74*sunlight**2*cloud*(1+.08*sin(phase)));
+      const demand=round((22+25*peak(7.5,1.5)+9*peak(13,4)+44*peak(19,2.25))*(1+.1*sin(phase*2)));
+      const price=round(17+15*peak(7,1.3)-5*peak(12,2.2)+34*peak((late?21:18.5)+.4*sin(phase),1.75));
+      return {solar,demand,price};
     });
   }
-  const days={rule:simulate('rule'),lower:simulate('lower'),upper:simulate('upper')};
+
+  // Learn the future value of stored energy from past synthetic days.
+  // Each row has one entry for every 5 kWh between the operating limits.
+  const bin=5, levels=(ceiling-floor)/bin+1;
+  function value(row,energy) {
+    const x=clamp((energy-floor)/(ceiling-floor))*(levels-1);
+    const left=Math.floor(x),right=min(levels-1,left+1);
+    return row[left]+(x-left)*(row[right]-row[left]);
+  }
+  function decide(stored,{solar,demand,price},future) {
+    const surplus=solar-demand;
+    // Both control strategies store spare solar power. They differ in
+    // when they use it. No grid charging or export in this example.
+    if(surplus>=0) {
+      const energy=min(ceiling,stored+min(125,surplus)*step*efficiency);
+      return {energy,reward:future?value(future,energy):0};
+    }
+    const available=min(stored-floor,min(125,-surplus)*step/efficiency);
+    if(!future)return {energy:stored-available};
+    // Consider holding and each feasible discharge, including a partial
+    // last bin. Reward is the grid purchase avoided now plus future value.
+    let energy=stored, reward=value(future,stored);
+    for(let used=0;used<available;) {
+      used=min(available,used+bin);
+      const score=used*efficiency*price+value(future,stored-used);
+      if(score>reward+1e-7){reward=score;energy=stored-used;}
+    }
+    return {energy,reward};
+  }
+
+  function simulate(scenario) {
+    const values=Array.from({length:slots+1},()=>new Float64Array(levels));
+    // Update estimates after each day. The displayed day (0) is held out.
+    for(let n=-42;n<0;n++) {
+      // After three sunny weeks, allow three weeks to adapt to the scenario.
+      const history=conditions(n<-21?'sunny':scenario,n);
+      for(let i=slots-1;i>=0;i--) {
+        for(let j=0;j<levels;j++){
+          const {reward}=decide(floor+bin*j,history[i],values[i+1]);
+          values[i][j]+=.45*(reward-values[i][j]);
+        }
+      }
+    }
+    const weather=conditions(scenario,0);
+    function run(learning) {
+      let stored=capacity/2;
+      return Array.from({length:slots+1},(_,i)=>{
+        const charge=100*stored/capacity;
+        if(i===slots)return {charge,power:0,state:'End of day'};
+        const {energy}=decide(stored,weather[i],learning?values[i+1]:null);
+        const delta=energy-stored;
+        const power=delta/step*(delta>0?1/efficiency:efficiency);
+        const state=abs(power)<1e-8?'Holding':power>0?'Charging':'Discharging';
+        stored=energy;
+        return {charge,power,state};
+      });
+    }
+    return {weather,policy:run(true),rule:run(false)};
+  }
 
   // Paint the architecture just once per time change. Only small flow markers
   // need an animation loop during playback.
@@ -102,7 +142,23 @@
     };
   }
 
-  function sky(hour,light) {
+  function cloud(x,y,size) {
+    c.save();
+    c.translate(x,y);
+    c.scale(size,size);
+    c.beginPath();
+    c.moveTo(-24,8);
+    c.bezierCurveTo(-40,8,-37,-10,-23,-9);
+    c.bezierCurveTo(-18,-28,7,-29,12,-10);
+    c.bezierCurveTo(22,-15,28,-8,28,-3);
+    c.bezierCurveTo(39,-2,38,8,29,8);
+    c.closePath();
+    c.fillStyle=gradient(0,-24,0,9,'#f8faff','#aec8e1','#6586a8');
+    c.fill();
+    c.lineWidth=1.3; c.strokeStyle='#e5f6ffb3'; c.stroke();
+    c.restore();
+  }
+  function sky(hour,light,cloudy) {
     const rand=random(73);
     const isDay=hour>=6 && hour<18;
     const angle=((hour+18)%12)/12*PI;
@@ -127,7 +183,7 @@
       circle(280-119*cos(t),104-77*sin(t),1.7,isDay?'#ffe2a3a0':'#b5d9f8');
     }
     if(isDay){
-      glow(x,y,92,'#ffbc5470');
+      glow(x,y,92,cloudy?'#8ac6ff6b':'#ffbc5470');
       glow(x,y,42,'#ffc1659e');
       circle(x,y,19,null,'#ffe6ad99');
       circle(x,y,13.3,gradient(x,y-15,x,y+14,'#fffced','#ffe6a4','#ffb84d'),'#ffdda7');
@@ -139,6 +195,14 @@
       glow(x,y,60,'#95ceff70');
       circle(x,y,11,'#ecf7ff');
       circle(x+5,y-3,9,'#335376');
+    }
+    if(cloudy){
+      c.save();
+      c.globalAlpha=isDay ? .92 : .4;
+      cloud(200+18*cos(angle),47,.64);
+      cloud(345+14*sin(angle),39,.81);
+      cloud(x+8,y+10,.71);
+      c.restore();
     }
     // Two distant terraces of city lights with a soft horizon.
     for(let layer=0;layer<2;layer++) {
@@ -342,11 +406,11 @@
     currents.push({legs,distance,color});
   }
   const currents=[];
-  function paint(hour,policy,rule) {
+  function paint(hour,policy,rule,cloudy) {
     currents.length=0;
     c.clearRect(0,0,560,218);
-    const light=clamp(min(hour-5.5,18.5-hour)/2);
-    const sunX=sky(hour,light);
+    const light=clamp(min(hour-5.5,18.5-hour)/2)*(cloudy ? .65 : 1);
+    const sunX=sky(hour,light,cloudy);
 
     c.save();
     c.translate(280,114);c.scale(.66,.66);c.translate(-288,-156);
@@ -356,20 +420,8 @@
     c.restore();
 
     const hub=[288,187];
-    function link(end,bend,state,color) {
-      const path=[hub,bend,end];
-      if(state.state==='Blocked'){
-        c.setLineDash([3,5]);
-        line(path,color,1.6); c.setLineDash([]);
-        const [x,y]=bend;
-        glow(x,y,22,color+'77');
-        circle(x,y,10,'#172c43',color,1.5);
-        line([[x-3,y-3],[x+3,y+3]],color,2);
-        line([[x-3,y+3],[x+3,y-3]],color,2);
-      } else route(path,state.power,color);
-    }
-    link([102,175],[185,204],policy,gold);
-    link([458,175],[375,204],rule,mint);
+    route([hub,[185,204],[102,175]],policy.power,gold);
+    route([hub,[375,204],[458,175]],rule.power,mint);
     circle(...hub,4.2,'#112b44','#e6f8ff',1.2);
     circle(...hub,2,'#eefaff');
     battery(102,policy.charge,true);
@@ -403,14 +455,12 @@
   // operating range. The range input covers the graph itself.
   const ordinate=percent=>(90-percent)*100/80;
   const curve=day=>day.map(({charge},i)=>(i?'L':'M')+i*10+' '+ordinate(charge).toFixed(2)).join(' ');
-  const ruleLine=curve(days.rule);
-  plot.querySelector('.rule-line').setAttribute('d',ruleLine);
-  plot.querySelector('.rule-fill').setAttribute('d',ruleLine+' L480 100H0Z');
-
-  let limit='lower',playing=false,frame,started,initial,preview=true;
+  const scenarios=new Map();
+  let scenario,day,playing=false,frame,started,initial,preview=true;
   function showTime() {
     const minutes=time.valueAsNumber, i=minutes/30;
-    const policy=days[limit][i], rule=days.rule[i];
+    const policy=day.policy[i], rule=day.rule[i];
+    const {solar,demand,price}=day.weather[i];
     const clock=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
     for(const [name,reading] of [['policy',policy],['rule',rule]]) {
       figure.querySelector('[data-charge="'+name+'"]').textContent=round(reading.charge)+'%';
@@ -418,22 +468,28 @@
       plot.style.setProperty('--'+name,ordinate(reading.charge)+'%');
     }
     plot.style.setProperty('--time',100*i/48+'%');
-    plot.classList.toggle('shared-start',i===0);
+    plot.classList.toggle('shared-point',abs(policy.charge-rule.charge)<5);
+    figure.querySelector('[data-reading="solar"]').textContent=solar+' kW';
+    figure.querySelector('[data-reading="demand"]').textContent=demand+' kW';
+    figure.querySelector('[data-reading="price"]').textContent=price+'¢/kWh';
     play.querySelector('.clock').textContent=clock;
-    const action=policy.state==='Blocked' ?
-      (limit==='lower'?'further discharge blocked':'further charging blocked') : policy.state;
-    const description=clock+'. Learned policy '+round(policy.charge)+'%, '+action+
-      '. Forecast rule '+round(rule.charge)+'%, '+rule.state+'.';
+    const description=clock+'. Solar '+solar+' kW. Demand '+demand+' kW. Price '+price+
+      ' cents per kilowatt-hour. Learning model '+round(policy.charge)+'%, '+policy.state+
+      '. Simple rule '+round(rule.charge)+'%, '+rule.state+'.';
     time.setAttribute('aria-valuetext',description);
-    paint(minutes/60,policy,rule);
+    paint(minutes/60,policy,rule,scenario==='cloudy');
     renderFlow(.35);
   }
 
   function choose(next) {
-    limit=next;
-    for(const button of choices)button.setAttribute('aria-pressed',String(button.dataset.limit===limit));
-    for(const phrase of findings)phrase.classList.toggle('active-limit',phrase.dataset.finding===limit);
-    plot.querySelector('.policy-line').setAttribute('d',curve(days[limit]));
+    scenario=next;
+    if(!scenarios.has(next))scenarios.set(next,simulate(next));
+    day=scenarios.get(next);
+    for(const button of choices)button.setAttribute('aria-pressed',String(button.dataset.day===next));
+    const ruleLine=curve(day.rule);
+    plot.querySelector('.rule-line').setAttribute('d',ruleLine);
+    plot.querySelector('.rule-fill').setAttribute('d',ruleLine+' L480 100H0Z');
+    plot.querySelector('.policy-line').setAttribute('d',curve(day.policy));
     showTime();
   }
 
@@ -473,13 +529,14 @@
   for(const option of choices) {
     option.addEventListener('click',()=>{
       if(playing)setPlaying(false);
-      choose(option.dataset.limit);
-      status.textContent='The controller tries to '+document.querySelector('#control .active-limit').textContent+'. '+time.getAttribute('aria-valuetext');
+      choose(option.dataset.day);
+      status.textContent=(option.getAttribute('aria-label')||option.textContent)+'. '+time.getAttribute('aria-valuetext');
     });
   }
   document.addEventListener('visibilitychange',()=>{if(document.hidden && playing)setPlaying(false);});
-  choose(limit);
+  choose('sunny');
   figure.hidden=false;
+  document.getElementById('day-tip').hidden=false;
   const observer=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting && playing)setPlaying(false);
   });

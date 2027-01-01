@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 290" font-family="system-ui,sans-serif" font-size="19" fill="#e6f4ff">
-  <title>Two controllers on a synthetic day</title>
-  <desc>The repeated discharge request leaves the learned policy at ten percent charge for most of the day. The forecast rule charges and discharges the battery.</desc>
-  <text x="22" y="29" font-size="21" font-weight="550">Battery charge · Synthetic day</text>
+  <title>Two strategies on a simulated sunny day</title>
+  <desc>On a simulated sunny day, the learning model saves energy for the morning and evening price peaks. The simple rule draws from the battery whenever demand exceeds solar output.</desc>
+  <text x="22" y="29" font-size="21" font-weight="550">Battery charge · Sunny day simulation</text>
   <path d="M22 64h32" stroke="#ffd187" stroke-width="3" stroke-dasharray="6 4"/>
-  <text x="63" y="70">Learned policy</text>
+  <text x="63" y="70">Learning model</text>
   <path d="M256 64h32" stroke="#8cf3e1" stroke-width="3"/>
-  <text x="297" y="70">Forecast rule</text>
+  <text x="297" y="70">Simple rule</text>
   <g transform="translate(66 6)" fill="none" stroke-linejoin="round" stroke-linecap="round">
     <path d="M0 100h384M0 162.5h384M0 225h384M96 100v125M192 100v125M288 100v125" stroke="#bcdafc" opacity=".55" stroke-dasharray="2 5"/>
-    <polyline points="0,162.5 8,162.0 16,160.8 24,158.8 32,155.7 40,151.6 48,146.8 56,141.7 64,137.0 72,133.1 80,130.5 88,129.9 96,129.9 104,132.9 112,141.5 120,153.3 128,165.1 136,177.0 144,185.6 152,188.8 160,188.8 168,188.3 176,186.0 184,182.0 192,176.5 200,169.9 208,162.4 216,154.6 224,147.1 232,140.5 240,135.1 248,131.2 256,129.0 264,128.7 272,128.7 280,131.7 288,140.1 296,152.0 304,163.8 312,175.6 320,187.5 328,199.3 336,208.4 344,212.6 352,212.9 360,212.9 368,212.9 376,212.9 384,212.9" stroke="#8cf3e1" stroke-width="3.4"/>
-    <polyline points="0,162.5 8,203.6 16,225.0 24,225.0 32,225.0 40,225.0 48,225.0 56,225.0 64,225.0 72,225.0 80,225.0 88,225.0 96,225.0 104,225.0 112,225.0 120,225.0 128,225.0 136,225.0 144,225.0 152,225.0 160,225.0 168,225.0 176,225.0 184,225.0 192,225.0 200,225.0 208,225.0 216,225.0 224,225.0 232,225.0 240,225.0 248,225.0 256,225.0 264,225.0 272,225.0 280,225.0 288,225.0 296,225.0 304,225.0 312,225.0 320,225.0 328,225.0 336,225.0 344,225.0 352,225.0 360,225.0 368,225.0 376,225.0 384,225.0" stroke="#ffd187" stroke-width="3.4" stroke-dasharray="6 4"/>
+    <polyline points="0,162.5 8,169.7 16,177.0 24,184.2 32,191.4 40,198.7 48,205.9 56,213.2 64,220.4 72,225.0 80,225.0 88,225.0 96,225.0 104,225.0 112,225.0 120,225.0 128,225.0 136,225.0 144,225.0 152,224.4 160,219.4 168,211.6 176,201.5 184,189.7 192,176.9 200,163.8 208,151.4 216,140.1 224,130.6 232,123.2 240,118.4 248,116.6 256,118.3 264,123.9 272,133.1 280,146.2 288,163.4 296,183.1 304,204.5 312,225.0 320,225.0 328,225.0 336,225.0 344,225.0 352,225.0 360,225.0 368,225.0 376,225.0 384,225.0" stroke="#8cf3e1" stroke-width="3.4"/>
+    <polyline points="0,162.5 8,162.5 16,162.5 24,162.5 32,162.5 40,162.5 48,162.5 56,162.5 64,162.5 72,162.5 80,162.5 88,162.5 96,162.5 104,173.0 112,185.5 120,198.7 128,210.9 136,214.0 144,214.0 152,213.4 160,208.3 168,200.6 176,190.5 184,178.7 192,165.9 200,152.8 208,140.4 216,129.1 224,119.6 232,112.2 240,107.4 248,105.6 256,105.6 264,105.6 272,105.6 280,108.7 288,125.9 296,145.6 304,167.0 312,189.0 320,210.4 328,225.0 336,225.0 344,225.0 352,225.0 360,225.0 368,225.0 376,225.0 384,225.0" stroke="#ffd187" stroke-width="3.4" stroke-dasharray="6 4"/>
   </g>
   <g text-anchor="end" fill="#c8ddf0">
     <text x="53" y="112">90%</text><text x="53" y="175">50%</text><text x="53" y="237">10%</text>
