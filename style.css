@@ -46,7 +46,7 @@ svg {width:1.22em; height:1.22em; fill:none; stroke:currentColor; stroke-width:1
 .wrap {width:min(var(--width),88%); margin-inline:auto}
 .skip,.visually-hidden {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
 .skip:focus {clip-path:none; width:auto; height:auto; background:var(--paper); padding:1rem; z-index:3}
-.masthead,.masthead nav,.masthead a,.icon-button,.section-head,.cv,.social,.social a,.where,.inline-link,figcaption,.spin,.filters,.meta,.actions,.actions>a,summary,footer,footer a,.address {display:flex; align-items:center}
+.masthead,.masthead nav,.masthead a,.icon-button,.section-head,.cv,.social,.social a,.inline-link,figcaption,.spin,.filters,.meta,.actions,.actions>a,summary,footer,footer a,.address {display:flex; align-items:center}
 .masthead {position:relative; min-height:94px; color:var(--ink); font-size:15px; font-weight:520; border-bottom:1px solid var(--rule)}
 .masthead .brand {margin-right:auto; padding-block:4px}
 .brand img {display:block; width:52px; height:auto}
@@ -63,21 +63,31 @@ svg {width:1.22em; height:1.22em; fill:none; stroke:currentColor; stroke-width:1
 .icon-button:hover {background:var(--wash)}
 .theme {margin-left:18px; margin-right:-8px}
 .masthead .toggle {display:none}
+@media (min-width:861px) {
+  #about .masthead {min-height:82px}
+}
 
-.intro {display:grid; grid-template-columns:1.04fr 1fr; align-items:center; gap:5%; padding:66px 0 71px}
-.where {gap:7px; color:var(--muted); font-size:14px; font-weight:460; line-height:1.45}
-.where svg {width:17px; height:17px; color:var(--accent)}
+.intro {display:grid; grid-template-columns:1.5fr 1fr; align-items:center; column-gap:5%; padding:24px 0}
 h1 {font-size:clamp(86px,8.4vw,118px); letter-spacing:-.047em; line-height:.95; margin:24px 0 5px -.045em; font-weight:460}
 h1 span {color:var(--accent)}
-.position {color:var(--ink); font-size:clamp(18px,1.63vw,22px); line-height:1.35; font-weight:500; letter-spacing:-.025em}
-.position a {color:var(--accent)}
-.summary {margin-top:19px; font-size:clamp(17px,1.38vw,19px); line-height:1.63; max-width:505px; text-wrap:pretty; letter-spacing:-.009em}
-.social {gap:clamp(17px,2vw,29px); margin-top:24px; flex-wrap:wrap}
+.intro h1 {font-size:clamp(78px,7.35vw,100px); margin:0 0 4px -.045em}
+.position {color:var(--ink); font-size:clamp(18px,1.6vw,21px); line-height:1.35; font-weight:540; letter-spacing:-.02em}
+.position span {color:var(--body); font-weight:440}
+.summary {margin-top:14px; font-size:clamp(17px,1.34vw,18px); line-height:1.58; max-width:60ch; text-wrap:pretty; letter-spacing:-.009em}
+.social {gap:clamp(17px,2vw,29px); margin-top:14px; flex-wrap:wrap}
 .social a {gap:7px; font-weight:560; color:var(--ink); font-size:15px; padding:6px 0; letter-spacing:-.01em}
 .social a:hover {color:var(--accent)}
 .social svg {width:19px; height:19px; color:var(--accent)}
 .social a:first-child svg {width:20px; height:20px}
-.visual {align-self:center; padding-top:9px; min-width:0}
+.recent-news {
+  display:flex; align-items:baseline; gap:15px; margin-top:15px; padding-top:14px; border-top:1px solid var(--rule);
+  color:var(--body); font-size:15px; line-height:1.5; text-wrap:pretty;
+}
+.recent-news time {font:12px/1.5 var(--mono); color:var(--accent); white-space:nowrap; text-transform:uppercase; letter-spacing:.04em}
+.recent-news a {font-weight:570; color:var(--accent); text-decoration:underline; text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.recent-news a:hover {text-decoration-color:currentColor}
+.recent-news strong {font-weight:600; color:var(--ink); white-space:nowrap}
+.visual {align-self:center; min-width:0}
 .frame {position:relative; isolation:isolate}
 .frame::before,.frame::after,.frame>span::before,.frame>span::after {
   position:absolute; content:""; width:11px; height:11px; pointer-events:none;
@@ -109,10 +119,9 @@ h2 {font-size:clamp(34px,3.3vw,45px); padding-top:.12em; font-weight:470}
 .work>div {min-width:0}
 .diagram {display:block; width:100%; height:auto; aspect-ratio:240/154; border-radius:10px; align-self:start}
 .meta,.date {font:400 12px/1.5 var(--mono); color:var(--muted)}
-.meta {gap:11px; letter-spacing:.005em; margin-bottom:10px}
-.meta strong {color:var(--accent); font-weight:400; text-transform:uppercase; letter-spacing:.035em}
-.meta span {display:flex; align-items:center; gap:11px}
-.meta span::before {content:""; flex:0 0 3px; height:3px; border-radius:50%; background:currentColor}
+.meta {gap:3px 13px; flex-wrap:wrap; letter-spacing:.005em; margin-bottom:10px}
+.meta strong {color:var(--accent); font:640 14px/1.4 var(--sans)}
+.meta span {white-space:nowrap}
 h3 {font-size:clamp(21px,1.86vw,25px); line-height:1.26; font-weight:580; letter-spacing:-.032em}
 h3 a:hover {text-decoration:underline}
 .work h3 {text-wrap:balance}
@@ -177,7 +186,8 @@ footer a {gap:7px}
 @media (max-width:1050px) {
   .wrap {width:90%}
   .bios {max-width:720px}
-  .intro {gap:3%; padding:55px 0; grid-template-columns:1.12fr 1fr}
+  .intro {column-gap:4%; grid-template-columns:1.34fr 1fr}
+  .recent-news {gap:11px; font-size:14px}
   .summary {line-height:1.55}
   .social {gap:17px}
   .social a {font-size:14px; gap:5px}
@@ -191,10 +201,9 @@ footer a {gap:7px}
   .masthead nav {gap:20px; font-size:14px}
   .brand img {width:46px}
   .theme {margin-left:12px}
-  .intro {grid-template-columns:1.16fr 1fr; gap:24px}
+  .intro {grid-template-columns:1.24fr 1fr; column-gap:24px}
   .social {gap:12px}
   .social a {font-size:13px}
-  .position {max-width:28ch}
   .summary{font-size:16px}
   .work {grid-template-columns:165px 1fr; gap:24px}
   .actions {column-gap:16px}
@@ -214,15 +223,23 @@ footer a {gap:7px}
   .brand,.theme,.cv {margin-block:14px}
   .cv {min-height:37px; min-width:76px; margin-left:17px; font-size:14px; gap:8px}
   .theme {margin-right:0; margin-left:9px}
-  .intro {grid-template-columns:auto; gap:28px; padding:42px 0 31px}
-  .where {font-size:13px}
+  .intro {grid-template-columns:1fr min(35vw,182px); column-gap:0; padding:28px 0 24px}
+  .intro .bio {display:contents}
+  .bio>* {grid-column:1/-1}
+  .intro h1 {grid-column:1; grid-row:1; font-size:clamp(58px,17.3vw,98px); margin-bottom:0}
   h1 {font-size:clamp(80px,17vw,100px); margin-top:21px}
-  .position {font-size:clamp(17px,3.4vw,20px); max-width:none; text-wrap:balance}
-  .summary {font-size:17px; line-height:1.6; margin-top:17px; max-width:57ch}
-  .social {margin-top:18px; gap:clamp(12px,4.7vw,24px)}
+  .position {font-size:clamp(17px,3.4vw,20px); margin-top:10px}
+  .summary {font-size:17px; line-height:1.56; margin-top:14px; max-width:57ch}
+  .social {margin-top:13px; gap:clamp(12px,4.7vw,24px)}
   .social a {font-size:14px; min-height:38px}
   .social svg,.social a:first-child svg {width:18px; height:18px}
-  .visual {justify-self:center; width:min(100%,435px); padding:0}
+  .visual {grid-row:1; grid-column:2; position:relative}
+  .visual figcaption {position:absolute; right:0; bottom:-7px; margin:0; padding:0}
+  .visual figcaption>span,.spin span,.frame::before,.frame::after,.frame>span {display:none}
+  .spin {min-width:30px; justify-content:center}
+  .spin svg {width:16px; height:16px}
+  .recent-news {margin-top:13px; padding-top:15px}
+  .recent-news time {font-size:11px}
   figcaption {margin-top:3px; padding-inline:3px}
   .section {padding:34px 0}
   .section-head {margin-bottom:23px; flex-wrap:wrap; gap:12px}
@@ -262,14 +279,13 @@ footer a {gap:7px}
 @media (max-width:375px) {
   .social a {font-size:12.5px; gap:4px}
   .social svg,.social a:first-child svg {width:15px; height:15px}
-  .meta {font-size:11px; gap:7px}
-  .meta span {gap:7px}
+  .meta {font-size:11.5px; gap:2px 10px}
   .actions {column-gap:14px}
-  .intro {padding-top:34px}
+  .intro {padding-top:23px}
   .filters button {padding-inline:13px}
   .position {font-size:17px}
 }
-@media (max-width:345px) {
+@media (max-width:319px) {
   .social {display:grid; grid-template-columns:1fr 1fr; max-width:220px}
   .social a {font-size:14px; gap:7px}
 }

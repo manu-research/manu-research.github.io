@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#fafaf7">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Manu — AI researcher">
-  <meta property="og:description" content="Research in natural language processing, language model evaluation and reinforcement learning at Western Sydney University and UNSW Canberra.">
+  <meta property="og:description" content="Manu is an AI researcher based in Sydney, Australia, working on natural language processing, language model evaluation and reinforcement learning.">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mean-pooling/pooling.css">
@@ -34,7 +34,6 @@
       "@type": "Person",
       "name": "Manu",
       "description": "AI researcher based in Sydney, Australia",
-      "affiliation": {"@type":"CollegeOrUniversity","name":"Western Sydney University"},
       "sameAs": ["https://orcid.org/0009-0000-2256-1501","https://www.linkedin.com/in/manuonrun","https://github.com/22081105"]
     }
   </script>
@@ -44,7 +43,6 @@
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.18c-3.21.7-3.88-1.35-3.88-1.35-.53-1.32-1.29-1.67-1.29-1.67-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.68 1.25 3.34.95.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.3-.51-1.47.11-3.06 0 0 .98-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.19-1.49 3.15-1.18 3.15-1.18.64 1.59.24 2.76.12 3.06.74.8 1.18 1.83 1.18 3.09 0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.06.78 2.15v3.16c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.5 1.5h17a2 2 0 0 1 2 2v17a2 2 0 0 1-2 2h-17a2 2 0 0 1-2-2v-17a2 2 0 0 1 2-2Zm3.06 3.08a1.76 1.76 0 1 0 0 3.52 1.76 1.76 0 1 0 0-3.52ZM5 9.56v9.86h3.11V9.56Zm5.1 0v9.86h3.1v-4.87c0-1.34.26-2.51 1.88-2.51s1.64 1.53 1.64 2.6v4.78h3.09V14c0-2.77-.59-4.66-3.68-4.66a3.24 3.24 0 0 0-3.07 1.7V9.56Z"/></symbol>
@@ -78,15 +76,18 @@
   <main id="main" class="wrap">
     <section class="intro" aria-labelledby="name">
       <div class="bio">
-        <p class="where"><svg aria-hidden="true"><use href="#pin"/></svg>Sydney, Australia</p>
         <h1 id="name">Manu<span>.</span></h1>
-        <p class="position">AI researcher at <a href="https://www.westernsydney.edu.au/">Western Sydney University</a></p>
+        <p class="position">AI researcher <span>· Sydney, Australia</span></p>
         <p class="summary">I work on <a href="#pooling">natural language processing</a> and <a href="#control">reinforcement learning</a>. I’m interested in how language models develop new skills, what information they use when reasoning and why those skills don’t always transfer to new tasks.</p>
         <div class="social">
           <a href="mailto:manuonrun@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>Email</a>
           <a href="https://github.com/22081105"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
           <a href="https://www.linkedin.com/in/manuonrun"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
           <a href="https://orcid.org/0009-0000-2256-1501" rel="me"><svg aria-hidden="true"><use href="#orcid"/></svg>ORCID</a>
+        </div>
+        <div class="recent-news" role="group" aria-label="Recent news">
+          <time datetime="2026-12">Dec 2026</time>
+          <p><a href="#pooling">Does Mean Pooling Erase Text?</a> was accepted at <strong>ICLR 2027</strong>.</p>
         </div>
       </div>
       <figure class="visual">
@@ -112,7 +113,7 @@
       </div>
       <article id="pooling" class="feature night" data-kind="paper" aria-labelledby="pooling-title">
         <div class="feature-copy">
-          <p class="eyebrow"><span class="regular-title">Representation learning</span><span class="letter-title">The Christmas letter</span></p>
+          <p class="eyebrow paper-credit">ICLR 2027 <span>·</span> First author <span class="letter-title">The Christmas letter</span></p>
           <h3 id="pooling-title"><a href="mean-pooling/">Does Mean Pooling <i>Erase Text?</i></a></h3>
           <div class="vignette">
             <span>Grandma knits Mia a scarf.</span>
@@ -120,11 +121,11 @@
             <span>Mia knits Grandma a scarf.</span>
           </div>
           <p>Can a single average tell us who knitted the scarf?</p>
+          <p class="takeaway">We show that the average of contextual word vectors can preserve word order, even after normalisation.</p>
           <div class="feature-links">
             <a class="primary-link" href="mean-pooling/">Explore the proof <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="paper-link" href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a>
           </div>
-          <p class="paper-credit">First author · Accepted at ICLR 2027</p>
         </div>
         <div class="mini" data-mini hidden>
           <div class="orbit">
@@ -138,6 +139,11 @@
           <p class="mini-status" aria-live="polite">Illustration · Select a point to inspect it</p>
         </div>
         <noscript><img class="diagram" src="art/pooling.svg" width="240" height="154" alt="Illustration of three layers of token representations"></noscript>
+        <div class="paper-result">
+          <p class="result-stat"><strong>72.6%</strong> exact recovery</p>
+          <p>In a separate experiment with Nemotron-3-Embed-8B, we recovered all eight tokens in order for 726 of 1,000 AG&nbsp;News passages.</p>
+          <a href="mean-pooling/#results">See the experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </article>
       <article id="control" class="solar" data-kind="project" aria-labelledby="control-title">
         <div class="solar-copy">
@@ -223,7 +229,7 @@
         <article class="work" data-kind="paper" id="shield">
           <img class="diagram" src="art/shield.svg" alt="" width="240" height="154">
           <div>
-            <p class="meta"><strong>arXiv</strong> <span>Preprint · Jan 2026</span></p>
+            <p class="meta"><strong>Co-author</strong> <span>arXiv preprint · Jan 2026</span></p>
             <h3><a href="https://arxiv.org/abs/2601.19174">SHIELD: An Auto-Healing Agentic Defense Framework for LLM Resource Exhaustion Attacks</a></h3>
             <p>I contributed technical review and research coordination to SHIELD, a defence that learns from missed detections of resource exhaustion attacks.</p>
             <div class="actions">
@@ -251,7 +257,7 @@
         <article class="work" data-kind="paper" id="over-generation">
           <img class="diagram" src="art/generation.svg" alt="" width="240" height="154">
           <div>
-            <p class="meta"><strong>arXiv</strong> <span>Preprint · Dec 2025</span></p>
+            <p class="meta"><strong>First author</strong> <span>arXiv preprint · Dec 2025</span></p>
             <h3><a href="https://arxiv.org/abs/2512.23779">Prompt-Induced Over-Generation as Denial-of-Service: A Black-Box Attack-Side Benchmark</a></h3>
             <p>I developed the Over-Generation Factor with my collaborators to compare how long different models keep generating under a fixed output budget.</p>
             <div class="actions">
@@ -279,7 +285,7 @@
         <article class="work" data-kind="project" id="multilingual-qa">
           <img class="diagram" src="art/questions.svg" alt="" width="240" height="154">
           <div>
-            <p class="meta"><strong>AI engineering</strong> <span>Jul 2024 – Jun 2025</span></p>
+            <p class="meta"><strong>AI engineer · Team lead</strong> <span>Jul 2024 – Jun 2025</span></p>
             <h3>Answering student questions in three languages</h3>
             <p>At Western Sydney University, I led a four-person team building a system that answered student questions in English, Chinese and Vietnamese using university webpages and PDFs.</p>
             <div class="actions">
@@ -326,7 +332,7 @@
           <h3>Education</h3>
           <ul class="timeline">
             <li>
-              <p class="date">2025 – 2026 <span>(expected)</span></p>
+              <p class="date">2025 – 2026 · Thesis submitted December 2026</p>
               <h4>Master of Artificial Intelligence (Research)</h4>
               <p>Western Sydney University<br>Supervised by <a href="https://researchers.westernsydney.edu.au/en/persons/yi-guo/">Associate Professor Yi Guo</a></p>
             </li>

@@ -4,9 +4,8 @@
 .other-work {font-size:clamp(32px,3.1vw,40px); margin:49px 0 30px}
 #research .section-head {gap:12px; flex-wrap:wrap}
 @media (min-width:1051px) {
-  .intro {padding:54px 0 55px}
-  #research {padding-top:42px}
-  #research .section-head {margin-bottom:25px}
+  #research {padding-top:34px}
+  #research .section-head {margin-bottom:22px}
 }
 
 /* Keep the pilot and the illustrative dispatch separate from the paper's seasonal palette. */

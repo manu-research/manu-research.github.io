@@ -15,13 +15,11 @@
     timer = setTimeout(update, midnight - now + 50);
   }
   // Keep an explicit preview when travelling between the two illustrations.
-  if (preview === 'christmas' || preview === 'regular') {
-    for (const link of document.querySelectorAll('a[href="mean-pooling/"], a[href^="../index.html"]')) {
-      if (location.protocol === 'file:' && link.getAttribute('href') === 'mean-pooling/') {
-        link.href = 'mean-pooling/index.html';
-      }
-      link.search = '?edition=' + preview;
+  for (const link of document.querySelectorAll('a[href^="mean-pooling/"], a[href^="../index.html"]')) {
+    if (location.protocol === 'file:' && link.pathname.endsWith('/mean-pooling/')) {
+      link.pathname += 'index.html';
     }
+    if (preview === 'christmas' || preview === 'regular') link.search = '?edition=' + preview;
   }
   const scene = document.querySelector('.orbit');
   if (scene) {
