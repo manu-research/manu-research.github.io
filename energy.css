@@ -46,6 +46,7 @@
   font-size:15px; color:#dbe7f6; text-wrap:pretty;
 }
 #solar-details h4 {font-weight:550; font-size:17px; color:var(--light); margin-bottom:6px}
+.solar-finding {grid-column:1/-1; max-width:78ch}
 .solar-sources {display:flex; gap:2px 19px; flex-wrap:wrap; margin-top:15px}
 .solar-sources a {display:flex; align-items:center; gap:5px; font-size:14px; font-weight:510; color:#dae8f4; padding:4px 0}
 .solar-sources svg {width:14px; height:14px; color:var(--sun)}

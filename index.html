@@ -167,6 +167,10 @@
             <h4>What I changed</h4>
             <p>My first controller could ask the battery to charge and discharge at the same time. I replaced those two controls with a single command and penalised requests the battery couldn’t carry out. That eliminated conflicting commands and reduced how often the controller got stuck at its charging limits.</p>
           </div>
+          <div class="solar-finding">
+            <h4>What I learned</h4>
+            <p>I built the prototype using publicly available weather and electricity data. In my simulations, the forecast-based rule kept overall electricity costs lower than the learning model did. Would the result be different if I used an apartment building’s own energy measurements?</p>
+          </div>
           <div>
             <h4>How the illustration works</h4>
             <p>I built a small example with synthetic data. Both strategies store spare solar power. The simple rule uses it as soon as demand exceeds solar output. The learning model uses past days to decide when to wait for higher prices.</p>
