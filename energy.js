@@ -1,5 +1,3 @@
-// A synthetic day for the homepage diagram. This is a simple self-consumption
-// rule, independent of both the trained controller and any pilot measurements.
 (() => {
   const disclosure = document.querySelector('.solar-disclosure');
   const details = document.getElementById(disclosure.getAttribute('aria-controls'));
@@ -15,32 +13,51 @@
   const screen = canvas.getContext('2d');
   if (!screen) return;
   const play = figure.querySelector('.play-day');
+  const plot = figure.querySelector('.charge-plot');
+  const choices = [...figure.querySelectorAll('[data-limit]')];
+  const status = figure.querySelector('#energy-status');
+  const findings = document.querySelectorAll('#control [data-finding]');
   const time = figure.querySelector('#solar-time');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin, cos, exp, PI, max, min, round, abs} = Math;
   const clamp = n => min(1, max(0, n));
 
-  // One entry per 15-minute slot, plus the midnight boundary. For this
-  // illustration assume lossless storage and show power at the start of a slot.
-  function makeDay() {
-    const capacity = 160, reserve = 16, limit = 28; // kWh, kWh, kW
-    const slots = [];
-    let energy = reserve;
-    for (let minutes = 0; minutes <= 1440; minutes += 15) {
-      const hour = minutes/60;
-      const peak = (at,width) => exp(-(((hour-at)/width)**2));
-      const solar = round(60 * max(0, sin((hour-6)*PI/12)) ** 1.6);
-      const load = round(12 + 13*peak(7.5,1.6) + 6*peak(13,3.5) + 24*peak(19,2.1));
-      const surplus = solar - load;
-      const battery = surplus > 0 ? min(surplus,limit,(capacity-energy)*4)
-                                  : max(surplus,-limit,(reserve-energy)*4);
-      const grid = battery - surplus; // positive for imports
-      slots.push({hour,solar,load,battery,grid,charge:round(100*energy/capacity)});
-      energy += battery/4;
-    }
-    return slots;
+  // This is a new, synthetic example of the failure mode. Neither the trained
+  // policy nor the project's input series or results are part of the demo.
+  // Power is in kW, stored energy in kWh. Each point is the start of a slot.
+  const capacity=250, step=.5, efficiency=.95, floor=capacity*.1, ceiling=capacity*.9;
+  function conditions(hour) {
+    const peak=(at,width)=>exp(-(((hour-at)/width)**2));
+    const sun=max(0,sin((hour-6)*PI/12));
+    const solar=75*sun**2;
+    const demand=145+35*peak(8,2)+60*peak(19,2);
+    const price=50-20*peak(3,2.2)+45*peak(7.5,1.7)-30*peak(13,2.6)+55*peak(19,2);
+    return {solar,demand,price};
   }
-  const day = makeDay();
+  const weather=Array.from({length:48},(_,i)=>conditions(i*step));
+  const average=weather.reduce((sum,x)=>sum+x.price,0)/weather.length;
+  function simulate(limit) {
+    let stored=capacity/2;
+    return Array.from({length:49},(_,i)=>{
+      const charge=100*stored/capacity;
+      if(i===48) return {charge,power:0,state:'End of day'};
+      const {solar,demand,price}=weather[i];
+      // Simplified comparison: a stuck request versus a rule that buys low
+      // and discharges at peaks, using the mean of the day's price forecast.
+      const gap=average-price;
+      const request=limit==='lower'?-125:limit==='upper'?125:
+        Math.sign(gap)*min(36,max(0,abs(gap)-6)*(gap>0 ? .91 : 1.35));
+      // Positive power charges. Cap both actions before updating storage,
+      // so a discharge can only meet local demand and cannot export.
+      const power=request>0 ? min(request,(ceiling-stored)/(step*efficiency))
+                  : -min(-request,(stored-floor)*efficiency/step,max(0,demand-solar));
+      stored=max(floor,min(ceiling,stored+power*step*(power>0?efficiency:1/efficiency)));
+      const state=abs(power)<1e-8?(abs(request)>1e-8?'Blocked':'Holding'):
+        power>0?'Charging':'Discharging';
+      return {charge,power,state};
+    });
+  }
+  const days={rule:simulate('rule'),lower:simulate('lower'),upper:simulate('upper')};
 
   // Paint the architecture just once per time change. Only small flow markers
   // need an animation loop during playback.
@@ -54,7 +71,7 @@
     ctx.lineJoin='round';
     ctx.lineCap='round';
   }
-  const gold='#ffcb72', mint='#83efe2', blue='#91cdff';
+  const gold='#ffcb72', mint='#83efe2';
   const gradient = (x1,y1,x2,y2,...colors) => {
     const g=c.createLinearGradient(x1,y1,x2,y2);
     colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
@@ -89,7 +106,7 @@
     const rand=random(73);
     const isDay=hour>=6 && hour<18;
     const angle=((hour+18)%12)/12*PI;
-    const x=280-231*cos(angle), y=134-107*sin(angle);
+    const x=280-119*cos(angle), y=104-77*sin(angle);
     const dusk=clamp(1-Math.min(abs(hour-6),abs(hour-18))/2.1);
     glow(262,148,275,light>.1?'#77beea55':'#314f954d');
     c.save();
@@ -103,11 +120,11 @@
     }
     c.globalAlpha=1;
     c.setLineDash([2,5]); c.beginPath();
-    c.ellipse(280,134,231,107,0,PI,2*PI);
+    c.ellipse(280,104,119,77,0,PI,2*PI);
     c.strokeStyle=isDay?'#ffdc8f8c':'#bddbff70';c.lineWidth=.9;c.stroke();c.setLineDash([]);
     for(let i=0;i<=12;i+=3) {
       const t=i*PI/12;
-      circle(280-231*cos(t),134-107*sin(t),1.7,isDay?'#ffe2a3a0':'#b5d9f8');
+      circle(280-119*cos(t),104-77*sin(t),1.7,isDay?'#ffe2a3a0':'#b5d9f8');
     }
     if(isDay){
       glow(x,y,92,'#ffbc5470');
@@ -125,7 +142,7 @@
     }
     // Two distant terraces of city lights with a soft horizon.
     for(let layer=0;layer<2;layer++) {
-      const bottom=170+layer*14;
+      const bottom=159+layer*14;
       for(let i=-5;i<560;){
         const w=9+rand()*18,h=10+rand()*50+(1-layer)*16;
         c.globalAlpha=.25+.2*layer;
@@ -226,61 +243,67 @@
     if(light>.4)glow(...P(west?8:110,46,108),21,'#fff3c477');
   }
 
-  function battery(charge) {
+  // A cylindrical cutaway at either side of the same building. The changing
+  // fill is linear in charge. Fine rings mark the two operating limits.
+  function battery(x,percent,amber) {
     c.save();
-    c.translate(88,214);
-    const slab=(w,y,h,top,a,b)=>{
-      const d=w*.42;
-      draw([[-w,y],[0,y+d],[0,y+d+h],[-w,y+h]],a,'#96c9db');
-      draw([[0,y+d],[w,y],[w,y+h],[0,y+d+h]],b,'#76a4c7');
-      draw([[-w,y],[0,y-d],[w,y],[0,y+d]],top,'#cfe3f3');
-    };
-    slab(39,-5,6,'#3c5775','#203954','#152d47');
-    slab(32,-65,59,'#d6e6e1','#a9c2cc','#517394');
-    slab(33,-68,4,'#e6f0f2','#aec9da','#9ab8d0');
-    line([[-26,-67],[-8,-74],[12,-66],[0,-61],[-26,-67]],'#8eabbd');
-    c.save();c.transform(1,.42,0,1,-31,-62);
-    c.fillStyle='#122943';c.fillRect(4,4,22,46);
-    c.strokeStyle='#eefcff';c.lineWidth=1.25;c.strokeRect(4,4,22,46);
-    c.fillStyle='#ccfff4';c.fillRect(11,1,8,2);
-    for(let i=0;i<10;i++){
-      c.fillStyle=i<round(charge/10)?mint:'#30546d';
-      c.fillRect(7,44-4.15*i,16,2.85);
+    c.translate(x,0);
+    const color=amber?gold:mint, bright=amber?'#fff2bd':'#d9fffc';
+    const fill=amber?['#d87125','#ffc162','#ae4811','#f29539']:['#057d83','#51e7cc','#056b7c','#18b9bb'];
+    const lo=172, top=58, w=37;
+    const level=lo-(lo-top)*percent/100;
+    function oval(y,r,h,body,stroke,width=1) {
+      c.beginPath();c.ellipse(0,y,r,h,0,0,2*PI);
+      if(body){c.fillStyle=body;c.fill()}
+      if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}
     }
-    c.restore();
-    c.save();c.transform(1,-.42,0,1,0,-48);
-    draw([[19,7],[8,28],[15,28],[12,42],[24,20],[17,20]],'#ffe9b5');
-    for(let i=0;i<3;i++)line([[9,49+2*i],[24,49+2*i]],'#263d5c',1);
-    c.restore();
-    c.restore();
-  }
-  function gridTower() {
-    c.save(); c.translate(472,216);
-    draw([[-37,0],[0,-15],[37,0],[0,15]],'#344e6d','#769dc2');
-    draw([[-37,0],[0,15],[37,0],[37,5],[0,20],[-37,5]],'#122541','#617d9a');
-    for(const h of [65,90,113]) {
-      for(const side of [-1,1]) {
-        const x=side*(h===65?34:29);
-        c.beginPath(); c.moveTo(x,-h+6);
-        c.quadraticCurveTo(x+47,-h+42,x+111,-h+5);
-        c.strokeStyle='#91acc5ae'; c.lineWidth=.75; c.stroke();
+    function tube(y1,y2,r,h,body,edge) {
+      c.beginPath();
+      c.ellipse(0,y1,r,h,0,0,PI);
+      c.ellipse(0,y2,r,h,0,PI,0,true);
+      c.closePath(); c.fillStyle=body;c.fill();
+      if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke()}
+    }
+    const steel=gradient(-w,0,w,0,'#426184','#c3e2f1','#628ab0','#2c4e70','#94b5ca');
+    // Light spills onto the plinth beneath the glass.
+    glow(0,153,100,color+'24');
+    oval(183,59,20,'#06142a8f');
+    oval(179,53,17,null,color+'69');
+    tube(175,181,47,15,'#0b1b30','#769dbc');
+    oval(175,47,15,'#1a3550',color+'c0');
+    oval(175,42,13,'#0c192c',color+'98');
+    tube(168,174,39,11,steel,'#bdd4e4');
+    oval(168,39,11,'#10243c');
+    tube(top,lo,w,10,gradient(-w,0,w,0,'#4f7ca5','#1b3552','#0b1b30','#203c59','#49779e'),'#a6cbdf');
+    oval(lo,w,10,'#203858',color+'a0');
+    tube(level,lo,w-3,9,gradient(-w,0,w,0,...fill),color);
+    glow(0,level,69,color+'4c');
+    oval(level,w-3,9,gradient(0,level-8,0,level+9,color,bright),bright);
+    oval(level,w-7,7,null,'#ffffff8a');
+    // Scale marks and an engraved bolt on the front of the casing.
+    for(let n=1;n<=9;n++) {
+      const y=lo-(lo-top)*n/10;
+      if(n===1||n===9) {
+        c.setLineDash([2,4]);
+        oval(y,w,10,null,bright+'bb');
+        c.setLineDash([]);
       }
+      line([[w-8,y+6],[w-(n%5===0?20:14),y+8]],bright+'ae',1.15);
     }
-    const steel='#91b7d7';
-    const levels=[[0,25],[-27,15],[-55,11],[-77,9],[-99,7],[-125,4],[-132,0]];
-    for(let i=1;i<levels.length;i++){
-      const [y,a]=levels[i-1],[v,b]=levels[i];
-      line([[-a,y],[b,v],[-b,v],[a,y]],steel,.95);
-      for(const side of [-1,1])line([[side*a,y],[side*b,v]],side===-1?'#e6f1f1':steel,1.7);
+    draw([[5,99],[-11,123],[-2,123],[-6,140],[11,114],[2,114]],bright,'#102844c7',1.1);
+    // Reflections at the curved edges.
+    tube(top,lo,w,10,gradient(-w,0,w,0,'#b8ddf855','#f1ffff22','#defffa04','#99deff00','#edf7ff1f'),'#dcf8ffb3');
+    for(const [a,wide,alpha] of [[-30,3,.57],[-26,1,.67],[-22,6,.12],[32,1.5,.49]]){
+      c.globalAlpha=alpha; c.fillStyle='#f1ffff'; c.fillRect(a,top+3,wide,lo-top+1);
     }
-    for(const h of [65,90,113])for(const side of [-1,1]){
-      const x=side*(h===65?34:29);
-      line([[side*6,-h-11],[x,-h],[side*8,-h]],'#d9eefc',1.2);
-      line([[side*16,-h],[side*21,-h-4]],steel);
-      line([[x,-h],[x,-h+7]],blue,1.3);
-      for(let i=1;i<=3;i++)line([[x-1.7,-h+2*i],[x+1.7,-h+2*i]],'#a1bfd3');
-    }
-    glow(0,-132,8,'#ff8254df');circle(0,-132,1.55,'#ffd7aa');
+    c.globalAlpha=1;
+    tube(52,58,38,11,steel,'#afc9e0');
+    oval(52,38,11,gradient(-w,41,w,60,'#f0f8ff','#7798b8','#344d72','#9dbed3'),'#ceddeb');
+    oval(52,33,9,'#1d3550',bright);
+    oval(52,26,7,null,color+'c4');
+    tube(43,51,14,4,steel,'#c0d6ed');
+    oval(43,14,4,'#c5d8df',bright);
+    glow(-24,60,11,'#fafefda8'); glow(9,level+8,17,bright+'94');
     c.restore();
   }
   function tree(x,y,size) {
@@ -319,36 +342,50 @@
     currents.push({legs,distance,color});
   }
   const currents=[];
-  function paint(slot) {
+  function paint(hour,policy,rule) {
     currents.length=0;
-    c.clearRect(0,0,560,292);
-    const light=clamp(min(slot.hour-5.5,18.5-slot.hour)/2);
-    const sunX=sky(slot.hour,light);
-    for(const [x,y,s] of [[148,176,.78],[162,184,1.1],[417,194,.9],[404,189,1.24]])tree(x,y,s);
-    apartments(light,sunX);
-    tree(185,216,.9);tree(167,211,.7);tree(404,221,.87);
-    battery(slot.charge);
-    gridTower();
-    const hub=[300,257];
-    route([[300,142],hub],slot.solar,gold);
-    route([hub,[241,282],[100,223]],slot.battery,slot.battery>0?gold:mint);
-    route([[466,229],[356,275],hub],slot.grid,slot.grid>0?blue:gold);
-    circle(...hub,5.2,'#152b41','#ffedc1',1.25);
-    circle(...hub,2.4,'#ffde98');
+    c.clearRect(0,0,560,218);
+    const light=clamp(min(hour-5.5,18.5-hour)/2);
+    const sunX=sky(hour,light);
 
-    // Feather the skyline and ground into the surrounding midnight blue.
+    c.save();
+    c.translate(280,114);c.scale(.66,.66);c.translate(-288,-156);
+    for(const [x,y,s] of [[151,175,.9],[161,190,1.3],[422,194,1],[404,189,1.2]])tree(x,y,s);
+    apartments(light,sunX);
+    tree(179,222,1.1);tree(161,215,.8);tree(408,219,1.1);
+    c.restore();
+
+    const hub=[288,187];
+    function link(end,bend,state,color) {
+      const path=[hub,bend,end];
+      if(state.state==='Blocked'){
+        c.setLineDash([3,5]);
+        line(path,color,1.6); c.setLineDash([]);
+        const [x,y]=bend;
+        glow(x,y,22,color+'77');
+        circle(x,y,10,'#172c43',color,1.5);
+        line([[x-3,y-3],[x+3,y+3]],color,2);
+        line([[x-3,y+3],[x+3,y-3]],color,2);
+      } else route(path,state.power,color);
+    }
+    link([102,175],[185,204],policy,gold);
+    link([458,175],[375,204],rule,mint);
+    circle(...hub,4.2,'#112b44','#e6f8ff',1.2);
+    circle(...hub,2,'#eefaff');
+    battery(102,policy.charge,true);
+    battery(458,rule.charge,false);
     c.globalCompositeOperation='destination-in';
     c.fillStyle=gradient(0,0,560,0,'#0000','#000','#000','#000','#000','#000','#000','#000','#000','#000','#0000');
-    c.fillRect(0,0,560,292);
-    const fade=c.createLinearGradient(0,0,0,292);
-    for(const [at,color] of [[0,'#0000'],[.1,'#000'],[.9,'#000'],[1,'#0000']])fade.addColorStop(at,color);
+    c.fillRect(0,0,560,218);
+    const fade=c.createLinearGradient(0,0,0,218);
+    for(const [at,color] of [[0,'#0000'],[.08,'#000'],[.96,'#000'],[1,'#0000']])fade.addColorStop(at,color);
     c.fillStyle=fade;
-    c.fillRect(0,0,560,292);
+    c.fillRect(0,0,560,218);
     c.globalCompositeOperation='source-over';
   }
   function renderFlow(seconds) {
-    screen.clearRect(0,0,560,292);
-    screen.drawImage(scene,0,0,560,292);
+    screen.clearRect(0,0,560,218);
+    screen.drawImage(scene,0,0,560,218);
     for(const {legs,distance,color} of currents){
       for(let pos=seconds*52%53;pos<distance;pos+=53) {
         const l=legs.find(seg=>seg.end>=pos);
@@ -362,61 +399,89 @@
     }
   }
 
+  // Each half-hour is 10 units in the plot. The scale spans the allowed
+  // operating range. The range input covers the graph itself.
+  const ordinate=percent=>(90-percent)*100/80;
+  const curve=day=>day.map(({charge},i)=>(i?'L':'M')+i*10+' '+ordinate(charge).toFixed(2)).join(' ');
+  const ruleLine=curve(days.rule);
+  plot.querySelector('.rule-line').setAttribute('d',ruleLine);
+  plot.querySelector('.rule-fill').setAttribute('d',ruleLine+' L480 100H0Z');
+
+  let limit='lower',playing=false,frame,started,initial,preview=true;
   function showTime() {
-    const minutes=time.valueAsNumber;
-    const state=day[minutes/15];
-    const {solar,load,grid,battery,charge}=state;
+    const minutes=time.valueAsNumber, i=minutes/30;
+    const policy=days[limit][i], rule=days.rule[i];
     const clock=String(Math.floor(minutes/60)).padStart(2,'0')+':'+String(minutes%60).padStart(2,'0');
-    const gridText=grid>0?'From grid':grid<0?'To grid':'Grid';
-    const operation=battery>0?'Charging at '+battery+' kW':battery<0?'Discharging at '+(-battery)+' kW':
-      charge===100?'Battery full':charge===10?'Holding reserve':'Battery idle';
-    for(const [key,value] of Object.entries({solar,load,grid:abs(grid),charge})){
-      figure.querySelector('[data-meter='+key+']').textContent=value+(key==='charge'?'%':' kW');
+    for(const [name,reading] of [['policy',policy],['rule',rule]]) {
+      figure.querySelector('[data-charge="'+name+'"]').textContent=round(reading.charge)+'%';
+      figure.querySelector('[data-state="'+name+'"]').textContent=reading.state;
+      plot.style.setProperty('--'+name,ordinate(reading.charge)+'%');
     }
-    figure.querySelector('[data-grid]').textContent=gridText;
-    figure.querySelector('.clock').textContent=clock;
-    figure.querySelector('.flow-summary').textContent=operation;
-    const status=clock+'. Solar '+solar+' kW. Demand '+load+' kW. Battery '+charge+'%. '+operation+'. '+gridText+' '+abs(grid)+' kW.';
-    figure.querySelector('#energy-status').textContent=status;
-    time.setAttribute('aria-valuetext',status);
-    time.style.setProperty('--elapsed',(100*minutes/1440)+'%');
-    paint(state);
+    plot.style.setProperty('--time',100*i/48+'%');
+    plot.classList.toggle('shared-start',i===0);
+    play.querySelector('.clock').textContent=clock;
+    const action=policy.state==='Blocked' ?
+      (limit==='lower'?'further discharge blocked':'further charging blocked') : policy.state;
+    const description=clock+'. Learned policy '+round(policy.charge)+'%, '+action+
+      '. Forecast rule '+round(rule.charge)+'%, '+rule.state+'.';
+    time.setAttribute('aria-valuetext',description);
+    paint(minutes/60,policy,rule);
     renderFlow(.35);
   }
 
-  let playing=false,frame,started,initial;
+  function choose(next) {
+    limit=next;
+    for(const button of choices)button.setAttribute('aria-pressed',String(button.dataset.limit===limit));
+    for(const phrase of findings)phrase.classList.toggle('active-limit',phrase.dataset.finding===limit);
+    plot.querySelector('.policy-line').setAttribute('d',curve(days[limit]));
+    showTime();
+  }
+
   function setPlaying(on) {
     playing=on;
     play.setAttribute('aria-label',on?'Pause simulated day':'Play simulated day');
     play.querySelector('path').setAttribute('d',on?'M6 5h3v14H6ZM15 5h3v14h-3Z':'M7 4 20 12 7 20Z');
     cancelAnimationFrame(frame);
     if(on) {
-      initial=time.valueAsNumber===1440?0:time.valueAsNumber;
+      // Start the opening preview at midnight so the first decision is visible.
+      if(preview || time.valueAsNumber===1440) { time.value=0;showTime(); }
+      preview=false;
+      initial=time.valueAsNumber;
       started=performance.now();
       frame=requestAnimationFrame(tick);
+    }else {
+      status.textContent=time.getAttribute('aria-valuetext');
     }
   }
   function tick(now) {
     const seconds=(now-started)/1000;
-    // Play one complete day starting at the selected time. The battery starts
-    // and ends the day at its reserve, so there is no jump at midnight.
-    const elapsed=min(1440,15*Math.floor(seconds*4));
-    const next=initial+elapsed>1440 ? initial+elapsed-1440 : initial+elapsed;
+    const next=min(1440,initial+30*Math.floor(seconds*2.5));
     if(time.valueAsNumber!==next) {
       time.value=next;
       showTime();
     }
     if(!reduced.matches)renderFlow(seconds);
-    if(elapsed>=1440)setPlaying(false);
+    if(next===1440)setPlaying(false);
     else frame=requestAnimationFrame(tick);
   }
   play.addEventListener('click',()=>setPlaying(!playing));
-  time.addEventListener('input',()=>{if(playing)setPlaying(false); showTime();});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)setPlaying(false);});
+  time.addEventListener('input',()=>{
+    preview=false;
+    showTime();
+    if(playing)setPlaying(false);
+  });
+  for(const option of choices) {
+    option.addEventListener('click',()=>{
+      if(playing)setPlaying(false);
+      choose(option.dataset.limit);
+      status.textContent='The controller tries to '+document.querySelector('#control .active-limit').textContent+'. '+time.getAttribute('aria-valuetext');
+    });
+  }
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && playing)setPlaying(false);});
+  choose(limit);
+  figure.hidden=false;
   const observer=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting && playing)setPlaying(false);
   });
-  showTime();
-  figure.hidden=false;
   observer.observe(figure);
 })();

@@ -143,7 +143,7 @@
         <div class="solar-copy">
           <p class="eyebrow">UNSW Canberra <span>·</span> Jan – Apr 2026</p>
           <h3 id="control-title">Continual <span>reinforcement learning</span> <i>for solar battery control</i></h3>
-          <p>When should a shared battery store solar energy, and when should it power the building? I built a digital twin to compare an adaptive controller with fixed charging rules over 24 consecutive periods.</p>
+          <p>Even with a full day of forecasts, my controller sometimes kept trying to <span class="active-limit" data-finding="lower">discharge at the lower limit</span> or <span data-finding="upper">charge at the upper limit</span>. The battery’s safeguards blocked those requests, so its charge stayed flat.</p>
           <button class="solar-disclosure" type="button" aria-controls="solar-details" aria-expanded="false" hidden>Project details</button>
           <div class="solar-sources">
             <a href="https://trace.org.au/unsw-and-industry-partner-secure-1-2-million-trace-grant-to-bring-solar-battery-storage-to-apartment-residents/">A$1.2 million TRaCE grant <svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -154,36 +154,58 @@
         <div id="solar-details">
           <div>
             <h4>What I tested</h4>
-            <p>I built day-ahead forecasts of solar generation, electricity demand and prices for the Modular Power Portal System (MPPS). I carried the learned policy from one period into the next and found that the controller struggled when the battery was nearly full or empty.</p>
+            <p>I built a digital twin of the Modular Power Portal System (MPPS) and forecast solar output, demand and electricity prices 24 hours ahead. I compared a controller trained with proximal policy optimisation (PPO) against rule-based strategies over 24 consecutive four-week periods. Between tests, I updated the policy using data from the previous period.</p>
           </div>
           <div>
             <h4>The industry pilot</h4>
             <p>TRaCE awarded A$1.2 million to the partnership between UNSW Canberra, Voltval and JT Solar Technology. In November 2026, TRaCE reported that installation had begun at the first pilot site, an apartment building in Wolli Creek, Sydney.</p>
           </div>
-          <p class="demo-note">The illustration uses synthetic data and a simple rule. Surplus solar power charges the battery, which helps meet demand when generation falls short. The grid absorbs the remaining surplus or covers the shortfall.</p>
-        </div>
-        <figure class="solar-day" aria-label="An illustrative day of solar generation, battery storage and grid use" hidden>
-          <canvas width="1120" height="584" role="img" aria-label="Rooftop solar panels, apartments, a battery and the grid. Arrows show the direction of power flow." aria-describedby="energy-status"></canvas>
-          <div class="meters" aria-hidden="true">
-            <div><span>Solar</span><b data-meter="solar"></b></div>
-            <div><span>Demand</span><b data-meter="load"></b></div>
-            <div><span>Battery</span><b data-meter="charge"></b></div>
-            <div><span data-grid>Grid</span><b data-meter="grid"></b></div>
+          <div class="demo-note">
+            <h4>How to read the chart</h4>
+            <p>The two lines show the same battery under different controllers. Both start at 50% charge. The dashed gold line shows what happens when a controller repeats a single request. The solid teal line follows a rule that charges when forecast prices are low and discharges when they rise. Both curves come from a simplified simulation with synthetic data.</p>
           </div>
-          <div class="day-controls">
+        </div>
+        <figure class="solar-day" aria-label="Two controllers operating the same simulated battery" hidden>
+          <canvas width="1120" height="436" aria-hidden="true"></canvas>
+          <div class="battery-readings">
+            <div class="policy-reading">
+              <span>Learned policy</span>
+              <b data-charge="policy"></b> <span data-state="policy"></span>
+            </div>
             <button class="play-day" type="button" aria-label="Play simulated day">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4 20 12 7 20Z"/></svg>
+              <span class="clock"></span>
             </button>
-            <div class="time-track">
-              <input type="range" id="solar-time" aria-label="Time of simulated day" min="0" max="1440" step="15" value="630">
-              <div aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            <div class="rule-reading">
+              <span>Forecast rule</span>
+              <b data-charge="rule"></b> <span data-state="rule"></span>
             </div>
-            <span class="clock" aria-hidden="true"></span>
           </div>
-          <figcaption><label for="solar-time">Simulated day</label><span class="flow-summary"></span></figcaption>
-          <p class="visually-hidden" id="energy-status"></p>
+          <div class="charge-chart">
+            <div class="charge-levels" aria-hidden="true"><span>90%</span><span>50%</span><span>10%</span></div>
+            <div class="charge-plot">
+              <svg class="charge-lines" viewBox="0 0 480 100" preserveAspectRatio="none" aria-hidden="true">
+                <path class="charge-grid" d="M0 0H480 M0 50H480 M0 100H480 M120 0V100 M240 0V100 M360 0V100"/>
+                <path class="rule-fill" stroke="none"/>
+                <path class="rule-line"/>
+                <path class="policy-line"/>
+              </svg>
+              <div class="time-marker" aria-hidden="true"><i></i><i></i></div>
+              <input type="range" id="solar-time" aria-label="Time in the simulated day" aria-describedby="charge-key" min="0" max="1440" step="30" value="840">
+              <div class="charge-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+            </div>
+          </div>
+          <figcaption>
+            <span class="day-hint">Synthetic day <span>Drag the chart</span></span>
+            <div class="limit-switch" role="group" aria-label="Choose a battery limit to explore">
+              <button type="button" data-limit="lower" aria-pressed="true">Lower limit</button>
+              <button type="button" data-limit="upper" aria-pressed="false">Upper limit</button>
+            </div>
+          </figcaption>
+          <p class="visually-hidden" id="charge-key">Both controllers start at 50% battery charge. The learned policy reaches a limit and stays there while the forecast rule charges and discharges. Use the arrow keys to move in half-hour steps.</p>
+          <p class="visually-hidden" id="energy-status" role="status"></p>
         </figure>
-        <noscript><img src="art/energy.svg" width="240" height="154" alt="An illustration of solar generation and battery control"></noscript>
+        <noscript><img src="art/energy.svg" width="480" height="290" alt="Illustrative battery charge over a day. The learned policy reaches the lower limit and stays there. The forecast rule charges and discharges."></noscript>
       </article>
 
       <h2 class="other-work">Other research &amp; projects</h2>
