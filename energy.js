@@ -536,7 +536,6 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden && playing)setPlaying(false);});
   choose('sunny');
   figure.hidden=false;
-  document.getElementById('day-tip').hidden=false;
   const observer=new IntersectionObserver(([entry])=>{
     if(!entry.isIntersecting && playing)setPlaying(false);
   });

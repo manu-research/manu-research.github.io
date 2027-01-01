@@ -168,7 +168,7 @@
           </div>
           <div>
             <h4>How the illustration works</h4>
-            <p>I built a small example with synthetic data. Both strategies store spare solar power. The simple rule uses it as soon as demand exceeds solar output. The learning model uses past days to decide when to wait for higher prices.<span id="day-tip" hidden> Try switching from Sunny to Late peak at 17:30 to see its decision change.</span></p>
+            <p>I built a small example with synthetic data. Both strategies store spare solar power. The simple rule uses it as soon as demand exceeds solar output. The learning model uses past days to decide when to wait for higher prices.</p>
           </div>
           <div>
             <h4>The industry pilot</h4>
@@ -210,16 +210,17 @@
               <div class="charge-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
             </div>
           </div>
-          <figcaption>
+          <div class="day-controls">
             <span class="day-hint">Simulated day <span>Drag the chart</span></span>
             <div class="day-switch" role="group" aria-label="Choose a simulated day">
               <button type="button" data-day="sunny" aria-pressed="true">Sunny</button>
               <button type="button" data-day="cloudy" aria-pressed="false">Cloudy</button>
               <button type="button" data-day="late" aria-label="Late peak in electricity prices" aria-pressed="false">Late peak</button>
             </div>
-          </figcaption>
+          </div>
           <p class="visually-hidden" id="charge-key">Battery charge through the day. Both start at 50%. The learning model can save energy for later. The simple rule uses stored energy as soon as the building needs more than its solar panels supply. Use the arrow keys to move in half-hour steps.</p>
           <p class="visually-hidden" id="energy-status" role="status"></p>
+          <figcaption id="day-tip">At <time>17:30</time>, switch from <strong>Sunny</strong> to <strong>Late peak</strong>. Notice how the learning model saves energy for later while the simple rule continues discharging.</figcaption>
         </figure>
         <noscript><img src="art/energy.svg" width="480" height="290" alt="On a simulated sunny day both batteries charge from midday sunshine. The learning model saves more energy for the evening price peak than the simple rule."></noscript>
       </article>
