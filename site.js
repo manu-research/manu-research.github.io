@@ -59,7 +59,10 @@
   if (filters) {
     const buttons = [...filters.querySelectorAll('button')];
     const works = [...document.querySelectorAll('#research article[data-kind]')];
+    const otherHeading = document.querySelector('#research .other-work');
+    const headings = {all: otherHeading.textContent, paper: 'Other papers', project: 'Other projects'};
     function show(kind) {
+      otherHeading.textContent = headings[kind];
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === kind)));
       works.forEach(work => {
         work.hidden = kind !== 'all' && work.dataset.kind !== kind;

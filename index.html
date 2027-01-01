@@ -159,6 +159,10 @@
         </div>
 
         <div id="solar-details">
+          <div class="solar-finding">
+            <h4>What I learned</h4>
+            <p>I built the prototype using publicly available weather and electricity data. In my simulations, the forecast-based rule kept overall electricity costs lower than the learning model did. Would the result be different if I used an apartment building’s own energy measurements?</p>
+          </div>
           <div>
             <h4>What I tested</h4>
             <p>I built a simulation of the Modular Power Portal System (MPPS) and forecast solar output, electricity demand and prices 24 hours ahead. I compared a controller trained with proximal policy optimisation (PPO) against rule-based strategies over 24 consecutive four-week periods. Between tests, I updated the controller using data from the previous period.</p>
@@ -166,10 +170,6 @@
           <div>
             <h4>What I changed</h4>
             <p>My first controller could ask the battery to charge and discharge at the same time. I replaced those two controls with a single command and penalised requests the battery couldn’t carry out. That eliminated conflicting commands and reduced how often the controller got stuck at its charging limits.</p>
-          </div>
-          <div class="solar-finding">
-            <h4>What I learned</h4>
-            <p>I built the prototype using publicly available weather and electricity data. In my simulations, the forecast-based rule kept overall electricity costs lower than the learning model did. Would the result be different if I used an apartment building’s own energy measurements?</p>
           </div>
           <div>
             <h4>How the illustration works</h4>
