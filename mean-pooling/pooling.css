@@ -55,6 +55,8 @@
 .feature h3 {color:inherit; font-family:var(--serif);font-weight:470;padding-top:.12em;font-size:clamp(33px,3.85vw,52px); margin:15px 0; text-wrap:balance; letter-spacing:-.035em; line-height:1.02}
 .feature h3 i {display:block; color:var(--sea); font-weight:440; white-space:nowrap}
 .feature h3 a:hover {text-decoration:none}
+.paper-authors {margin:-7px 0 17px; font-size:15px; line-height:1.4; color:var(--faint)}
+.paper-authors strong {color:#f4fbf7; font-weight:600}
 .feature .vignette+p {font-size:17px; color:#d3e1dc; line-height:1.56; max-width:43ch; text-wrap:pretty}
 .feature-links,.paper-link,.mini-controls,.context-switch,.plot-key,.rotate,.inspector,.chapters,.presets,.outro,.map-reading {display:flex;align-items:center}
 .feature-links {margin-top:21px; gap:26px}
