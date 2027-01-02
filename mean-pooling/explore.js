@@ -132,7 +132,7 @@
       heading.innerHTML='Eight sentences. <br>Eight directions.';
       description.textContent='Let each verb carry a hint about the name just before it. The same averaging step now separates all eight sentences. Select either sentence below to trace its direction.';
     }
-    advance.querySelector('span').textContent=['Add context','Try rounding','See the theorem'][i];
+    advance.querySelector('span').textContent=['Add context','Try rounding','See the findings'][i];
     story.classList.toggle('final-step',i===2);
     refresh(move);
   }
@@ -140,9 +140,9 @@
   range.addEventListener('input',()=>refresh(true));
   advance.addEventListener('click',()=>{
     if(step===2){
-      const section=one('#theorem');
+      const section=one('#findings');
       section.tabIndex=-1; section.focus({preventScroll:true});
-      location.hash='theorem';section.scrollIntoView();
+      location.hash='findings';section.scrollIntoView();
     } else go(step+1);
   });
 
@@ -265,11 +265,16 @@
     go(step);
     weights(Number(axes[0].value),Number(axes[1].value));
   }
-  function revealSentences() {
-    if(location.hash==='#sentences') one('#sentences').open=true;
+  function revealDetails() {
+    const panel=document.getElementById(location.hash.slice(1))?.closest('.worked-example details');
+    if(!panel||panel.open)return;
+    panel.open=true;
+    panel.scrollIntoView({block:'start',behavior:'instant'});
   }
-  window.addEventListener('hashchange',revealSentences);
+  // Open before scrolling, including when the current fragment is already #pairs.
+  one('a[href="#pairs"]').addEventListener('click',()=>{one('#pairs').open=true;});
+  window.addEventListener('hashchange',revealDetails);
   document.addEventListener('editionchange',renderStory);
   renderStory();
-  revealSentences();
+  revealDetails();
 })();

@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Does Mean Pooling Erase Text? — An interactive explanation by Manu</title>
-  <meta name="description" content="Explore how a Transformer can preserve token order through mean pooling. An interactive guide to generic spherical injectivity, numerical precision and text recovery by Manu.">
-  <meta name="author" content="Manu">
+  <title>Does Mean Pooling Erase Text? — Manu and Yi Guo</title>
+  <meta name="description" content="Explore how word order can survive mean pooling. Try the interactive example, see the findings of Manu and Yi Guo’s ICLR 2027 paper and read the illustrated story.">
+  <meta name="author" content="Manu and Yi Guo">
   <meta name="theme-color" content="#fafaf7">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Does Mean Pooling Erase Text?">
-  <meta property="og:description" content="Same words, different order. Can a single average tell us who did what? Explore eight sentences and a proof about mean pooling.">
+  <meta property="og:description" content="Same words, different order. Can a single average tell us who did what? Try eight sentences on a sphere and explore our ICLR 2027 paper.">
   <meta property="og:url" content="https://manu-research.github.io/mean-pooling/">
   <meta property="og:image" content="https://manu-research.github.io/mean-pooling/share.png">
   <meta property="og:image:width" content="1200">
@@ -42,10 +42,10 @@
   </svg>
   <header class="wrap masthead">
     <a href="../index.html" class="brand" aria-label="Manu, home"><img src="../mark.svg" width="53" height="40" alt=""> Manu</a>
-    <nav id="menu" aria-label="Article">
-      <a href="#illustration" aria-current="location">Illustration</a>
-      <a href="#theorem">Theorem</a>
-      <a href="#results">Results</a>
+    <nav id="menu" aria-label="Paper overview">
+      <a href="#illustration" aria-current="location">Example</a>
+      <a href="#findings">Findings</a>
+      <a href="#pairs">Diagrams</a>
     </nav>
     <a class="cv" href="https://openreview.net/forum?id=zJD5hkamGW">Paper <svg aria-hidden="true"><use href="#external"/></svg></a>
     <button type="button" class="theme icon-button" aria-label="Switch to dark mode" hidden>
@@ -60,50 +60,77 @@
     <div class="article-title">
       <p class="eyebrow">ICLR 2027 <span>·</span> Manu and Yi Guo <span class="letter-title">The Christmas letter</span></p>
       <h1>Does Mean Pooling <i>Erase Text?</i></h1>
-      <div class="vignette">
-        <span>Grandma knits Mia a scarf.</span>
-        <em>Twenty years later</em>
-        <span>Mia knits Grandma a scarf.</span>
+      <div class="paper-intro">
+        <div>
+          <div class="vignette">
+            <span>Grandma knits Mia a scarf.</span>
+            <em>Twenty years later</em>
+            <span>Mia knits Grandma a scarf.</span>
+          </div>
+          <p class="letter-ending"></p>
+        </div>
+        <a class="illustrated-link" href="story/">
+          <img src="story/scarf.webp" width="1586" height="992" alt="">
+          Read the illustrated story <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
       </div>
-      <p class="letter-ending"></p>
     </div>
 
-    <section class="story night" id="illustration" aria-label="An interactive example with eight five-word sentences" hidden>
-      <div class="narrative">
-        <div role="group" aria-label="Illustration step" class="chapters">
-          <button type="button" data-step="0" aria-pressed="true"><span>01</span> Mean</button>
-          <button type="button" data-step="1" aria-pressed="false"><span>02</span> Context</button>
-          <button type="button" data-step="2" aria-pressed="false"><span>03</span> Precision</button>
+    <div id="illustration">
+      <section class="story night" aria-label="An interactive example with eight five-word sentences" hidden>
+        <div class="narrative">
+          <div role="group" aria-label="Illustration step" class="chapters">
+            <button type="button" data-step="0" aria-pressed="true"><span>01</span> Mean</button>
+            <button type="button" data-step="1" aria-pressed="false"><span>02</span> Context</button>
+            <button type="button" data-step="2" aria-pressed="false"><span>03</span> Precision</button>
+          </div>
+          <div class="chapter-copy" aria-live="polite" aria-atomic="true">
+            <h2>Eight sentences. <br>Four directions.</h2>
+            <p>Who knitted the scarf? Give each word a fixed vector and average all five. Swapping Grandma and Mia leaves the average unchanged. Each pair of sentences lands on a single point.</p>
+          </div>
+          <div class="rounding" hidden>
+            <label for="precision">Fractional bits <output for="precision">1</output></label>
+            <input type="range" id="precision" min="0" max="4" step="1" value="1">
+            <div aria-hidden="true"><span>Coarse</span><span>Fine</span></div>
+          </div>
+          <button type="button" class="primary-link advance"><span>Add context</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
-        <div class="chapter-copy" aria-live="polite" aria-atomic="true">
-          <h2>Eight sentences. <br>Four directions.</h2>
-          <p>Who knitted the scarf? Give each word a fixed vector and average all five. Swapping Grandma and Mia leaves the average unchanged. Each pair of sentences lands on a single point.</p>
+        <div class="stage-plot">
+          <div class="orbit full-globe">
+            <canvas tabindex="0" role="img" aria-label="Eight sentences projected onto the unit sphere. Use the arrow keys to rotate or Home to reset. Select a sentence below for a text reading."></canvas>
+            <button type="button" class="reset-view" aria-label="Reset sphere rotation" title="Reset rotation"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+          </div>
+          <div class="plot-key"><span class="single">Unique</span><span class="shared">Shared</span><span class="rotate"><svg aria-hidden="true"><use href="#rotate"/></svg>Drag to rotate</span></div>
         </div>
-        <div class="rounding" hidden>
-          <label for="precision">Fractional bits <output for="precision">1</output></label>
-          <input type="range" id="precision" min="0" max="4" step="1" value="1">
-          <div aria-hidden="true"><span>Coarse</span><span>Fine</span></div>
+        <div class="inspector">
+          <div class="scene-options" role="group" aria-label="Choose a pair of sentences"></div>
+          <div class="strings" role="group" aria-label="Select a sentence"></div>
+          <p class="reading" aria-live="polite"></p>
         </div>
-        <button type="button" class="primary-link advance"><span>Add context</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-      <div class="stage-plot">
-        <div class="orbit full-globe">
-          <canvas tabindex="0" role="img" aria-label="Eight sentences projected onto the unit sphere. Use the arrow keys to rotate or Home to reset. Select a sentence below for a text reading."></canvas>
-          <button type="button" class="reset-view" aria-label="Reset sphere rotation" title="Reset rotation"><svg aria-hidden="true"><use href="#reset"/></svg></button>
+      </section>
+      <noscript><p class="prose">With fixed word vectors, swapping Grandma and Mia leaves the average unchanged. Letting each verb carry a signal from the preceding name separates all eight sentences. Enable JavaScript to rotate the sphere and vary the weights.</p></noscript>
+      <p class="figure-note">In this example each word is one token. Each point on the sphere shows the direction of an average.</p>
+    </div>
+
+    <section id="findings" aria-labelledby="findings-title">
+      <h2 id="findings-title">What we found</h2>
+      <div class="findings">
+        <div id="theorem">
+          <h3 id="theorem-heading">Word order can survive averaging</h3>
+          <p>For the Transformer families we studied, fix a supported input length. Average all final token vectors, then normalise. In exact arithmetic, almost every parameter setting gives each unprompted sequence of that length its own direction.</p>
+          <a class="inline-link" href="story/#proof">Explore the proof <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div class="plot-key"><span class="single">Unique</span><span class="shared">Shared</span><span class="rotate"><svg aria-hidden="true"><use href="#rotate"/></svg>Drag to rotate</span></div>
-      </div>
-      <div class="inspector">
-        <div class="scene-options" role="group" aria-label="Choose a pair of sentences"></div>
-        <div class="strings" role="group" aria-label="Select a sentence"></div>
-        <p class="reading" aria-live="polite"></p>
+        <div id="results">
+          <h3 id="result-title">72.6% exact recovery</h3>
+          <p>In a separate experiment, we recovered all eight tokens in order for <strong>726 of 1,000</strong> AG News passages. We used Nemotron-3-Embed-8B with its public passage prefix. We had access to the model’s weights and could query it.</p>
+          <a class="inline-link" href="story/#results">Explore the experiment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
       </div>
     </section>
-    <noscript><p class="prose">With fixed word vectors, swapping Grandma and Mia leaves the average unchanged. Letting each verb carry a signal from the preceding name separates all eight sentences. Enable JavaScript to rotate the sphere and vary the weights.</p></noscript>
-    <div class="after-figure">
-      <p><em>Figure 1.</em> A toy model of eight sentences. Each word counts as one token. Each dot represents the direction of an average. In the last step we round the coordinates before projecting the stored vectors back onto the sphere.</p>
+
+    <div class="worked-example">
       <details class="derivation" id="sentences">
-        <summary>All eight sentences and how the points are calculated</summary>
+        <summary>How the eight sentences become points on the sphere</summary>
         <p>Each sentence has <span data-story="count">five</span> words. Only the two names trade places within a pair. We chose the following verb values to make the geometry easy to see.</p>
         <table class="equations examples">
           <thead><tr><th scope="col" data-story="first">Grandma</th><th scope="col" data-story="second">Mia</th><th scope="col">Value <var>v</var></th></tr></thead>
@@ -122,25 +149,13 @@
         <p>Step 1 sets both weights to zero. Both sentences with “<span data-story="verb">knits</span>” give (3, 0, 3). Step 2 sets α to ½ and keeps β at zero. Now “<span data-story="forward">Grandma knits Mia a scarf</span>” gives (3, 1, 3) and “<span data-story="reverse">Mia knits Grandma a scarf</span>” gives (3, −1, 3).</p>
         <p>Step 3 rounds each normalised coordinate to the nearest multiple of 2<sup>−n</sup>, where <var>n</var> is the number of fractional bits. We count distinct stored triples before projecting them onto the sphere for display.</p>
       </details>
-    </div>
-
-    <section class="article-section" id="theorem" aria-labelledby="theorem-heading">
-      <p class="eyebrow">The theoretical result</p>
-      <h2 id="theorem-heading">Generic spherical injectivity</h2>
-      <div class="theorem-intro">
-        <p class="statement">For <i>almost every</i> parameter setting, <i>every</i> distinct sequence has its own direction.</p>
-        <p class="scope">For the Transformer families we studied, fix a supported sequence length. Average all final token states of each unprompted input, then normalise the result. The theorem assumes exact arithmetic and makes no guarantee for any particular trained model.</p>
-      </div>
-      <p class="prose">The proof starts with just one pair of sequences at a time. We can use a different parameter setting to separate each pair. How does that tell us that almost every setting separates all pairs at once?</p>
-
-      <section class="map-demo" aria-labelledby="map-title" hidden>
+      <details class="derivation" id="pairs">
+        <summary id="map-title">Explore the parameter space and all 28 pairs</summary>
         <div class="map-copy">
-          <p class="eyebrow">A worked example</p>
-          <h3 id="map-title">Where can two sequences coincide?</h3>
-          <p>In this example the verb can carry a hint about who performed the action. The weight α sets a common strength for that hint. The weight β lets it vary with the verb. Each point on the grid picks both weights.</p>
-          <p>Eight sentences give 28 pairs. In 24 of them the verbs already differ. Each of the other four pairs shares a direction along one amber line. Try “On a line” to find out when we lose track of who <span data-story="action">knitted the scarf</span>.</p>
+          <p>In our example, α controls how strongly the verb remembers the preceding name. The weight β lets that strength vary by verb.</p>
+          <p>Drag the point to see which sentences share a direction. Try “On a line” to see when we lose track of who <span data-story="action">knitted the scarf</span>.</p>
         </div>
-        <div id="pairs" class="night proof-panel">
+        <div class="map-demo night proof-panel" hidden>
           <div class="proof-controls">
             <div class="presets" role="group" aria-label="Choose example weights">
               <button data-a="10" data-b="0" aria-pressed="true">Off the lines</button>
@@ -153,7 +168,7 @@
           </div>
           <div class="map-panels">
             <figure class="parameter-figure">
-              <h4>Parameter space</h4>
+              <h3>Parameter space</h3>
               <svg class="parameter-map" viewBox="0 0 500 362" role="img" aria-labelledby="map-desc">
                 <title id="map-desc">Parameter space. Amber lines show the four conditions for overlap, one for each verb. Drag the highlighted point or use the weight sliders to choose both parameters.</title>
                 <defs>
@@ -178,7 +193,7 @@
               <figcaption>Drag the point or use the sliders. Each step is 0.05.</figcaption>
             </figure>
             <figure class="pair-figure">
-              <h4>All 28 pairs</h4>
+              <h3>All 28 pairs</h3>
               <svg class="pair-map" viewBox="0 0 440 362" role="img" aria-label="Each curve joins two sentences. Labels give each sentence’s first two words. Amber curves connect sentences with the same output.">
                 <defs>
                   <radialGradient id="dial">
@@ -198,12 +213,8 @@
             </figure>
           </div>
         </div>
-      </section>
-      <div class="after-figure map-note">
-        <p><em>Figure 2.</em> Four lines have zero area in the plane. Every choice of real weights outside those lines separates all 28 pairs at once. That’s what “almost every” means here.</p>
-        <details class="derivation">
-          <summary>Why exactly four lines?</summary>
-          <p>For each verb, the two sums have opposite second coordinates. They agree exactly when <var>2α + vβ = 0</var>. Sentences with different verbs have different first coordinates and the same nonzero last coordinate, so their directions can never coincide.</p>
+        <div class="map-note">
+          <p>In 24 of the 28 pairs the verbs differ, so the first coordinates already differ. In each of the remaining four, the second coordinates are opposites. The two sentences share a direction exactly when <var>2α + vβ = 0</var>.</p>
           <table class="equations">
             <thead><tr><th>Verb and value</th><th>Same direction when</th></tr></thead>
             <tbody>
@@ -213,55 +224,10 @@
               <tr><td>sings (−3)</td><td>2α − 3β = 0</td></tr>
             </tbody>
           </table>
-          <p>On a single line away from the origin, just one pair coincides. That leaves seven directions. At the origin all four pairs coincide with their respective partners, leaving four directions. The sliders sample a grid, while the lines describe real-valued weights.</p>
-        </details>
-      </div>
-
-      <div class="proof">
-        <h3>From one pair to every pair</h3>
-        <p>The toy model has straight lines. In the paper the parameter space has many more dimensions, and the exceptional sets can be curved. The proof uses a property they share.</p>
-        <ol>
-          <li><strong>Separate one pair.</strong> For any two different sequences, construct a legal parameter setting where their pooled vectors point in noncollinear directions. This setting is a <em>witness</em> for that pair.</li>
-          <li><strong>Exclude a set of measure zero.</strong> Choose two coordinates that show the separation at the witness. Their determinant is a real analytic function of the parameters. It vanishes whenever that pair collides. Since it is nonzero at the witness, its zero set has measure zero.</li>
-          <li><strong>Take all pairs together.</strong> A finite vocabulary at a fixed length gives finitely many pairs. The union of their exceptional sets still has measure zero. We also exclude settings where any pooled vector vanishes. Every remaining setting separates every pair.</li>
-        </ol>
-        <details class="derivation">
-          <summary>Formal statement and proof assumptions</summary>
-          <p>Fix a finite input set <var>𝒳 ⊆ 𝒱<sup>T</sup></var> and an open, connected domain <var>Ω ⊆ ℝ<sup>p</sup></var> of independent real parameters. For each input assume the mean <var>m<sub>θ</sub>(x) ∈ ℝ<sup>d</sup></var>, with <var>d ≥ 2</var>, is real analytic in θ. Let</p>
-          <math display="block" aria-label="F theta of x is the pooled mean divided by its Euclidean norm">
-            <msub><mi>F</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
-            <mfrac><mrow><msub><mi>m</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mrow><mrow><mo>‖</mo><msub><mi>m</mi><mi>θ</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><msub><mo>‖</mo><mn>2</mn></msub></mrow></mfrac><mo>.</mo>
-          </math>
-          <p>Suppose each input has a witness with a nonzero mean and each distinct pair has a witness with noncollinear means. Then on a relatively open, dense subset of Ω whose complement has Lebesgue measure zero, <var>F<sub>θ</sub></var> is defined and injective on all of <var>𝒳</var>.</p>
-          <p>For each pair, choose coordinates <var>j,k</var> at its witness so that the following determinant is nonzero, writing <var>u = m<sub>θ</sub>(x)</var> and <var>v = m<sub>θ</sub>(x′)</var>.</p>
-          <p class="equation">D(θ) = u<sub>j</sub> v<sub>k</sub> − u<sub>k</sub> v<sub>j</sub></p>
-          <p>Equal directions imply D = 0. The converse need not hold. A nontrivial real analytic function on a connected open set has a zero set of measure zero. Apply this fact to the selected determinants and to each squared norm. Their finite union is relatively closed and null.</p>
-        </details>
-        <details class="derivation">
-          <summary>How the Transformer construction works</summary>
-          <p>Count tokens while looking back a fixed number of positions, stopping at position one. At offset zero this counts the original tokens. At the largest offset it counts only the first token. Decreasing the offset one step at a time reveals the other tokens in order. So some offset and token must distinguish any chosen pair.</p>
-          <p>In the paper, we construct a rotary position embedding (RoPE) attention head that approximates a separating offset with finite softmax scores. A shared anchor and a token marker preserve the separation through the residual path, final RMSNorm and pooling. The construction establishes the existence of a witness. A trained head may behave differently.</p>
-          <p>The specific causal construction uses all positions, unprompted fixed-length inputs and freedom to choose embeddings, projections and other parameters as specified in the paper. For the Llama-2 family the result covers each fixed length from 2 to 4,096. The grouped-query and bidirectional extensions have their own conditions. See the proof appendix on <a href="https://openreview.net/forum?id=zJD5hkamGW">OpenReview</a> for the exact architectural scope.</p>
-        </details>
-      </div>
-    </section>
-
-    <section id="results" class="article-section" aria-labelledby="result-title">
-      <p class="eyebrow">The experiment</p>
-      <h2 id="result-title">Can we recover the text?</h2>
-      <p class="prose">Two directions can be distinct and still be too close to tell apart after rounding. Even when the stored vector is unique, a search can miss the original text. We tested recovery separately.</p>
-      <figure class="results-figure">
-        <div class="score">
-          <strong>72.6%</strong>
-          <p>We recovered all eight tokens, in order, for <b>726 of 1,000</b> AG-News passages.</p>
+          <p>Outside the four lines all eight directions are distinct. On a line away from the origin, one pair coincides and seven directions remain. At the origin all four pairs coincide with their respective partners, leaving four directions.</p>
         </div>
-        <div class="result-grid" role="img" aria-label="726 exact matches in green and 274 other outcomes in grey, out of 1,000 trials"><div></div></div>
-        <figcaption>Each dot represents one passage. Outcomes are grouped by exact match. The 95% bootstrap interval for exact match was 69.9% to 75.3%.</figcaption>
-      </figure>
-      <p class="prose">We embedded each eight-token window separately with Nemotron-3-Embed-8B and its public passage prefix. We had access to the model weights and could query the model. Across individual token positions, accuracy was 87.54%. The theorem concerns unprompted inputs, so it doesn’t directly apply to this experiment.</p>
-      <p class="prose">In separate experiments without a passage prefix, exact recovery fell sharply at 16 and 32 tokens. The question I took away from this work is how to tell whether a representation has lost information or our reconstruction method has simply missed it.</p>
-      <div class="outro"><a class="primary-link" href="https://openreview.net/forum?id=zJD5hkamGW">Read the paper on OpenReview <svg aria-hidden="true"><use href="#external"/></svg></a><a href="../index.html#research" class="inline-link">More research <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
-    </section>
+      </details>
+    </div>
   </main>
   <footer class="wrap"><a href="../index.html">← Manu’s profile</a><a href="#top">Back to top ↑</a></footer>
 </body>

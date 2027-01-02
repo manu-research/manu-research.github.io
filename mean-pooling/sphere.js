@@ -163,16 +163,18 @@
     }
     size() {
       const {width:w,height:h}=this.canvas.getBoundingClientRect();
-      if(!w||!h) return;
       const d=min(2.5,max(1.5,devicePixelRatio||1));
       const holiday=document.documentElement.hasAttribute('data-christmas');
       if(w===this.w&&h===this.h&&d===this.dpr&&this.holiday===holiday)return;
+      // A browser resize can briefly leave less room than the two label margins.
+      const radius=min(h*(holiday?.398:.413),w*.333,w*.5-51);
+      if(radius<=0)return;
       this.holiday=holiday;
       this.w=w;this.h=h;this.dpr=d;
       this.canvas.width=Math.round(w*d);this.canvas.height=Math.round(h*d);
       this.ctx.setTransform(d,0,0,d,0,0);
       this.x=w*.5;this.y=h*(holiday?.52:.5);
-      this.radius=min(h*(holiday?.398:.413),w*.333,w*.5-51);
+      this.radius=radius;
       const button=this.host.querySelector('.reset-view').getBoundingClientRect();
       const box=this.canvas.getBoundingClientRect();
       this.reset={x:button.left-box.left, bottom:button.bottom-box.top};

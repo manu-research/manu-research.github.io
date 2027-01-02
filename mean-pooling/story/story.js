@@ -537,19 +537,26 @@
     key.textContent = `One light per passage. Your guess is ${output.value} exact matches out of 1,000.`;
   }
   count.addEventListener('input',predict);
-  $('#reveal').addEventListener('click',() => {
+  function showResults(guessed) {
     showCount(matches);
     outcomes.classList.add('revealed');
-    key.textContent = `You guessed ${output.value}. The 726 mint lights are exact matches. The 274 dim lights are the other passages.`;
+    const guess = guessed ? `You guessed ${output.value}. ` : '';
+    key.textContent = guess + 'The 726 mint lights are exact matches. The 274 dim lights are the other passages.';
     $('#estimate').hidden = true;
     answer.hidden = false;
+    if (!guessed) return;
     answer.focus({preventScroll:true});
     const box = answer.getBoundingClientRect();
     if (box.bottom > innerHeight) answer.scrollIntoView({block:'nearest'});
     sync();
-  });
-  answer.hidden = true;
-  predict();
+  }
+  $('#reveal').addEventListener('click',() => showResults(true));
+  // Direct links from the overview and homepage already give the answer.
+  if (location.hash === '#results') showResults(false);
+  else {
+    answer.hidden = true;
+    predict();
+  }
   document.body.classList.add('ready');
   sync();
 })();

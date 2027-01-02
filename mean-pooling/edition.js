@@ -15,7 +15,7 @@
     timer = setTimeout(update, midnight - now + 50);
   }
   // Keep an explicit preview when travelling between the two illustrations.
-  for (const link of document.querySelectorAll('a[href^="mean-pooling/"], a[href^="../index.html"]')) {
+  for (const link of document.querySelectorAll('a[href^="mean-pooling/"], a[href^="story/"], a[href^="../index.html"]')) {
     const companion = link.pathname.endsWith('/mean-pooling/story/');
     if (location.protocol === 'file:' && link.pathname.endsWith('/')) {
       link.pathname += 'index.html';
