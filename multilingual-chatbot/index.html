@@ -51,7 +51,7 @@
       <a href="#verification">Verification</a>
       <a href="#results">Results</a>
     </nav>
-    <a class="cv" href="https://github.com/22075779/PPB">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <a class="cv" href="https://github.com/22081105/PPB">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
     <button type="button" class="theme icon-button" aria-label="Switch to dark mode" hidden>
       <svg class="light-only" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.25A9.15 9.15 0 0 1 9.75 3.3 9 9 0 1 0 20.7 14.25Z"/></svg>
       <svg class="dark-only" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
@@ -220,7 +220,7 @@
     <section id="results" aria-labelledby="results-title">
       <p class="eyebrow">04 <span>/</span> Evaluation</p>
       <h2 id="results-title">How did one agent compare with four?</h2>
-      <p class="intro-text">The single-agent baseline and the multi-agent chatbot <strong>both used RAG and GraphRAG</strong>. In the baseline, one agent handled each question. Our chatbot used four separate agents to handle translation, check intent, draft the reply and verify it.</p>
+      <p class="intro-text">In the comparison described in my June 2025 report, the single-agent baseline and the multi-agent chatbot <strong>both used RAG and GraphRAG</strong>. In the baseline, one agent handled each question. Our chatbot used four separate agents to handle translation, check intent, draft the reply and verify it.</p>
       <figure class="results" aria-labelledby="results-title">
         <div class="chart-head">
           <div class="choices" id="sets" role="group" aria-label="Question set" hidden>
@@ -281,27 +281,27 @@
             <p class="takeaway">Llama and DeepSeek favoured the multi-agent system by 22 and 20 points. Granite favoured the single agent by 2 points. With ten questions, the choice of judge changes the story.</p>
           </div>
         </div>
-        <figcaption>Three language models compared each response with a reference answer. Each judge awarded up to 100 points for accuracy, support for claims, completeness and presentation. Scores come from Tables 1, 3 and 4 of my project report.</figcaption>
+        <figcaption>Three language models compared each response with a reference answer. Each judge awarded up to 100 points for accuracy, support for claims, completeness and presentation. These scores come from Tables 1, 3 and 4 of my report and predate the code changes below.</figcaption>
       </figure>
       <p class="observation">These small tests compared whole systems. They can’t tell us how much the verification agent helped on its own.</p>
       <details class="method">
         <summary>How the script handles the baseline</summary>
-        <p>The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/test_function.py#L149-L185">public evaluation script</a> can score saved answers or generate new baseline answers by asking a model directly. That second option skips retrieval. For the comparison shown here, the single agent used both RAG and GraphRAG.</p>
+        <p>The original script could score saved answers or generate baseline answers without retrieval. In my revised <a href="https://github.com/22081105/PPB/blob/12fc128f32f759d901bedeffb7164b0d74766713/MAS_project/test_function.py#L94-L109">public evaluation script</a>, both systems receive the <a href="https://github.com/22081105/PPB/blob/12fc128f32f759d901bedeffb7164b0d74766713/MAS_project/MAS_main.py#L261-L280">same evidence</a> from RAG and GraphRAG for each question. The script saves the sources alongside both answers.</p>
       </details>
     </section>
 
     <section id="engineering" aria-labelledby="engineering-title">
       <p class="eyebrow">05 <span>/</span> Engineering notes</p>
-      <h2 id="engineering-title">What I’d change next</h2>
-      <p class="intro-text">I’d make sure the verifier always gets the original passages and graph links. Then I’d test the same questions with verification switched on and off, counting how often it catches a wrong answer or blocks a good one.</p>
+      <h2 id="engineering-title">What I changed after the project</h2>
+      <p class="intro-text">I fixed how the chatbot passes evidence to the verifier. Next, I’d test the same questions with verification switched on and off to see how often it catches a wrong answer or blocks a good one.</p>
       <div class="notes">
         <div>
           <h3>Keep the evidence with the draft</h3>
-          <p>In the public prototype, the <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/Graph.py#L286-L301">graph pipeline</a> returns answer text. The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/RAG.py#L48-L53">document pipeline</a> stores passages in a field called <code>documents</code>. The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/MAS_main.py#L518-L583">code assembling the verifier’s input</a> looks for other fields, so the verifier can miss the sources behind a draft.</p>
+          <p>The verifier could miss the sources behind a draft. The <a href="https://github.com/22081105/PPB/blob/12fc128f32f759d901bedeffb7164b0d74766713/MAS_project/Graph.py#L74-L104">graph pipeline</a> now keeps the links it finds, and the <a href="https://github.com/22081105/PPB/blob/12fc128f32f759d901bedeffb7164b0d74766713/MAS_project/RAG.py#L101-L140">document pipeline</a> keeps the original passages. The verifier checks the draft against those sources.</p>
         </div>
         <div>
-          <h3>Make missing evidence visible</h3>
-          <p>When the evidence is too thin, I’d tell the student what’s missing and point them to the relevant handbook entry. I’d also change the <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/MAS_main.py#L347-L380">verification logic</a> so a failed check can’t count as support.</p>
+          <h3>Flag incomplete checks</h3>
+          <p>The revised <a href="https://github.com/22081105/PPB/blob/12fc128f32f759d901bedeffb7164b0d74766713/MAS_project/MAS_main.py#L206-L224">verification logic</a> stops the evaluation if the check fails. If the verifier finds too little evidence, the chatbot keeps the draft and flags it for review.</p>
         </div>
       </div>
       <details class="method">
@@ -312,7 +312,7 @@
       </details>
       <div class="credits">
         <p>This was my Master of Data Science work-integrated learning project at Western Sydney University International College. I led a team of four under the supervision of <a href="https://researchers.westernsydney.edu.au/en/persons/yi-guo/">Associate Professor Yi Guo</a>.</p>
-        <a class="inline-link" href="https://github.com/22075779/PPB">Team repository <svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="inline-link" href="https://github.com/22081105/PPB">My GitHub fork <svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
   </main>
