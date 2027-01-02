@@ -292,16 +292,19 @@
           </div>
         </article>
         <article class="work" data-kind="project" id="multilingual-qa">
-          <img class="diagram" src="art/questions.svg" alt="" width="240" height="154">
+          <img class="diagram" src="art/questions.svg" alt="The verifier checks the draft against the question and university sources. It returns supported answers and replaces unsupported ones with a fallback reply." width="240" height="154">
           <div>
             <p class="meta"><strong>AI engineer · Team lead</strong> <span>Jul 2024 – Jun 2025</span></p>
-            <h3>Answering student questions in three languages</h3>
-            <p>At Western Sydney University, I led a four-person team building a system that answered student questions in English, Chinese and Vietnamese using university webpages and PDFs.</p>
+            <h3>A multilingual chatbot that checks its own answers</h3>
+            <p>I led a four-person team building a chatbot for Western Sydney University International College. It answered student questions in English, Chinese and Vietnamese. One AI agent drafted answers while another checked them against information retrieved from university sources.</p>
             <div class="actions">
               <details>
                 <summary>Project details</summary>
                 <div class="note">
-                  <p>For Western Sydney University International College, I fine-tuned Qwen2.5 and combined keyword search, semantic search and a knowledge graph to find relevant guidance. I compared our multi-agent system with a single agent and tested how much each component contributed to answer accuracy.</p>
+                  <img class="diagram" src="art/questions.svg" alt="The verifier checks the draft against the question and university sources. It returns supported answers and replaces unsupported ones with a fallback reply." width="240" height="154">
+                  <p>We combined keyword search, semantic search and a knowledge graph to find information about courses, admission requirements and student services.</p>
+                  <p>To test whether specialised agents gave more reliable answers, I compared our system with a single agent using the same retrieval methods. On 26 general university questions, both systems produced answers similar in meaning to the reference answers.</p>
+                  <p>All three AI judges gave the multi-agent system higher average scores on those questions. On 10 course-specific questions, two favoured the multi-agent system and one favoured the single agent.</p>
                   <p class="credit"><a href="https://researchers.westernsydney.edu.au/en/persons/yi-guo/">Associate Professor Yi Guo</a> supervised this work-integrated learning project.</p>
                 </div>
               </details>
