@@ -218,7 +218,9 @@ td+td {white-space:nowrap}
 .proof-intro {text-align:center;max-width:960px;margin:0 auto clamp(36px,4vw,64px)}
 .proof-intro .eyebrow,.theorem .eyebrow,.closing .eyebrow {justify-content:center}
 .proof-intro p:not(.eyebrow) {max-width:61ch;margin:0 auto}
-.proof-intro a {margin-top:14px}
+.proof-links {display:flex; justify-content:center; flex-wrap:wrap; column-gap:32px; margin-top:14px}
+.story-start {color:var(--mint); font-size:15px; font-weight:520}
+#proof:not(:target) .story-start {display:none}
 .argument {position:relative; display:grid; max-width:var(--width); margin:auto;
   grid-template-columns:43fr 50fr; align-items:center; gap:22px 7%;
   padding:clamp(40px,5.35vw,86px) 0 clamp(28px,4.4vw,74px); border-top:1px solid #91baa342}

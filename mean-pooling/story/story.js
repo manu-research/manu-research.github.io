@@ -23,6 +23,12 @@
   // Neither scene is pinned for a fixed number of scroll steps.
   const nav = $('#chapters');
   const menu = $('.menu');
+  // Offer a way to start at chapter one on a direct visit to the proof.
+  const startLink = $('.story-start');
+  startLink.hidden = location.hash !== '#proof';
+  if (!startLink.hidden) {
+    addEventListener('hashchange', () => { startLink.hidden = true; }, {once:true});
+  }
   const chapters = $$('#chapters a').map(link => [link, $(link.hash)]);
   const painted = $('.scenery');
   const later = $('#later');
