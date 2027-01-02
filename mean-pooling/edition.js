@@ -16,9 +16,11 @@
   }
   // Keep an explicit preview when travelling between the two illustrations.
   for (const link of document.querySelectorAll('a[href^="mean-pooling/"], a[href^="../index.html"]')) {
-    if (location.protocol === 'file:' && link.pathname.endsWith('/mean-pooling/')) {
+    const companion = link.pathname.endsWith('/mean-pooling/story/');
+    if (location.protocol === 'file:' && link.pathname.endsWith('/')) {
       link.pathname += 'index.html';
     }
+    if (companion) continue;
     if (preview === 'christmas' || preview === 'regular') link.search = '?edition=' + preview;
   }
   const scene = document.querySelector('.orbit');

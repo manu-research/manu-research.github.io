@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Does Mean Pooling Erase Text? — An illustrated paper by Manu and Yi Guo</title>
+  <meta name="description" content="Grandma knits Mia a scarf. Twenty years later, the same five words tell a different story. Can an average tell who knitted the scarf?">
+  <meta name="author" content="Manu and Yi Guo">
+  <meta name="theme-color" content="#051c1d">
+  <link rel="canonical" href="https://manu-research.github.io/mean-pooling/story/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Does Mean Pooling Erase Text?">
+  <meta property="og:description" content="Five words, two stories and one average. An interactive companion to our ICLR 2027 paper.">
+  <meta property="og:url" content="https://manu-research.github.io/mean-pooling/story/">
+  <meta property="og:image" content="https://manu-research.github.io/mean-pooling/story/grandma.webp">
+  <meta property="og:image:alt" content="Mia watches her grandmother knit a red scarf by lamplight.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../mark.svg" type="image/svg+xml">
+  <link rel="preload" href="../../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="grandma.webp" as="image">
+  <link rel="stylesheet" href="story.css">
+  <script defer src="../model.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="yarn" viewBox="0 0 46 40">
+      <g fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+        <circle cx="18" cy="23" r="13.7"/>
+        <path d="M6 29Q9 16 25 12M9 33Q12 20 28 14M13 35Q15 24 31 18M17 36Q19 28 31 23M5 22Q10 14 20 10M11 11 7 4M18 9l5-6M23 35c7 1 15-5 14-9s-7-1-4 5c2 4 6 5 11 4"/>
+        <circle cx="6" cy="3" r="1.6"/><circle cx="24" cy="2.7" r="1.6"/>
+      </g>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-5-5M21 16H4l5 5"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M10 0Q11 9 20 10 11 11 10 20 9 11 0 10 9 9 10 0"/></symbol>
+  </svg>
+  <a class="skip" href="#average">Skip to the interactive example</a>
+  <header>
+    <a class="brand" href="#story" aria-label="Does Mean Pooling Erase Text? Back to the beginning">
+      <svg aria-hidden="true"><use href="#yarn"/></svg><span>ICLR 2027</span>
+    </a>
+    <button class="menu" aria-expanded="false" aria-controls="chapters"><span>Chapters</span> <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></button>
+    <nav id="chapters" aria-label="Chapters">
+      <a href="#story" aria-current="location">Story</a>
+      <a href="#average">Average</a>
+      <a href="#puzzle">Puzzle</a>
+      <a href="#proof">Proof</a>
+      <a href="#results">Results</a>
+    </nav>
+    <a class="paper" href="https://openreview.net/forum?id=zJD5hkamGW">Read paper <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div id="progress"></div>
+  </header>
+
+  <main>
+    <section id="story" aria-labelledby="title">
+      <div class="scenery">
+        <img class="young" width="1586" height="992" src="grandma.webp" alt="By a brass lamp, Mia watches Grandma knit a red scarf." fetchpriority="high">
+        <img class="grown" width="1585" height="992" src="mia.webp" alt="In the same room, a grown-up Mia knits for her grandmother.">
+      </div>
+      <div class="spread cover">
+        <div class="title-block">
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> An interactive paper</p>
+          <h1 id="title">Does Mean Pooling <i>Erase Text?</i></h1>
+          <p class="byline"><a href="../../">Manu</a> <i>&amp;</i> Yi Guo</p>
+        </div>
+        <div class="opening">
+          <p>Grandma knits Mia a scarf.</p>
+          <a class="button" href="#later">Twenty years later <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="spread" id="later">
+        <div class="title-block">
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> Twenty years later</p>
+          <h2>Mia knits <i>Grandma</i> a scarf.</h2>
+        </div>
+        <div class="prediction">
+          <p>The same five words. A gift returned.</p>
+          <p>Imagine turning each word into a list of numbers and averaging the five lists. Could you tell from that average who knitted the scarf?</p>
+          <div class="choices live" role="group" aria-label="Make a prediction">
+            <button aria-pressed="false">Yes</button>
+            <button aria-pressed="false">No</button>
+            <button aria-pressed="false">It depends</button>
+          </div>
+          <p class="feedback live" id="guess" role="status"></p>
+          <a class="next" href="#average">Try it yourself <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <noscript><p class="notice">The story and findings are available below. Turn on JavaScript to try the puzzles.</p></noscript>
+
+    <section id="average" class="chapter page" aria-labelledby="average-title">
+      <div class="layout">
+        <div class="intro">
+          <p class="eyebrow">01 <span></span> The average</p>
+          <h2 id="average-title">What does <i>knits</i> know?</h2>
+          <p>Each word in our little model gets three numbers, called a vector. Average each row and you get one vector for the whole sentence. That’s <strong>mean pooling</strong>.</p>
+          <p class="live">Swap the names. Then let <em>knits</em> remember the name just before it. Watch the middle number.</p>
+          <noscript>With fixed vectors both sentences have the same mean. When the verb remembers the preceding name, the middle number of the mean becomes +0.2 for Grandma and −0.2 for Mia.</noscript>
+        </div>
+        <figure class="loom live">
+          <div id="words" aria-label="Word vectors" role="group"></div>
+          <svg class="threads" viewBox="0 0 500 65" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M50 0C50 45 250 15 250 65M150 0C150 40 250 15 250 65M250 0V65M350 0C350 40 250 15 250 65M450 0C450 45 250 15 250 65"/>
+            <path class="verb-thread" d="M150 0C150 40 250 15 250 65"/>
+          </svg>
+          <div class="mean">Mean <span id="numbers"></span></div>
+          <svg id="sphere" viewBox="0 0 440 232" aria-hidden="true">
+            <defs>
+              <radialGradient id="glass" cx=".36" cy=".28" r=".73">
+                <stop stop-color="#97d4bc" stop-opacity=".23"/><stop offset=".65" stop-color="#032d2e" stop-opacity=".32"/>
+                <stop offset=".87" stop-color="#124445" stop-opacity=".68"/><stop offset=".97" stop-color="#65b6a9" stop-opacity=".38"/>
+                <stop offset="1" stop-color="#f8d086" stop-opacity=".6"/>
+              </radialGradient>
+              <radialGradient id="aura"><stop stop-color="currentColor"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient>
+            </defs>
+            <g id="graticule" transform="translate(220 119)">
+              <circle r="104" fill="url(#glass)" stroke="#bfe5c9" stroke-opacity=".6"/>
+              <circle r="110" fill="none" stroke="#d1daba" stroke-dasharray="1 6" opacity=".52"/>
+            </g>
+            <g id="poles"></g>
+          </svg>
+          <figcaption id="direction"></figcaption>
+        </figure>
+        <div class="actions">
+          <div class="tools live">
+            <button class="button" id="exchange"><svg aria-hidden="true"><use href="#swap"/></svg> Swap names</button>
+            <button role="switch" aria-checked="false" id="context"><span></span> Context</button>
+          </div>
+          <p class="reading live" id="reading" role="status"></p>
+          <details>
+            <summary>From the mean to a point on the sphere</summary>
+            <p>Dividing a vector by its length keeps its direction. Think of a ray from the centre of a globe. Mark where it hits the surface.</p>
+            <p>For fixed words, both means are (0.6, 0, 0.6). With context, the verb adds +1 or −1 to the middle row. After division by five the means are (0.6, 0.2, 0.6) and (0.6, −0.2, 0.6). They point in different directions.</p>
+            <p>Real Transformers build each token’s vector from its context. Here we’ve given that ability to one word.</p>
+          </details>
+          <a class="next" href="#puzzle">Can you make it forget? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter night" id="puzzle" aria-labelledby="puzzle-title">
+      <div class="layout">
+        <div class="intro">
+          <p class="eyebrow">02 <span></span> The puzzle</p>
+          <h2 id="puzzle-title">Lose <i>just</i> the scarf.</h2>
+          <p>Grandma and Mia also make hot chocolate, read stories and sing carols. For each activity, swap their names to get two sentences.</p>
+          <p>Can you make the model forget who knitted the scarf while remembering who did everything else?</p>
+        </div>
+        <figure class="pairs live">
+          <figcaption><span class="key grandma">Grandma first</span><span class="key mia">Mia first</span><span class="key together">Same output</span></figcaption>
+          <div id="tracks"></div>
+          <p class="caption">Each pair of lights shows the two middle numbers before averaging. Make only the scarf lights meet.</p>
+        </figure>
+        <div class="actions">
+          <div class="live">
+            <div class="sliders">
+              <label for="alpha">α <span>All verbs</span><output id="a-value" for="alpha"></output></label>
+              <input id="alpha" type="range" min="-20" max="20" value="10">
+              <label for="beta">β <span>Depends on the verb</span><output id="b-value" for="beta"></output></label>
+              <input id="beta" type="range" min="-20" max="20" value="0">
+            </div>
+            <p id="score" role="status"></p>
+            <div class="helpers">
+              <button id="hint" aria-expanded="false" aria-controls="clue">Hint</button>
+              <button id="solve">Show a solution</button>
+              <button id="reset">Reset</button>
+            </div>
+            <p class="feedback" id="clue" hidden>Set β to −0.40. Now move α a little above 0.50 until the scarf lights meet. The arrow keys move one step at a time.</p>
+          </div>
+          <noscript>At α = 0.60 and β = −0.40, the two scarf sentences have the same average. Every other sentence still has its own direction.</noscript>
+          <a class="next" href="#proof">Why does that work? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof" class="page chapter" aria-labelledby="proof-title">
+      <div class="layout">
+        <div class="intro">
+          <p class="eyebrow">03 <span></span> The proof</p>
+          <h2 id="proof-title">When do two sentences <i>collide?</i></h2>
+          <p>Imagine every possible setting of the two sliders on a map. Each verb has a line where its two sentences share a direction. We call that a <strong>collision</strong>.</p>
+          <p>Eight sentences give 28 possible pairs. In 24 pairs the verbs differ, so their first numbers already tell them apart. That leaves the four pairs you just saw.</p>
+        </div>
+        <figure class="plane live">
+          <svg id="map" viewBox="0 0 420 354" role="img" aria-label="Four collision lines in the plane of weights alpha and beta meet at zero.">
+            <defs>
+              <pattern id="grid" width="30" height="30" x="60" y="26" patternUnits="userSpaceOnUse">
+                <path d="M0 30V0H30" fill="none" stroke="#3b6c65" opacity=".19"/>
+              </pattern>
+            </defs>
+            <path d="M60 26H360V326H60Z" fill="url(#grid)" stroke="#33635d" stroke-opacity=".3"/>
+            <path d="M60 176H360M210 26V326" stroke="#3b6c65" opacity=".62"/>
+            <g class="axis"><text x="210" y="16">β</text><text x="377" y="181">α</text>
+              <text x="47" y="31">1</text><text x="42" y="331">−1</text>
+              <text x="60" y="345">−1</text><text x="360" y="345">1</text></g>
+            <g id="lines"></g>
+            <g id="pin"><circle r="14" opacity=".17"/><circle r="7" stroke="#fff8e6" stroke-width="2"/></g>
+          </svg>
+          <div class="choices" role="group" aria-label="Explore the weight map">
+            <button data-point="12,-8" aria-pressed="true">On a line</button>
+            <button data-point="11,-8" aria-pressed="false">One step away</button>
+            <button data-point="0,0" aria-pressed="false">At the centre</button>
+          </div>
+          <figcaption id="map-result" role="status"></figcaption>
+        </figure>
+        <div class="actions">
+          <p class="lead">Outside those four lines, all eight sentences point in different directions.</p>
+          <p>Lines have length but zero area. If the weights can vary continuously, <em>almost every</em> setting works. The sliders use discrete steps so you can land on a line.</p>
+          <details>
+            <summary>Where do the lines come from?</summary>
+            <p>Assign the verbs <em>knits, makes, reads, sings</em> the values <em>v</em> = 3, 1, −1, −3. Use <em>s</em> = +1 for Grandma first and −1 for Mia first. The five vectors sum to</p>
+            <p class="formula">(v, s(2α + vβ), 3).</p>
+            <p>The last number is fixed and positive, so two sums can point the same way only if they’re equal. Reversing the names leaves the result unchanged exactly when 2α + vβ = 0. For the scarf, 2 × 0.60 + 3 × (−0.40) = 0.</p>
+          </details>
+        </div>
+      </div>
+      <div class="lookback live" id="attention">
+        <div>
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> Inside the proof</p>
+          <h3>Look back <i>one word.</i></h3>
+          <p>How can a Transformer tell the two sentences apart? Here’s an idea from our proof. For this illustration, treat each word as a token.</p>
+          <p>Each position looks back the same number of places, stopping at the first word. A dot lights up whenever it sees <em>Grandma</em>.</p>
+          <p>Start at zero, then move one step. What happens to the counts?</p>
+        </div>
+        <div class="attention-demo">
+          <div id="attention-rows"></div>
+          <label for="offset">Look back <output for="offset" id="stride">0 places</output></label>
+          <input type="range" min="0" max="4" value="0" id="offset">
+          <p id="counts" role="status"></p>
+        </div>
+        <details>
+          <summary>Why can we separate any two sequences?</summary>
+          <p>Imagine counting every token this way. At the largest offset, every position sees the first token. Reduce the offset by one, and the second token appears once. Keep going and the counts reveal one more token at each step. So any two different sequences must disagree on at least one token count at some offset.</p>
+          <p>For each pair, we construct an attention head that approximates one such pattern closely enough for the difference to survive pooling and normalisation. The construction can be different for each pair. The dots illustrate the ideal pattern. They aren’t attention measurements from a trained model.</p>
+        </details>
+      </div>
+      <div class="theorem">
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> What we proved</p>
+        <h3>For <i>almost every</i> setting of the model’s parameters, <i>every</i> distinct sequence of a fixed length has its own direction.</h3>
+        <p>Our result covers the Transformer families studied in the paper. We fix a supported length, take unprompted inputs, average all final token vectors and normalise the result. The proof assumes exact arithmetic.</p>
+        <p>In the proof, the settings where two sequences collide can form more complicated shapes than lines. Once we have a way to separate each pair, a property called real analyticity lets us show that all these exceptional sets together still have zero volume.</p>
+        <a class="text-link" href="../#theorem">Read the proof sketch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="rounding">
+        <div>
+          <h3>How close is <i>too close?</i></h3>
+          <p>We can’t promise that a particular trained model separates every pair. Even distinct directions can look identical when a computer stores fewer digits.</p>
+          <p class="live">Try rounding the two scarf directions from the context example. Can you still tell them apart?</p>
+        </div>
+        <div class="precision live">
+          <div role="group" aria-label="Storage precision" class="choices">
+            <button data-bits="1" aria-pressed="true">Nearest ½</button>
+            <button data-bits="2" aria-pressed="false">Nearest ¼</button>
+            <button data-bits="4" aria-pressed="false">Nearest ¹⁄₁₆</button>
+          </div>
+          <div id="triples" role="status"></div>
+        </div>
+      </div>
+      <a class="next centred" href="#results">What happens with real text? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+
+    <section id="results" class="chapter night" aria-labelledby="results-title">
+      <div class="layout">
+        <div class="intro">
+          <p class="eyebrow">04 <span></span> The experiment</p>
+          <h2 id="results-title">Can we get the <i>words back?</i></h2>
+          <p>Knowing that two directions differ leaves a harder question. Given one vector, can we find the text that produced it?</p>
+          <p>We embedded 1,000 eight-token passages from AG News separately with Nemotron-3-Embed-8B. A token can be a word or part of a word.</p>
+          <p><strong>How many passages did we recover exactly, with all eight tokens in order?</strong></p>
+        </div>
+        <figure class="experiment">
+          <div id="outcomes" aria-hidden="true"></div>
+          <figcaption id="dot-key">Each light represents one passage.</figcaption>
+        </figure>
+        <div class="actions">
+          <div class="live" id="estimate">
+            <label for="count">Your guess <output for="count">500</output></label>
+            <input id="count" type="range" min="0" max="1000" value="500">
+            <button class="button" id="reveal">Reveal the result <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <div id="answer" tabindex="-1">
+            <p class="result"><strong>72.6%</strong> exact recovery</p>
+            <p>We recovered <strong>726 out of 1,000</strong> passages exactly. Across individual token positions, accuracy was 87.54%.</p>
+            <p class="caption">The 95% bootstrap interval for exact recovery was 69.9% to 75.3%.</p>
+          </div>
+          <details>
+            <summary>What did the experiment assume?</summary>
+            <p>We had access to the model weights, could query the model and knew the input length. We trained a recovery system on separate text, proposed candidate passages and compared their embeddings with the target.</p>
+            <p>We used the model’s public passage prefix here. The theorem covers unprompted inputs, so this experiment tests recovery separately. In other experiments without the prefix, exact recovery fell sharply at 16 and 32 tokens.</p>
+            <a class="text-link" href="../#results">Experiment details <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          </details>
+        </div>
+      </div>
+      <div class="closing">
+        <svg aria-hidden="true" viewBox="0 0 660 72"><path d="M0 50Q100 35 190 50T325 38C381-8 337 7 330 23 313-4 276 10 339 44S532 28 660 48"/></svg>
+        <h3>Five words. Two gifts.</h3>
+        <p>In one sentence, Grandma knits. In the other, Mia does. If the vector for <em>knits</em> already carries that difference, the average can keep it.</p>
+        <p class="takeaway">Averaging alone doesn’t guarantee privacy.</p>
+        <div class="end-links">
+          <a class="button" href="https://openreview.net/forum?id=zJD5hkamGW">Read the paper <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="../">Explore the full explanation <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="../../#pooling"><svg class="back" aria-hidden="true"><use href="#arrow"/></svg> Manu’s research</a>
+    <p>Manu and Yi Guo <span>·</span> Accepted at ICLR 2027</p>
+    <a href="#story">Back to the story <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
