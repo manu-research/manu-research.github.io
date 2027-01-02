@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Does Mean Pooling Erase Text? — An illustrated paper by Manu and Yi Guo</title>
+  <title>Does Mean Pooling Erase Text? — An interactive paper by Manu and Yi Guo</title>
   <meta name="description" content="Grandma knits Mia a scarf. Twenty years later, the same five words tell a different story. Can an average tell who knitted the scarf?">
   <meta name="author" content="Manu and Yi Guo">
   <meta name="theme-color" content="#051c1d">
@@ -12,12 +12,12 @@
   <meta property="og:title" content="Does Mean Pooling Erase Text?">
   <meta property="og:description" content="Five words, two stories and one average. An interactive companion to our ICLR 2027 paper.">
   <meta property="og:url" content="https://manu-research.github.io/mean-pooling/story/">
-  <meta property="og:image" content="https://manu-research.github.io/mean-pooling/story/grandma.webp">
-  <meta property="og:image:alt" content="Mia watches her grandmother knit a red scarf by lamplight.">
+  <meta property="og:image" content="https://manu-research.github.io/mean-pooling/story/scarf.webp">
+  <meta property="og:image:alt" content="Pixel art of Mia watching her grandmother knit a red scarf by lamplight.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="../../mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="grandma.webp" as="image">
+  <link rel="preload" href="scarf.webp" as="image">
   <link rel="stylesheet" href="story.css">
   <script defer src="../model.js"></script>
   <script defer src="story.js"></script>
@@ -45,8 +45,11 @@
       <a href="#story" aria-current="location">Story</a>
       <a href="#average">Average</a>
       <a href="#puzzle">Puzzle</a>
+      <a href="#discovery">Discovery</a>
       <a href="#proof">Proof</a>
+      <a href="#limits">Limits</a>
       <a href="#results">Results</a>
+      <a href="#implications">Privacy</a>
     </nav>
     <a class="paper" href="https://openreview.net/forum?id=zJD5hkamGW">Read paper <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
     <div id="progress"></div>
@@ -55,14 +58,14 @@
   <main>
     <section id="story" aria-labelledby="title">
       <div class="scenery">
-        <img class="young" width="1586" height="992" src="grandma.webp" alt="By a brass lamp, Mia watches Grandma knit a red scarf." fetchpriority="high">
-        <img class="grown" width="1585" height="992" src="mia.webp" alt="In the same room, a grown-up Mia knits for her grandmother.">
+        <img class="young" width="1586" height="992" src="scarf.webp" alt="By a brass lamp, Mia watches Grandma knit a red scarf." fetchpriority="high">
+        <img class="grown" width="1585" height="992" src="return.webp" alt="In the same room, a grown-up Mia knits for her grandmother.">
       </div>
       <div class="spread cover">
         <div class="title-block">
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> An interactive paper</p>
+          <p class="eyebrow">01 <span></span> The story</p>
           <h1 id="title">Does Mean Pooling <i>Erase Text?</i></h1>
-          <p class="byline"><a href="../../">Manu</a> <i>&amp;</i> Yi Guo</p>
+          <p class="byline">Manu <i>&amp;</i> Yi Guo</p>
         </div>
         <div class="opening">
           <p>Grandma knits Mia a scarf.</p>
@@ -92,7 +95,7 @@
     <section id="average" class="chapter page" aria-labelledby="average-title">
       <div class="layout">
         <div class="intro">
-          <p class="eyebrow">01 <span></span> The average</p>
+          <p class="eyebrow">02 <span></span> The average</p>
           <h2 id="average-title">What does <i>knits</i> know?</h2>
           <p>Each word in our little model gets three numbers, called a vector. Average each row and you get one vector for the whole sentence. That’s <strong>mean pooling</strong>.</p>
           <p class="live">Swap the names. Then let <em>knits</em> remember the name just before it. Watch the middle number.</p>
@@ -142,7 +145,7 @@
     <section class="chapter night" id="puzzle" aria-labelledby="puzzle-title">
       <div class="layout">
         <div class="intro">
-          <p class="eyebrow">02 <span></span> The puzzle</p>
+          <p class="eyebrow">03 <span></span> The puzzle</p>
           <h2 id="puzzle-title">Lose <i>just</i> the scarf.</h2>
           <p>Grandma and Mia also make hot chocolate, read stories and sing carols. For each activity, swap their names to get two sentences.</p>
           <p>Can you make the model forget who knitted the scarf while remembering who did everything else?</p>
@@ -169,17 +172,17 @@
             <p class="feedback" id="clue" hidden>Set β to −0.40. Now move α a little above 0.50 until the scarf lights meet. The arrow keys move one step at a time.</p>
           </div>
           <noscript>At α = 0.60 and β = −0.40, the two scarf sentences have the same average. Every other sentence still has its own direction.</noscript>
-          <a class="next" href="#proof">Why does that work? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="next" href="#discovery">Why does that work? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>
 
-    <section id="proof" class="page chapter" aria-labelledby="proof-title">
+    <section id="discovery" class="page chapter" aria-labelledby="discovery-title">
       <div class="layout">
         <div class="intro">
-          <p class="eyebrow">03 <span></span> The proof</p>
-          <h2 id="proof-title">When do two sentences <i>collide?</i></h2>
-          <p>Imagine every possible setting of the two sliders on a map. Each verb has a line where its two sentences share a direction. We call that a <strong>collision</strong>.</p>
+          <p class="eyebrow">04 <span></span> The discovery</p>
+          <h2 id="discovery-title">When do two sentences <i>collide?</i></h2>
+          <p>Each point on this map sets both weights. Each verb has a line where its two sentences share a direction. We call that a <strong>collision</strong>. <span class="live">Select <em>My sliders</em> to find your setting from the puzzle.</span></p>
           <p>Eight sentences give 28 possible pairs. In 24 pairs the verbs differ, so their first numbers already tell them apart. That leaves the four pairs you just saw.</p>
         </div>
         <figure class="plane live">
@@ -201,6 +204,7 @@
             <button data-point="12,-8" aria-pressed="true">On a line</button>
             <button data-point="11,-8" aria-pressed="false">One step away</button>
             <button data-point="0,0" aria-pressed="false">At the centre</button>
+            <button id="my-point" aria-pressed="false">My sliders</button>
           </div>
           <figcaption id="map-result" role="status"></figcaption>
         </figure>
@@ -209,44 +213,240 @@
           <p>Lines have length but zero area. If the weights can vary continuously, <em>almost every</em> setting works. The sliders use discrete steps so you can land on a line.</p>
           <details>
             <summary>Where do the lines come from?</summary>
+            <p>Grandma contributes +1 and Mia −1 to the first coordinate. They cancel each other out. The verb contributes its value <var>v</var>. Each word contributes ⅗ to the last coordinate. Only the verb contributes to the middle one.</p>
             <p>Assign the verbs <em>knits, makes, reads, sings</em> the values <em>v</em> = 3, 1, −1, −3. Use <em>s</em> = +1 for Grandma first and −1 for Mia first. The five vectors sum to</p>
             <p class="formula">(v, s(2α + vβ), 3).</p>
             <p>The last number is fixed and positive, so two sums can point the same way only if they’re equal. Reversing the names leaves the result unchanged exactly when 2α + vβ = 0. For the scarf, 2 × 0.60 + 3 × (−0.40) = 0.</p>
+            <table>
+              <caption>Where each pair collides</caption>
+              <thead><tr><th scope="col">Verb</th><th scope="col">Value</th><th scope="col">Line</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">knits</th><td>3</td><td>2α + 3β = 0</td></tr>
+                <tr><th scope="row">makes</th><td>1</td><td>2α + β = 0</td></tr>
+                <tr><th scope="row">reads</th><td>−1</td><td>2α − β = 0</td></tr>
+                <tr><th scope="row">sings</th><td>−3</td><td>2α − 3β = 0</td></tr>
+              </tbody>
+            </table>
           </details>
+          <details class="live">
+            <summary>Compare all eight sentences</summary>
+            <p>The table follows the selected point on the map. Divide each sum by five to get the mean. Rows marked “Shared” have the same direction as another row.</p>
+            <table class="sums">
+              <caption id="weights-caption"></caption>
+              <thead><tr><th scope="col">Sentence</th><th scope="col">Vector sum</th></tr></thead>
+              <tbody id="all-sums"></tbody>
+            </table>
+          </details>
+          <a class="next" href="#proof">Does this hold for Transformers? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
-      <div class="lookback live" id="attention">
-        <div>
-          <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> Inside the proof</p>
-          <h3>Look back <i>one word.</i></h3>
-          <p>How can a Transformer tell the two sentences apart? Here’s an idea from our proof. For this illustration, treat each word as a token.</p>
-          <p>Each position looks back the same number of places, stopping at the first word. A dot lights up whenever it sees <em>Grandma</em>.</p>
-          <p>Start at zero, then move one step. What happens to the counts?</p>
+    </section>
+
+    <section id="proof" class="chapter night" aria-labelledby="proof-title">
+      <div class="proof-intro">
+        <p class="eyebrow">05 <span></span> The proof</p>
+        <h2 id="proof-title">From one pair to <i>every pair.</i></h2>
+        <p>A Transformer has far more than two weights. How could we ever check all the sentences it might see? We start with just two.</p>
+        <a class="text-link" href="#theorem">Jump to the theorem <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <section class="argument" id="attention" aria-labelledby="look-title">
+        <div class="proof-copy">
+          <p class="step">1 <span></span> Attention</p>
+          <h3 id="look-title">Look back <i>one word.</i></h3>
+          <p>Imagine each word is one token. Each position looks back the same number of places, stopping at the first word. Each dot lights up when its position sees the word we’re counting.</p>
+          <p>At zero, both scarf sentences contain Grandma once. Look back one place and the first word gets counted twice. That changes the count for Grandma in only one sentence.</p>
+          <p class="live">Try a different activity. Can you tell the sentences apart by counting <em>knits</em> instead?</p>
+          <p>We can set an attention head to approximate the count closely enough that the difference survives pooling.</p>
         </div>
-        <div class="attention-demo">
+        <figure class="live plate attention-demo">
+          <div class="choices" role="group" aria-label="Choose the two sentences">
+            <button data-example="1" aria-pressed="true">Swap names</button>
+            <button data-example="4" aria-pressed="false">Change activity</button>
+          </div>
           <div id="attention-rows"></div>
+          <div class="target-word">
+            <span>Count</span>
+            <div class="choices" role="group" aria-label="Choose the word to count">
+              <button data-token="Grandma" aria-pressed="true">Grandma</button>
+              <button data-token="knits" aria-pressed="false">knits</button>
+            </div>
+          </div>
           <label for="offset">Look back <output for="offset" id="stride">0 places</output></label>
           <input type="range" min="0" max="4" value="0" id="offset">
-          <p id="counts" role="status"></p>
+          <figcaption id="counts" role="status"></figcaption>
+        </figure>
+        <div class="deeper">
+          <details>
+            <summary>Why does some count always work?</summary>
+            <p>Count every token at every offset. At the largest offset every position sees the first token. Decrease the offset by one. The second token appears once, and we already know the first. Keep going and each step reveals one more token, even when a token repeats.</p>
+            <p>In symbols, let <var>b<sub>v</sub></var> be a vector with a 1 at token <var>v</var> and zeros elsewhere. For a sequence of length <var>T</var> and offset <var>r</var>, the counts are</p>
+            <p class="formula">C<sub>r</sub>(x) = ∑<sub>i=1</sub><sup>T</sup> b<sub>x<sub>max(1,i−r)</sub></sub>.</p>
+            <p>For <var>m</var> from 1 to <var>T</var>, the count at offset <var>T − m</var> includes the first token <var>T − m + 1</var> times and tokens 2 through <var>m</var> once each. Since the whole collection determines the sequence, any two different sequences must disagree at some offset on some token.</p>
+          </details>
+          <details>
+            <summary>How can a real attention head do this?</summary>
+            <p>The dots illustrate an ideal pattern. A real attention head can give a little weight to several tokens. We only need it to approximate one count closely enough to preserve the difference.</p>
+            <p>In the causal construction, rotary position embeddings (RoPE) give position <var>i</var> a score for each allowed key <var>k ≤ i</var>. At the chosen offset <var>r</var> we use</p>
+            <p class="formula">M cos(ω(i − k − r)).</p>
+            <p>With 0 &lt; ω(T − 1) &lt; π the unique highest score occurs at <var>max(1, i − r)</var>. The winning cosine has a positive gap over the alternatives. A sufficiently large finite <var>M</var> concentrates the softmax weights enough to preserve a nonzero count difference.</p>
+            <p>We use separate coordinates for a common anchor, a token marker and the signal carried by attention. A small positive marker amplitude keeps input normalisation close to the ideal calculation. The output projection sends the signal through the residual connection. For a sufficiently small nonzero output scale, the difference survives final RMS normalisation and pooling. The next step shows how we detect it.</p>
+          </details>
+          <a class="next" href="#witness">How do we know the directions differ? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <details>
-          <summary>Why can we separate any two sequences?</summary>
-          <p>Imagine counting every token this way. At the largest offset, every position sees the first token. Reduce the offset by one, and the second token appears once. Keep going and the counts reveal one more token at each step. So any two different sequences must disagree on at least one token count at some offset.</p>
-          <p>For each pair, we construct an attention head that approximates one such pattern closely enough for the difference to survive pooling and normalisation. The construction can be different for each pair. The dots illustrate the ideal pattern. They aren’t attention measurements from a trained model.</p>
-        </details>
-      </div>
-      <div class="theorem">
+      </section>
+
+      <section class="argument" id="witness" aria-labelledby="witness-title">
+        <div class="proof-copy">
+          <p class="step">2 <span></span> A witness</p>
+          <h3 id="witness-title">Find one setting <i>that works.</i></h3>
+          <p>Take two coordinates of each pooled sum and draw them as an arrow. If the arrows form a parallelogram with positive area, the full vectors can’t lie on the same line. Their directions stay distinct after normalisation.</p>
+          <p>A choice of weights that shows this is called a <strong>witness</strong> for the pair. Different pairs can use different witnesses.</p>
+          <p>Return to the scarf and hot chocolate. The first setting separates the scarf sentences. The second works for hot chocolate. The third works for both.</p>
+        </div>
+        <figure class="plate live witness-demo">
+          <div class="choices" role="group" aria-label="Choose a witness in the two-weight example">
+            <button data-witness="4,-8" aria-pressed="true">Scarf</button>
+            <button data-witness="12,-8" aria-pressed="false">Cocoa</button>
+            <button data-witness="10,0" aria-pressed="false">Both</button>
+          </div>
+          <p id="witness-weights"></p>
+          <div class="diamonds">
+            <div><strong>Scarf</strong><svg class="diamond" viewBox="0 0 210 156" aria-hidden="true"></svg><span></span></div>
+            <div><strong>Hot chocolate</strong><svg class="diamond" viewBox="0 0 210 156" aria-hidden="true"></svg><span></span></div>
+          </div>
+          <div class="legend"><span class="key grandma">Grandma first</span><span class="key mia">Mia first</span></div>
+          <figcaption id="witness-status" role="status"></figcaption>
+        </figure>
+        <div class="deeper">
+          <details>
+            <summary>Calculate the area with a determinant</summary>
+            <p>For sums <var>u</var> and <var>w</var>, choose two coordinates <var>j, k</var>. The area is the absolute value of the determinant</p>
+            <p class="formula">D = u<sub>j</sub>w<sub>k</sub> − u<sub>k</sub>w<sub>j</sub>.</p>
+            <p>The diagram uses the last two coordinates of our toy sums, with the fixed value 3 drawn horizontally. For <var>t = 2α + vβ</var>, the arrows are (3, <var>t</var>) and (3, −<var>t</var>). Their area is 6|<var>t</var>|. For the scarf at α = 0.20 and β = −0.40, the area is 4.8.</p>
+            <p>In this example zero area means the two arrows agree. In higher dimensions, a single projection can hide differences elsewhere. Opposite vectors also have zero determinant but point in different directions. We use nonzero area as a sufficient test.</p>
+          </details>
+          <a class="next" href="#exceptions">What about all the other settings? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section class="argument" id="exceptions" aria-labelledby="width-title">
+        <div class="proof-copy">
+          <p class="step">3 <span></span> Zero volume</p>
+          <h3 id="width-title">How much room does <i>a line take up?</i></h3>
+          <p>Imagine laying a strip of ribbon over the scarf line on our map. However thin the ribbon gets, it still covers the whole line. We can make the area it covers as small as we like.</p>
+          <p class="live">Make the ribbon thinner, then add the other three lines. Even together, the lines themselves take up zero area.</p>
+          <p>For the Transformers we study, the settings where the arrows enclose zero area can form much more complicated shapes. A property called real analyticity gives us just two possibilities. Either the area is zero everywhere, or the settings where it’s zero take up no volume.</p>
+          <p><strong>Our witness rules out the first possibility.</strong> We’ve already found one setting with positive area.</p>
+        </div>
+        <figure class="plate live bands">
+          <div class="choices" role="group" aria-label="Choose which collision lines to cover">
+            <button data-lines="1" aria-pressed="true">Scarf only</button>
+            <button data-lines="4" aria-pressed="false">All four lines</button>
+          </div>
+          <svg id="aperture" viewBox="0 0 360 320" aria-hidden="true">
+            <defs>
+              <clipPath id="disc"><circle r="141"/></clipPath>
+              <pattern id="weave" width="12" height="12" patternUnits="userSpaceOnUse">
+                <circle r=".95" cx="6" cy="6" fill="#6fb9ac" opacity=".43"/>
+              </pattern>
+            </defs>
+            <g transform="translate(180 160)">
+              <circle r="141" fill="url(#weave)" stroke="#568781"/>
+              <circle r="149" stroke="#84b8a9" stroke-dasharray="1 6" fill="none"/>
+              <path d="M-141 0H141M0 -141V141" stroke="#66988c" opacity=".45"/>
+              <g id="ribbons" clip-path="url(#disc)"></g>
+              <g id="spokes"></g>
+            </g>
+            <text x="335" y="165">α</text><text x="175" y="12">β</text>
+          </svg>
+          <label for="width">Ribbon width <output id="breadth" for="width"></output></label>
+          <input type="range" min="0" max="3" step="1" value="3" id="width">
+          <figcaption role="status" id="coverage"></figcaption>
+        </figure>
+        <div class="deeper">
+          <details>
+            <summary>Why does the witness imply zero volume?</summary>
+            <p>A real analytic function locally equals its convergent power series. A standard theorem says that on an open, connected domain, the zeros of such a function have Lebesgue measure zero unless the function is identically zero.</p>
+            <p>For each pair, fix two coordinates with a nonzero determinant at its witness. The determinant varies analytically with the model’s parameters. Its value at the witness rules out the identically zero case. Any collision has to occur among its zeros. The ribbon picture gives the intuition for this step in two dimensions.</p>
+            <p>For the picture, a ribbon of width <var>w</var> times the disc’s diameter fits in a rectangle of length one diameter and width <var>w</var> diameters. Each ribbon covers at most <var>4w/π</var> of the disc. We add those bounds for multiple ribbons, rounding the displayed percentages up.</p>
+          </details>
+          <a class="next" href="#all-pairs">Bring the pairs together <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+
+      <section class="argument" id="all-pairs" aria-labelledby="all-title">
+        <div class="proof-copy">
+          <p class="step">4 <span></span> All the pairs</p>
+          <h3 id="all-title">Can one setting work <i>for everyone?</i></h3>
+          <p>Our eight sentences give 28 pairs. In the diagram each sentence is a point, and each thread joins a pair. A gold thread marks two sentences with the same direction.</p>
+          <p class="live">Move the slider across the four lines from the map. Watch what happens to the gold thread when you move just one step away.</p>
+          <p>A finite vocabulary gives finitely many sequences at a fixed length. For each pair, the settings where our area test gives zero form an exceptional set. Combining finitely many of these zero-volume sets still gives zero volume.</p>
+        </div>
+        <figure class="plate live web">
+          <svg id="network" viewBox="0 0 410 338" aria-hidden="true">
+            <g transform="translate(205 169)">
+              <circle r="120" fill="none" stroke="#72998c" stroke-dasharray="1 6"/>
+              <g id="edges"></g>
+              <g id="vertices"></g>
+            </g>
+          </svg>
+          <label for="crossing">α <span>β stays at −0.40</span><output id="alpha-position" for="crossing"></output></label>
+          <input type="range" min="-20" max="20" value="12" id="crossing">
+          <div class="choices" role="group" aria-label="Move across the collision lines">
+            <button id="line-jump">Next collision</button>
+            <button id="away">One step away</button>
+          </div>
+          <figcaption role="status" id="pair-result"></figcaption>
+        </figure>
+        <div class="deeper">
+          <details>
+            <summary>What if a pooled sum is zero?</summary>
+            <p>A zero vector has no direction. For each input we also exclude the settings where its pooled sum vanishes. The squared length of that sum is analytic. A single setting giving that input a nonzero sum makes the same zero-set argument work.</p>
+            <p>In the construction we can give all tokens the same nonzero anchor, turn off the residual branches and keep nonzero final normalisation gains. This gives every sequence a nonzero sum.</p>
+          </details>
+          <a class="next" href="#theorem">Put the proof together <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </section>
+      <section class="theorem" id="theorem" aria-labelledby="statement">
         <p class="eyebrow"><svg aria-hidden="true"><use href="#star"/></svg> What we proved</p>
-        <h3>For <i>almost every</i> setting of the model’s parameters, <i>every</i> distinct sequence of a fixed length has its own direction.</h3>
-        <p>Our result covers the Transformer families studied in the paper. We fix a supported length, take unprompted inputs, average all final token vectors and normalise the result. The proof assumes exact arithmetic.</p>
-        <p>In the proof, the settings where two sequences collide can form more complicated shapes than lines. Once we have a way to separate each pair, a property called real analyticity lets us show that all these exceptional sets together still have zero volume.</p>
-        <a class="text-link" href="../#theorem">Read the proof sketch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
+        <h3 id="statement">For <i>almost every</i> parameter setting, <i>every</i> distinct sequence at a fixed length has its own direction.</h3>
+        <p>For the Transformer families we studied, fix a supported length. Take unprompted inputs, average all final token vectors and normalise the result. In exact arithmetic, any setting outside the combined exceptional set separates all the sequences at once.</p>
+        <p>We call this <strong>generic spherical injectivity</strong>. The key is that we could choose a different witness for each pair along the way.</p>
+        <div class="math-notes">
+          <details id="formal">
+            <summary>Formal statement and proof</summary>
+            <p>Fix a finite vocabulary <var>𝒱</var>, a length <var>T</var> and a finite input set <var>𝒳 ⊆ 𝒱<sup>T</sup></var>. Let <var>Ω ⊆ ℝ<sup>p</sup></var> be an open, connected parameter domain. Write <var>S<sub>θ</sub>(x) ∈ ℝ<sup>d</sup></var>, with <var>d ≥ 2</var>, for the sum of all final token states. The mean is <var>S<sub>θ</sub>(x)/T</var>. Normalising the sum or the mean yields the same direction</p>
+            <p class="formula">F<sub>θ</sub>(x) = S<sub>θ</sub>(x) / ‖S<sub>θ</sub>(x)‖<sub>2</sub>.</p>
+            <p>Assume the sums are real analytic in <var>θ</var>. Each input must have some setting with a nonzero sum, and each distinct pair must have some setting where the sums are noncollinear.</p>
+            <p>Then there exists a relatively open, dense subset of <var>Ω</var> with Lebesgue-null complement on which <var>F<sub>θ</sub></var> is defined and injective on all of <var>𝒳</var>.</p>
+            <p><strong>Proof.</strong> For each pair, let <var>u = S<sub>θ</sub>(x)</var> and <var>w = S<sub>θ</sub>(x′)</var>. Select coordinates <var>j &lt; k</var> for which the following function is nonzero at the pair’s witness.</p>
+            <p class="formula">D<sub>x,x′</sub>(θ) = u<sub>j</sub>w<sub>k</sub> − u<sub>k</sub>w<sub>j</sub></p>
+            <p>Equal directions imply positive collinearity, hence <var>D<sub>x,x′</sub> = 0</var>. Each selected determinant and each squared norm <var>‖S<sub>θ</sub>(x)‖<sub>2</sub><sup>2</sup></var> is analytic and nonzero somewhere. Its zero set is relatively closed and has measure zero. Their finite union is relatively closed, has measure zero and has empty interior.</p>
+            <p>Outside this union every sum is nonzero and every pair is separated. The union may also contain settings that work, since a zero determinant in one projection need not imply a collision. <span aria-hidden="true">□</span></p>
+          </details>
+          <details>
+            <summary>Which Transformer families does this cover?</summary>
+            <p>The causal construction uses all positions, independent real parameters and the architectural assumptions in the paper. These include freedom to set embeddings, projections and normalisation gains, and a suitable rotary frequency. Under these conditions the unrestricted Llama-2 family is covered for each fixed length from 2 to 4,096.</p>
+            <p>Grouped-query attention preserves the construction. Full bidirectional attention requires a stronger rotary-frequency condition. The specified unprompted text-only families of all six models studied are covered at lengths 8, 16 and 32.</p>
+            <p>The result treats each length separately. It gives no minimum angular separation and no guarantee for any particular trained checkpoint. Other pooling masks need their own argument. For instance, keeping just the first state of a causal model loses all information about later tokens.</p>
+          </details>
+        </div>
+        <a class="next" href="#limits">What changes on a computer? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+    </section>
+
+    <section id="limits" class="chapter page" aria-labelledby="limits-title">
       <div class="rounding">
         <div>
-          <h3>How close is <i>too close?</i></h3>
-          <p>We can’t promise that a particular trained model separates every pair. Even distinct directions can look identical when a computer stores fewer digits.</p>
-          <p class="live">Try rounding the two scarf directions from the context example. Can you still tell them apart?</p>
+          <p class="eyebrow">06 <span></span> The limits</p>
+          <h2 id="limits-title">How close is <i>too close?</i></h2>
+          <p>The two scarf sentences have different directions with context. A computer stores only a finite set of numbers. Two directions can fall into the same slot.</p>
+          <p class="live">Change how finely we round each coordinate. When does the sign of the middle number survive?</p>
+          <details>
+            <summary>Check the rounding</summary>
+            <p>With context, the two sums are (3, 1, 3) and (3, −1, 3). After normalisation we divide each component by √19. The middle coordinates are about +0.229 and −0.229.</p>
+            <p>Rounding to the nearest half sends both to 0. Rounding to the nearest quarter gives +0.25 and −0.25. We compare the stored triples directly. This is an illustration of finite precision, independent of the experiment below.</p>
+          </details>
         </div>
         <div class="precision live">
           <div role="group" aria-label="Storage precision" class="choices">
@@ -263,10 +463,10 @@
     <section id="results" class="chapter night" aria-labelledby="results-title">
       <div class="layout">
         <div class="intro">
-          <p class="eyebrow">04 <span></span> The experiment</p>
+          <p class="eyebrow">07 <span></span> The experiment</p>
           <h2 id="results-title">Can we get the <i>words back?</i></h2>
-          <p>Knowing that two directions differ leaves a harder question. Given one vector, can we find the text that produced it?</p>
-          <p>We embedded 1,000 eight-token passages from AG News separately with Nemotron-3-Embed-8B. A token can be a word or part of a word.</p>
+          <p>Even if an embedding uniquely identifies the text, finding that text is another problem. We tested recovery separately.</p>
+          <p>We embedded 1,000 eight-token passages from AG News separately with Nemotron-3-Embed-8B. A token can be a word or part of a word. We included the model’s public passage prefix, so the theorem about unprompted inputs doesn’t directly apply.</p>
           <p><strong>How many passages did we recover exactly, with all eight tokens in order?</strong></p>
         </div>
         <figure class="experiment">
@@ -285,21 +485,36 @@
             <p class="caption">The 95% bootstrap interval for exact recovery was 69.9% to 75.3%.</p>
           </div>
           <details>
-            <summary>What did the experiment assume?</summary>
-            <p>We had access to the model weights, could query the model and knew the input length. We trained a recovery system on separate text, proposed candidate passages and compared their embeddings with the target.</p>
-            <p>We used the model’s public passage prefix here. The theorem covers unprompted inputs, so this experiment tests recovery separately. In other experiments without the prefix, exact recovery fell sharply at 16 and 32 tokens.</p>
-            <a class="text-link" href="../#results">Experiment details <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <summary>What did we know about each passage?</summary>
+            <p>We knew the length, tokenizer, model weights, attention rules and pooling procedure. We could run the model on candidate token sequences and inspect internal states for those queries. This gave us more access than a hosted service that only returns embeddings.</p>
+            <p>For the target itself, we received a normalised embedding. The prefix and leading special tokens were public and included in pooling. Only the eight passage tokens were unknown.</p>
           </details>
+          <details>
+            <summary>How did we try to recover the text?</summary>
+            <p>We trained a recovery system on separate text. It proposed token sequences, used the target vector to guide revisions and compared candidate embeddings with the target. We kept the embedding model fixed. The AG News sources used here were held out from training the recovery system.</p>
+            <p>The original tokens were used for scoring after the search. A candidate with seven correct tokens out of eight earns 87.5% on token accuracy for that passage and zero on exact match. The 95% interval comes from resampling passages.</p>
+          </details>
+          <details>
+            <summary>What happened with longer passages?</summary>
+            <p>In separate tests without the public passage prefix, we used 8, 16 and 32 tokens. Within each model we kept the AG News test records paired across lengths and trained separate recovery systems for each length. Exact recovery dropped sharply as the windows grew.</p>
+            <p>The prefixed and unprompted experiments used different cohorts and trained components. Comparing them cannot tell us the effect of the prefix alone.</p>
+          </details>
+          <a class="next" href="#implications">What does this mean for privacy? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
+    </section>
+
+    <section class="chapter night" id="implications" aria-labelledby="closing-title">
       <div class="closing">
         <svg aria-hidden="true" viewBox="0 0 660 72"><path d="M0 50Q100 35 190 50T325 38C381-8 337 7 330 23 313-4 276 10 339 44S532 28 660 48"/></svg>
-        <h3>Five words. Two gifts.</h3>
+        <p class="eyebrow">08 <span></span> The implications</p>
+        <h2 id="closing-title">Five words. <i>Two gifts.</i></h2>
         <p>In one sentence, Grandma knits. In the other, Mia does. If the vector for <em>knits</em> already carries that difference, the average can keep it.</p>
+        <p>Recovering a short passage shows what an embedding can reveal under the tested conditions. When recovery fails, the search may simply have missed the right words.</p>
         <p class="takeaway">Averaging alone doesn’t guarantee privacy.</p>
         <div class="end-links">
           <a class="button" href="https://openreview.net/forum?id=zJD5hkamGW">Read the paper <svg class="out" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <a class="text-link" href="../">Explore the full explanation <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="text-link" href="#theorem">Revisit the theorem <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
     </section>

@@ -69,7 +69,7 @@ body.past header {background:#061d1ef5; backdrop-filter:blur(12px)}
 #progress {position:absolute; inset:auto 0 0; height:2px; background:linear-gradient(to right,#a23a27,var(--red)); transform:scaleX(0); transform-origin:left}
 .brand {justify-self:start; color:var(--gold); font:14px var(--mono); letter-spacing:.11em}
 .brand svg {width:42px; height:39px; stroke:none}
-nav {display:flex; align-items:center; gap:clamp(22px,2.4vw,46px)}
+nav {display:flex; align-items:center; gap:clamp(14px,1.8vw,32px)}
 nav a,.paper,.menu {font-size:15px; font-weight:550; text-shadow:0 1px 4px #0007}
 nav a {position:relative; padding-block:10px}
 nav a[aria-current] {color:var(--gold)}
@@ -78,22 +78,21 @@ nav a:hover,.brand:hover {text-decoration:none;color:var(--gold)}
 .paper {justify-self:end; padding:8px 15px; border:1px solid #fff3d469; border-radius:40px; gap:6px; background:#04171885}
 .paper:hover {background:#051c1d; text-decoration:none}
 
-/* The two painted spreads share a single, stationary background. */
-#story {--spread:max(680px,100svh); position:relative; isolation:isolate; background:#061718}
+/* The two pixel scenes share a single, stationary background. */
+#story {--spread:max(680px,100svh); position:relative; isolation:isolate; background:#020e1b}
 .scenery {position:sticky; top:0; height:var(--spread); z-index:-1; overflow:hidden; pointer-events:none}
 .ready .cover {margin-top:calc(-1 * var(--spread))}
 .scenery img,.scenery::after {position:absolute; inset:0 0 0 auto; width:100%; height:100%; object-fit:cover; object-position:80% 47%}
-.scenery img {max-width:2048px; mask-image:linear-gradient(to right,transparent,black 10%)}
-.scenery::after {content:""; background:linear-gradient(90deg,#06181950,#041517a8 32%,transparent 59%),linear-gradient(0deg,#06171863,transparent 20%,transparent 85%,#0310106e)}
+.scenery img {max-width:2160px;image-rendering:pixelated; mask-image:linear-gradient(to right,transparent,black 10%)}
+.scenery::after {content:""; background:linear-gradient(90deg,#04162838,#020e1bcc 39%,transparent 54%),linear-gradient(0deg,#020c1a44,transparent 10%,transparent 83%,#020a17bb)}
 .grown {opacity:var(--later,0);transition:opacity .5s ease}
 .spread {min-height:var(--spread); padding:calc(var(--bar) + 30px) var(--edge) 50px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center}
 #story,#later {scroll-margin-top:calc(-1 * var(--bar))}
 .title-block {position:relative; text-shadow:0 2px 24px #031c1db3}
-h1 {font-size:clamp(50px,5.17vw,110px); letter-spacing:-.046em; margin:30px 0 0 -.034em; line-height:1.05}
+h1 {font-size:clamp(50px,4.85vw,105px); letter-spacing:-.046em; margin:30px 0 0 -.034em; line-height:1.05}
 h1 i {display:block; font-size:1.36em; line-height:1.05; letter-spacing:-.05em}
 .byline {font-size:clamp(17px,1.34vw,23px); margin-top:12px; letter-spacing:.015em}
 .byline i {font:italic 1.2em var(--serif); padding:0 3px; color:var(--gold)}
-.byline a {text-decoration:underline; text-underline-offset:5px; text-decoration-color:#ffffff60}
 .opening {margin-top:clamp(66px,10vh,144px); font-size:clamp(27px,2.55vw,52px); letter-spacing:-.018em; line-height:1.26}
 .opening .button {margin-top:24px; font-family:var(--sans); letter-spacing:0; line-height:1.5; text-shadow:none}
 #later h2 {font-size:clamp(54px,5.5vw,106px); max-width:9em; margin:26px 0 20px}
@@ -185,9 +184,9 @@ input::-moz-range-thumb {border:3px solid #ffdf96; width:18px; height:18px; bord
 .pairs .caption {margin:15px auto 0;max-width:44ch}
 
 /* The continuous plane, exact statement and finite precision */
-.plane {--accent:#115d54;--line:#96a79a}
+.plane {--accent:#115d54;--line:#96a79a;position:sticky;top:calc(var(--bar) + 16px)}
 #map {width:100%; max-width:512px; margin:0 auto 16px; touch-action:pan-y}
-#map text {font:13px var(--mono); text-anchor:middle; fill:var(--text)}
+#map text {font:14px var(--mono); text-anchor:middle; fill:var(--text)}
 #map .axis text {font-size:15px}
 #lines path {stroke:#b37423;stroke-width:2}
 #lines .hit path {stroke:#a53520;stroke-width:3.5}
@@ -195,30 +194,99 @@ input::-moz-range-thumb {border:3px solid #ffdf96; width:18px; height:18px; bord
 #pin {fill:var(--teal); transition:transform .38s cubic-bezier(.18,.76,.24,1)}
 .plane .choices,.precision .choices,.end-links {justify-content:center; gap:8px}
 .plane .choices button,.precision .choices button {font-size:14px; padding:9px 14px}
-#map-result {margin:16px auto 0; min-height:3.2em; font-size:16px;max-width:39ch}
+#map-result {margin:16px auto 0; min-height:3.2em; font-size:16px;max-width:39ch;font-variant-numeric:tabular-nums}
 .formula {font:italic 24px var(--serif); text-align:center}
-.lookback {max-width:var(--width); margin:clamp(64px,7vw,112px) auto 0; display:grid; grid-template-columns:44fr 50fr; column-gap:7%; row-gap:20px; align-items:center}
-.lookback h3 {margin:22px 0}
-.lookback details {grid-column:1/-1; margin:0}
-.lookback details p {max-width:75ch}
-.attention-demo {color:var(--linen); background:radial-gradient(ellipse at 44% 30%,#153c3b,#061f20); border-radius:18px; padding:clamp(22px,3.2vw,45px) 6% 18px}
-.attention-demo label {font-size:16px}
-.attention-demo :focus-visible {outline-color:var(--gold)}
-.lookback,.rounding {scroll-margin-top:32px}
-.sequence {display:grid; grid-template-columns:repeat(5,1fr); font:450 clamp(16px,1.5vw,22px) var(--serif); letter-spacing:-.026em; text-align:center; margin-bottom:28px}
+table {width:100%; border-collapse:collapse; margin-top:1.2em; font-size:15px}
+caption {font-weight:600;text-align:left}
+th,td {padding:.45em 0;text-align:left;border-bottom:1px solid var(--line)}
+td {font-variant-numeric:tabular-nums}
+td:last-child {text-align:right}
+td+td {white-space:nowrap}
+.sums th[scope=row] {font-weight:400;padding-right:.5em}
+.sums small {display:block;color:var(--rust);font-weight:600}
+.sums td {font:clamp(12px,1vw,14px) var(--mono);white-space:nowrap}
+.plane .choices {display:grid;grid-template-columns:repeat(2,minmax(0,170px)); margin:auto}
+@media (min-width:851px) and (min-height:760px) {
+  #discovery:has(details[open]) .plane {align-self:start}
+}
+@media (max-height:759px) {
+  .plane {position:static}
+}
+
+/* Follow one pair through the proof. */
+#proof {background:linear-gradient(#05191f,#0a2c2e 35%,#081f28 74%,#04191b); --line:#506d6c}
+.proof-intro {text-align:center;max-width:960px;margin:0 auto clamp(36px,4vw,64px)}
+.proof-intro .eyebrow,.theorem .eyebrow,.closing .eyebrow {justify-content:center}
+.proof-intro p:not(.eyebrow) {max-width:61ch;margin:0 auto}
+.proof-intro a {margin-top:14px}
+.argument {position:relative; display:grid; max-width:var(--width); margin:auto;
+  grid-template-columns:43fr 50fr; align-items:center; gap:22px 7%;
+  padding:clamp(40px,5.35vw,86px) 0 clamp(28px,4.4vw,74px); border-top:1px solid #91baa342}
+.proof-copy {max-width:50ch}
+.proof-copy h3 {margin:22px 0;font-size:clamp(40px,3.65vw,60px)}
+.proof-copy p:not(.step),.argument details p,.math-notes p {color:#d5e7e0}
+.proof-copy em {color:#fff3d7}
+.step {display:flex;align-items:center;gap:12px;font:14px var(--mono);letter-spacing:.10em; text-transform:uppercase;color:var(--gold)}
+.step span {background:currentColor;height:1px;width:30px;opacity:.7}
+.deeper {grid-column:1/-1}
+.deeper details,.math-notes details {margin:0}
+details + details > summary,.math-notes details+details > summary {border-top:0}
+details[open] + details > summary {border-top:1px solid var(--line)}
+details[open] {padding-bottom:20px}
+.deeper details p {max-width:80ch;margin-inline:auto}
+.deeper summary,.math-notes summary,#results summary {min-height:54px;font-size:17px; text-align:left; color:#f9e8c4}
+.deeper .next {margin-top:16px}
+.plate {--accent:var(--gold);--ground:var(--night);--line:#668782;text-align:center;
+  min-width:0;background:radial-gradient(ellipse at 48% 38%,#184449,#082529 66%,#061e22);
+  padding:clamp(22px,2.4vw,34px) 6% 18px; border-radius:22px;
+  border:1px solid #a5c7bd40;box-shadow:0 14px 36px #0002}
+.plate .choices {justify-content:center;gap:8px}
+.plate .choices button {font-size:14px; padding:8px 16px}
+.plate .choices button:disabled {opacity:.58;cursor:default;border-color:var(--line)}
+.plate figcaption {text-align:center;margin:16px auto 0; font-size:16px;min-height:3.2em; color:var(--gold); text-wrap:pretty;line-height:1.5}
+.plate label {font-size:16px; margin:14px 0 5px; align-items:center}
+.plate label span {color:#cae3d7;font-size:14px}
+#attention-rows {margin-top:28px}
+.target-word,.legend {display:flex;gap:16px;justify-content:center;align-items:center;font-size:15px}
+.target-word .choices button {padding:6px 14px; min-height:38px}
+.sequence {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font:450 clamp(15px,1.4vw,22px) var(--serif);letter-spacing:-.026em;text-align:center;margin-bottom:22px}
 .sequence .match {color:var(--gold)}
-.sequence svg {grid-column:1/-1; width:100%; margin-top:7px}
-.sequence path {stroke:#93c4b6; fill:none; stroke-width:1.6; opacity:.65}
-.sequence .match path {stroke:currentColor; stroke-width:2.6; opacity:1}
-.sequence circle {stroke:#bedad4; stroke-width:1.6;fill:#0a2929}
-.sequence .match circle {stroke:var(--gold); fill:var(--gold); filter:drop-shadow(0 0 6px #ffbf5799)}
-#counts {font-size:16px;min-height:3.3em;line-height:1.5;color:var(--gold)}
-.theorem {text-align:center; margin:clamp(72px,8vw,132px) auto; max-width:1020px; padding:clamp(48px,6vw,100px) 4% clamp(38px,5vw,84px); border-block:1px solid #a6aa90}
-.theorem .eyebrow {justify-content:center; color:var(--rust)}
-.theorem h3 {font-size:clamp(34px,3.48vw,54px); margin:32px 0; line-height:1.14;letter-spacing:-.026em}
-.theorem p:not(.eyebrow) {max-width:65ch; margin-inline:auto}
-.theorem a {margin-top:16px}
-.rounding h3 {margin-bottom:18px}
+.sequence svg {grid-column:1/-1;width:100%;margin-top:7px}
+.sequence path {stroke:#93c4b6;fill:none;stroke-width:1.6;opacity:.65}
+.sequence .match path {stroke:currentColor;stroke-width:2.6;opacity:1}
+.sequence circle {stroke:#bedad4;stroke-width:1.6;fill:#0a2929}
+.sequence .match circle {stroke:var(--gold);fill:var(--gold);filter:drop-shadow(0 0 6px #ffbf5799)}
+#witness-weights {margin:20px auto 30px;font:15px var(--mono);color:var(--gold);white-space:pre}
+.diamonds {display:grid;grid-template-columns:1fr 1fr;gap:4%;margin:20px 0 26px}
+.diamonds strong {font:450 clamp(20px,1.65vw,25px) var(--serif);letter-spacing:-.025em}
+.diamonds span {font:15px var(--mono);color:var(--mint)}
+.diamonds .collapsed span {color:var(--gold)}
+.diamond {width:100%;margin-block:6px}
+.diamond .face {stroke:#a5d5bd;stroke-dasharray:3 4;fill:#8adbc822}
+.diamond .guide {stroke:#b3dfd56b;stroke-dasharray:1 5}
+.diamond path,.diamond g {transition:d .4s, transform .4s}
+#aperture {width:95%; margin:20px auto 10px;max-width:392px}
+#ribbons path {stroke:#ffb94f; transition:stroke-width .42s,opacity .35s}
+#spokes path {stroke:#ffe09c;stroke-width:1.4;transition:opacity .35s}
+#aperture text {fill:#c3e3d8;font:15px var(--mono)}
+#network {width:100%; margin:auto;max-width:460px}
+#edges path {stroke:#82cec0;stroke-width:1.15;opacity:.48}
+#edges .merged {stroke:var(--gold);stroke-width:3.4;opacity:1;filter:drop-shadow(0 0 6px #ffbb4f88)}
+#vertices circle {fill:currentColor;stroke:var(--night);stroke-width:1.3}
+#vertices text {font:500 15px var(--sans);fill:currentColor;text-anchor:middle}
+#vertices .action {font:italic 18px var(--serif)}
+#vertices .merged {color:var(--gold)}
+#vertices .merged circle {filter:drop-shadow(0 0 7px #ffc059);stroke:var(--gold);stroke-width:3}
+.web .choices {margin-top:8px}
+.theorem {text-align:center;max-width:1000px;margin:auto;border-top:1px solid var(--line);padding-top:clamp(48px,7vw,100px)}
+.theorem h3 {font-size:clamp(33px,3.55vw,54px); margin:32px 0;line-height:1.14;letter-spacing:-.026em}
+.theorem p:not(.eyebrow) {max-width:65ch;margin-inline:auto}
+.math-notes {text-align:left;max-width:750px;margin:36px auto 12px}
+.math-notes details p {max-width:none}
+.math-notes details {scroll-margin-top:18px}
+.deeper .formula,.math-notes .formula {color:var(--gold);font-size:clamp(20px,2.1vw,26px)}
+.formula sub,.formula sup {font-size:.7em}
+#triples .caption {font-weight:400;color:var(--muted)}
 .precision {min-width:0}
 #triples {margin:20px auto 0; font-size:16px; max-width:430px}
 #triples div {display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px solid #99aea56b}
@@ -227,7 +295,7 @@ input::-moz-range-thumb {border:3px solid #ffdf96; width:18px; height:18px; bord
 .centred {display:flex; width:fit-content; margin:56px auto 0}
 
 /* Results and colophon */
-#results {padding-bottom:0; background:radial-gradient(ellipse at 67% 25%,#123d3d,transparent 55%),var(--night)}
+#results {padding-bottom:0; background:radial-gradient(ellipse at 67% 30%,#123d3d,transparent 62%),var(--night)}
 #outcomes {display:grid; grid-template-columns:repeat(40,1fr); gap:clamp(3px,.4vw,6px); padding:4px; margin-bottom:20px}
 #outcomes i {display:block; border-radius:50%; aspect-ratio:1; background:#567470}
 #outcomes .lit {background:#fcd88d;box-shadow:0 0 8px #ffd99454}
@@ -241,9 +309,11 @@ input::-moz-range-thumb {border:3px solid #ffdf96; width:18px; height:18px; bord
 .result {display:flex; align-items:baseline; gap:16px; color:var(--mint)}
 .result strong {font:430 clamp(58px,5.5vw,88px)/1 var(--serif);letter-spacing:-.05em}
 .result+p {margin-top:0}
-.closing {margin:clamp(72px,8vw,130px) auto 0; padding:0 0 clamp(72px,8vw,142px);text-align:center}
+#implications {background:linear-gradient(var(--night),#020f1c)}
+.closing {margin:0 auto;text-align:center}
 .closing>svg {max-width:650px; width:95%; margin:0 auto 44px; stroke:#e76e50; stroke-width:2; fill:none; mask-image:linear-gradient(to right,transparent,black 25% 75%,transparent)}
-.closing h3 {font-size:clamp(44px,5vw,80px); color:var(--gold);margin-bottom:20px}
+.closing h2 {font-size:clamp(42px,5vw,80px);margin-block:24px 20px}
+.closing .eyebrow {color:var(--gold)}
 .closing p {max-width:56ch; margin-inline:auto}
 .closing .takeaway {font-size:clamp(26px,2.35vw,42px); letter-spacing:-.016em; color:var(--linen); line-height:1.22}
 .end-links {margin-top:40px; column-gap:32px}
@@ -257,12 +327,12 @@ footer span {padding:0 4px}
   .opening {margin-top:7vh}
 }
 @media (max-aspect-ratio:7/5) {
-  .scenery img {object-fit:fill; width:108%; height:auto; top:50%; transform:translateY(-50%); mask-image:linear-gradient(to bottom,transparent,#000 14% 88%,transparent)}
-  .scenery::after {background:linear-gradient(90deg,#06171890 12%,#061718bb 35%,transparent 62%)}
+  .scenery img {object-fit:fill; width:104%; height:auto; top:50%; transform:translateY(-50%); mask-image:linear-gradient(to bottom,transparent,#000 14% 88%,transparent)}
+  .scenery::after {background:linear-gradient(90deg,#020e1b88 12%,#020e1bd4 39%,transparent 54%)}
 }
 @media (max-width:1060px) {
   :root {--edge:5vw}
-  h1 {font-size:5.1vw}
+  h1 {font-size:4.95vw}
   .layout,.rounding {column-gap:5%}
   .chapter h2 {font-size:clamp(40px,5.2vw,55px)}
   .tools {gap:14px}
@@ -277,14 +347,14 @@ footer span {padding:0 4px}
   .track svg {width:40px}
   .feedback {font-size:15px}
   #later h2 {font-size:5.7vw}
-  .prediction {max-width:41vw}
+  .prediction {max-width:39vw}
   .sliders label {font-size:20px}
 }
-@media (max-width:850px) {
+@media (max-width:1090px) {
   :root {--bar:60px}
   header {padding:0 5%}
   body.ready .menu {display:flex; min-height:44px; font-size:14px}
-  nav {display:none; position:absolute; top:100%; width:100%; padding:8px 5% 16px; background:#061d1efc; box-shadow:0 18px 18px #0002}
+  nav {display:none; position:absolute; top:100%; overflow:auto; max-height:calc(100dvh - var(--bar)); width:100%; padding:8px 5% 16px; background:#061d1efc; box-shadow:0 18px 18px #0002}
   header:has(.menu[aria-expanded=true]) {background:#061d1e}
   .menu[aria-expanded=true]+nav {display:grid; gap:2px}
   .menu[aria-expanded=true] svg {transform:rotate(-90deg)}
@@ -293,16 +363,27 @@ footer span {padding:0 4px}
   .brand {font-size:12px;gap:6px}
   .brand svg {width:36px;height:32px}
   .paper {font-size:14px; padding:8px 11px;gap:2px}
+}
+@media (max-width:850px) {
   .chapter {padding-inline:max(6%,calc((100vw - 580px)/2));padding-block:64px}
   .chapter h2 {font-size:clamp(42px,8.8vw,54px); margin:18px 0 14px}
-  .layout,.rounding,.lookback {display:flex;flex-direction:column; align-items:stretch}
+  .layout,.rounding,.argument {display:flex;flex-direction:column; align-items:stretch}
+  .plane {position:static}
   .sequence {font-size:clamp(14px,3.7vw,22px)}
-  .attention-demo {padding:24px 4% 12px;margin-inline:-3vw}
+  .plate {padding:24px 4% 16px}
+  .diamonds {margin-top:16px}
+  #witness-weights {margin:18px auto 24px}
   .layout figure {margin-top:26px}
   .intro,.actions {width:100%}
   .intro p:not(.eyebrow),.rounding p {max-width:none}
   .reading,#score {min-height:0}
-  .theorem {margin:56px auto;padding-inline:0}
+  .argument {gap:22px}
+  .argument .deeper {width:100%}
+  .proof-copy {max-width:none}
+  .theorem {margin:0 auto;padding-inline:0}
+  .plate {margin-inline:-2vw}
+  .plate figcaption {min-height:0}
+  .proof-copy h3 {font-size:clamp(36px,7vw,44px);margin:16px 0}
   .theorem h3 {margin:24px auto}
   .precision {margin-top:25px}
   .centred {margin-top:32px}
@@ -322,8 +403,8 @@ footer span {padding:0 4px}
   .ready .cover {margin-top:0}
   .spread {padding:calc(var(--bar) + 5svh) 6% 5svh; align-items:center; justify-content:space-between; text-align:center}
   .title-block .eyebrow {justify-content:center; font-size:12px}
-  .scenery img {inset:calc(var(--spread) * .32) 0 auto auto; height:var(--photo-height); width:100%; object-fit:cover; object-position:91% 48%; transform:none; mask-image:linear-gradient(transparent,black 26% 69%,transparent)}
-  .scenery .grown {top:calc(var(--spread) * 1.21); object-position:96% center; height:calc(var(--photo-height) * .75); opacity:1}
+  .scenery img {inset:calc(var(--spread) * .32) 0 auto auto; height:var(--photo-height); width:100%; object-fit:cover; object-position:87% 48%; transform:none; mask-image:linear-gradient(transparent,black 26% 69%,#0005 88%,transparent)}
+  .scenery .grown {top:calc(var(--spread) * 1.21); object-position:88% center; height:calc(var(--photo-height) * .75); opacity:1}
   .scenery::after {background:none}
   h1 {margin-top:16px;font-size:clamp(38px,10.35vw,min(8svh,82px))}
   h1 i {font-size:1.22em}
@@ -354,8 +435,9 @@ footer span {padding:0 4px}
   .menu {gap:5px}
   .brand {font-size:11px;letter-spacing:.04em;gap:4px}
   .brand svg {width:31px}
-  .scenery img {object-position:87% 50%}
-  .scenery .grown {object-position:94% 50%}
+  .scenery img {object-position:80% 50%;height:calc(var(--photo-height) * .91)}
+  .scenery .grown {object-position:85% 50%}
+  .scenery .young {top:calc(var(--spread) * .315)}
   .intro p+p {margin-top:12px}
   .chapter {padding-block:50px}
   .layout figure {margin-top:20px}
@@ -383,6 +465,17 @@ footer span {padding:0 4px}
   .plane .choices button,.precision .choices button {font-size:13px; padding:7px 9px; min-height:42px}
   .precision .choices button {padding-inline:8px}
   .plane .choices,.precision .choices {margin-inline:-2vw}
+  .plate .choices button {font-size:13px;padding:8px 12px}
+  .plate figcaption {font-size:15px;margin-top:12px}
+  .plate .legend {font-size:13px}
+  #network {width:106%;margin-inline:-3%}
+  .target-word {gap:10px}
+  .plate .target-word button {padding:6px 12px}
+  .diamonds strong {font-size:clamp(17px,4.9vw,22px)}
+  .diamonds span {font-size:14px}
+  .diamonds {gap:6%;margin-bottom:20px}
+  .deeper summary,.math-notes summary,#results summary {font-size:16px}
+  .math-notes {margin:22px auto 0}
   #triples code {font-size:13px}
   #outcomes {gap:2.5px}
   .closing>svg {margin-bottom:24px}
@@ -394,6 +487,11 @@ footer span {padding:0 4px}
 @media (max-width:380px) {
   header {grid-template-columns:1fr auto auto; gap:13px}
   .sequence {font-size:13px}
+  .plate .choices {gap:6px}
+  .plate .choices button {font-size:12px;padding:8px}
+  .plate .legend {gap:10px;font-size:12px}
+  .plate label {font-size:15px}
+  .plate label span {font-size:13px}
   .brand span {display:none}
   .brand svg {width:38px}
   .spread {padding-inline:5%}
@@ -421,7 +519,8 @@ footer span {padding:0 4px}
   header,.scenery,.next,.live,.opening a,.helpers,#progress,.closing svg,.experiment {display:none!important}
   .ready .cover {margin-top:0}
   .spread,#later,.chapter,.theorem,.closing,footer {min-height:0; padding:20px; margin:0; text-align:left}
-  .layout,.rounding,.spread {display:block}
+  .layout,.rounding,.spread,.argument {display:block}
+  .chapter p,.proof-copy p:not(.step),.theorem,.night .intro p:not(.eyebrow),.chapter summary {color:var(--ink)!important}
   #story,.chapter,.intro p,#results,.closing p,.opening,.title-block,.prediction,.byline,.eyebrow,a,h1,h2,h3,i {background:none!important;color:inherit!important;text-shadow:none!important}
   #answer[hidden] {display:block!important}
   h1,#later h2,.chapter h2,h3,.theorem h3 {font-size:26pt;max-width:none}

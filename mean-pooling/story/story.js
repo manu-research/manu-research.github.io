@@ -39,6 +39,7 @@
     for (const [link, section] of chapters) {
       if (section.getBoundingClientRect().top < height * .42) active = link;
     }
+    if (total - y < 4) active = chapters.at(-1)[0];
     for (const [link] of chapters) {
       if (active === link) link.setAttribute('aria-current','location');
       else link.removeAttribute('aria-current');
@@ -53,6 +54,7 @@
   addEventListener('resize',sync);
   addEventListener('load',sync);
   const close = () => menu.setAttribute('aria-expanded','false');
+  document.addEventListener('toggle',sync,true);
   menu.addEventListener('click', () => menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('click', e => { if (!menu.contains(e.target)) close(); });
   document.addEventListener('focusin', e => { if (!menu.contains(e.target) && !nav.contains(e.target)) close(); });
@@ -251,6 +253,7 @@
         bead.style.left = (50 + (k ? -sum : sum)/2) + '%';
       });
     });
+    if ($('#my-point').getAttribute('aria-pressed') === 'true') mapChoice($('#my-point'));
     const won = hasCollision(rows,0) && groups.length === 7;
     score.classList.toggle('solved',won);
     score.textContent = won ? 'You did it. Only the scarf pair shares a direction. The other six sentences are all distinct.'
@@ -289,44 +292,54 @@
   });
   function mapChoice(button) {
     choose(button);
-    const [a,b] = button.dataset.point.split(',').map(Number);
+    const [a,b] = button.id === 'my-point' ? [alpha.valueAsNumber,beta.valueAsNumber] : button.dataset.point.split(',').map(Number);
     const {rows,groups} = evaluate(a,b);
     $('#pin').style.transform = `translate(${210+7.5*a}px,${176-7.5*b}px)`;
     lines.forEach((line,i) => line.classList.toggle('hit',hasCollision(rows,i)));
+    const hit = story.scenes.find((_,i) => hasCollision(rows,i));
     const text = groups.length === 8 ? 'All 28 pairs are distinct.'
-      : groups.length === 7 ? 'Only the scarf pair collides. 27 of 28 pairs are distinct.'
+      : groups.length === 7 ? `Only the pair with “${hit.verb}” collides. 27 of 28 pairs are distinct.`
       : 'All four lines meet. 24 of 28 pairs are distinct.';
     $('#map-result').textContent = `α = ${weight(a)}, β = ${weight(b)}. ${text}`;
+    $('#weights-caption').textContent = `α = ${weight(a)}, β = ${weight(b)}`;
+    $('#all-sums').innerHTML = rows.map((row,i) => {
+      const {scene,sign} = story.sentences[i];
+      const middle = sign * (2*a + scene.v*b) / 20;
+      const badge = row.group.names.length > 1 ? '<small>Shared</small>' : '';
+      return `<tr><th scope="row">${row.name}${badge}</th><td>(${fmt(scene.v)}, ${fmt(middle)}, 3)</td></tr>`;
+    }).join('');
   }
-  const choices = $$('[data-point]');
+  const choices = $$('.plane button');
   choices.forEach(button => button.addEventListener('click',() => mapChoice(button)));
   mapChoice(choices[0]);
 
-  // The ideal offset summary in the proof uses k = max(0, i − r)
-  // in zero-based indexing. These curves are not learned attention scores.
+  // An ideal offset summary reads max(0, i - r) in zero-based indexing.
+  // The reader can keep the same test while changing the second sentence.
   const offset = $('#offset');
-  const patterns = story.inputs.slice(0,2).map(sentence => {
-    const tokens = sentence.slice(0,-1).split(' ');
-    const row = document.createElement('div');
-    row.className = 'sequence';
-    row.innerHTML = tokens.map(token =>
-      '<span class="' + (token === names[0] ? 'match':'') + '">' + token + '</span>').join('');
-    const arcs = svg('svg',{viewBox:'0 0 500 103','aria-hidden':'true'});
-    row.append(arcs);
-    $('#attention-rows').append(row);
-    return {tokens,arcs};
-  });
+  const exampleButtons = $$('[data-example]');
+  const tokenButtons = $$('[data-token]');
   function drawOffset() {
+    const other = Number($('[data-example][aria-pressed="true"]').dataset.example);
+    const token = $('[data-token][aria-pressed="true"]').dataset.token;
     const r = offset.valueAsNumber;
     fill(offset);
     $('#stride').value = r + (r === 1 ? ' place':' places');
     offset.setAttribute('aria-valuetext',$('#stride').value);
-    const counts = patterns.map(({tokens,arcs}) => {
+    const rows = $('#attention-rows');
+    rows.replaceChildren();
+    const counts = [0,other].map(index => {
+      const tokens = story.inputs[index].slice(0,-1).split(' ');
+      const row = document.createElement('div');
+      row.className = 'sequence';
+      const arcs = svg('svg',{viewBox:'0 0 500 103','aria-hidden':'true'});
       let n = 0;
-      arcs.replaceChildren();
-      tokens.forEach((_,i) => {
+      tokens.forEach((word,i) => {
+        const label = document.createElement('span');
+        label.textContent = word;
+        label.classList.toggle('match',word === token);
+        row.append(label);
         const j = Math.max(0,i-r);
-        const hit = tokens[j] === names[0];
+        const hit = tokens[j] === token;
         if (hit) n++;
         const group = svg('g',{class:hit ? 'match':''});
         const x = 50+100*i, from = 50+100*j;
@@ -334,22 +347,168 @@
           svg('circle',{cx:x,cy:81,r:9}));
         arcs.append(group);
       });
+      row.append(arcs);
+      rows.append(row);
       return n;
     });
-    const message = r === 0 ? 'The counts agree. Try one place back.'
-      : r === 4 ? 'Every position sees the first word.'
-      : 'The counts now tell the sentences apart.';
-    $('#counts').textContent = `Positions that see Grandma — ${counts[0]} in the first sentence, ${counts[1]} in the second. ${message}`;
+    let message;
+    if (counts[0] !== counts[1]) message = 'The counts tell these sentences apart.';
+    else if (other === 1 && token !== names[0]) message = 'Try counting Grandma instead.';
+    else if (other !== 1 && token === names[0]) message = 'Try counting “knits” instead.';
+    else message = r ? 'Try a shorter offset.' : 'Try looking back one place.';
+    $('#counts').textContent = `Positions that see ${token} — ${counts[0]} in the first sentence, ${counts[1]} in the second. ${message}`;
+  }
+  for (const button of [...exampleButtons,...tokenButtons]) {
+    button.addEventListener('click',() => { choose(button); drawOffset(); });
   }
   offset.addEventListener('input',drawOffset);
   drawOffset();
 
+  // In the toy example, draw the (third, second) coordinates of each sum.
+  // The arrows (3,t) and (3,-t) enclose a parallelogram of area 6|t|.
+  const diamonds = $$('.diamond').map(plot => {
+    const face = svg('path',{class:'face'});
+    plot.append(svg('path',{d:'M9 78H201M105 6V150',class:'guide'}),face);
+    const arrows = colours.map(colour => {
+      const g = svg('g',{color:colour});
+      g.append(svg('path',{d:'M0 0H-11L-8 -5L1 0L-8 5L-11 0Z',fill:'currentColor'}));
+      const shaft = svg('path',{fill:'none',stroke:colour,'stroke-width':2.6});
+      plot.append(shaft,g);
+      return {g,shaft};
+    });
+    plot.append(svg('circle',{cx:9,cy:78,r:3,fill:'#fff4d5'}));
+    return {plot,face,arrows};
+  });
+  function witness(button) {
+    choose(button);
+    const [a,b] = button.dataset.witness.split(',').map(Number);
+    $('#witness-weights').textContent = `α = ${weight(a)}    β = ${weight(b)}`;
+    const areas = diamonds.map(({plot,face,arrows},i) => {
+      const t = (2*a + story.scenes[i].v*b)/20;
+      const dy = 32*t;
+      face.setAttribute('d',`M9 78L105 ${78-dy}L201 78L105 ${78+dy}Z`);
+      arrows.forEach(({g,shaft},k) => {
+        const h = k ? dy : -dy;
+        shaft.setAttribute('d',`M9 78L105 ${78+h}`);
+        const angle = Math.atan2(h,96)*180/Math.PI;
+        g.style.transform = `translate(105px, ${78+h}px) rotate(${angle}deg)`;
+        const colour = t === 0 ? '#ffd794' : colours[k];
+        g.setAttribute('color',colour);
+        shaft.setAttribute('stroke',colour);
+      });
+      const area = Number((6*Math.abs(t)).toFixed(2));
+      plot.nextElementSibling.textContent = 'Area ' + area;
+      plot.parentElement.classList.toggle('collapsed',area === 0);
+      return area;
+    });
+    $('#witness-status').textContent = !areas[0] ? 'Only the cocoa arrows enclose an area. The scarf arrows coincide.'
+      : !areas[1] ? 'Only the scarf arrows enclose an area. The cocoa arrows coincide.'
+      : 'Both areas are positive. This one setting separates both pairs.';
+  }
+  const samples = $$('[data-witness]');
+  samples.forEach(button => button.addEventListener('click',() => witness(button)));
+  witness(samples[0]);
+
+  // The disc is a local view of the same two-weight plane. Each strip fits
+  // inside a rectangle one diameter long. Overlaps only reduce the union.
+  const width = $('#width');
+  const bands = story.scenes.map(({v}) => {
+    const angle = Math.atan2(2,v)*180/Math.PI;
+    const transform = `rotate(${angle})`;
+    const strip = svg('path',{d:'M-142 0H142',transform});
+    const axis = svg('path',{d:'M-141 0H141',transform});
+    $('#ribbons').append(strip);
+    $('#spokes').append(axis);
+    return {strip,axis};
+  });
+  function drawCover() {
+    const n = Number($('[data-lines][aria-pressed="true"]').dataset.lines);
+    const fraction = [0,.005,.02,.10][width.valueAsNumber];
+    const limit = Math.ceil(1000*4*n*fraction/Math.PI)/10;
+    const name = n === 1 ? 'The scarf line':'All four lines';
+    fill(width);
+    $('#breadth').value = fraction*100 + '% of diameter';
+    width.setAttribute('aria-valuetext',$('#breadth').value);
+    bands.forEach(({strip,axis},i) => {
+      strip.style.strokeWidth = `${fraction*282}`;
+      strip.style.opacity = i<n ? .35 : 0;
+      axis.style.opacity = i<n ? 1 : 0;
+    });
+    $('#coverage').textContent = fraction ?
+      `${n===1?'The ribbon covers':'The ribbons cover'} at most ${limit}% of the disc. Try a thinner width.` :
+      `${name} ${n === 1 ? 'has':'have'} zero area. The thin stroke shows where the ${n===1?'line lies':'lines lie'}.`;
+  }
+  $$('[data-lines]').forEach(button => button.addEventListener('click',() => { choose(button); drawCover(); }));
+  width.addEventListener('input',drawCover);
+  drawCover();
+
+  // Order the sentences by subject so that the two uses of each verb
+  // sit opposite one another. Count all 28 pairs by their exact keys.
+  const crossing = $('#crossing');
+  const points = story.sentences.map(({subject,scene},i) => {
+    const slot = Math.floor(i/2) + 4*(i%2);
+    const angle = Math.PI*(2*slot-7)/8;
+    const x = Math.cos(angle), y = Math.sin(angle);
+    const node = svg('g',{color:colours[i%2]});
+    const label = svg('text',{x:144*x,y:144*y-2});
+    label.textContent = subject;
+    const verb = svg('text',{x:144*x,y:144*y+15,class:'action'});
+    verb.textContent = scene.verb;
+    node.append(svg('circle',{cx:x*108,cy:y*108,r:5}),label,verb);
+    $('#vertices').append(node);
+    return {x:x*108,y:y*108,node};
+  });
+  const edges = [];
+  points.forEach((p,i) => {
+    for (let j=0;j<i;j++) {
+      const q = points[j];
+      const segment = svg('path',{d:`M${p.x} ${p.y}L${q.x} ${q.y}`});
+      $('#edges').append(segment);
+      edges.push({i,j,segment});
+    }
+  });
+  const fixedB = -8;
+  const stops = story.scenes.map(({v}) => -v*fixedB/2).sort((a,b) => a-b);
+  function compareAll() {
+    const a = crossing.valueAsNumber;
+    const {rows} = evaluate(a,fixedB);
+    $('#alpha-position').value = weight(a);
+    crossing.setAttribute('aria-valuetext',weight(a));
+    fill(crossing);
+    const collisions = [];
+    edges.forEach(({i,j,segment}) => {
+      const hit = rows[i].key === rows[j].key;
+      segment.classList.toggle('merged',hit);
+      if (hit) {
+        collisions.push(i);
+        $('#edges').append(segment);
+      }
+    });
+    points.forEach(({node},i) => node.classList.toggle('merged',rows[i].group.names.length>1));
+    const result = collisions.length
+      ? `27 of 28 pairs are separated. The two sentences with “${story.sentences[collisions[0]].scene.verb}” share a direction.`
+      : 'All 28 pairs are separated at once. Eight sentences, eight directions.';
+    $('#pair-result').textContent = result;
+    $('#away').disabled = !collisions.length;
+  }
+  $('#line-jump').addEventListener('click',() => {
+    crossing.value = stops.find(x => x > crossing.valueAsNumber) ?? stops[0];
+    compareAll();
+  });
+  $('#away').addEventListener('click',() => {
+    crossing.stepUp();
+    compareAll();
+  });
+  crossing.addEventListener('input',compareAll);
+  compareAll();
+
   function precision(button) {
     choose(button);
-    const {rows} = evaluate(10,0,Number(button.dataset.bits));
+    const {rows,groups} = evaluate(10,0,Number(button.dataset.bits));
     $('#triples').innerHTML = names.map((name,i) =>
       `<div>${name} first <code>(${rows[i].stored.map(fmt).join(', ')})</code></div>`).join('') +
-      `<p>${hasCollision(rows,0) ? 'Both middle numbers round to zero.' : 'The middle numbers keep their signs.'}</p>`;
+      `<p>${hasCollision(rows,0) ? 'Both middle numbers round to zero.' : 'The middle numbers keep their signs.'}</p>` +
+      `<p class="caption">${groups.length} distinct stored vectors for all eight sentences.</p>`;
   }
   const bits = $$('[data-bits]');
   bits.forEach(button => button.addEventListener('click',() => precision(button)));
