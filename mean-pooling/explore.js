@@ -231,11 +231,32 @@
     const grid=value=>Math.max(-20,Math.min(20,Math.round(value*20)));
     weights(grid((pt.x-250)/218),grid((177-pt.y)/160));
   }
+  // Some browsers ignore touch-action on SVG shapes. Block scrolling only
+  // for a one-finger drag that starts on the marker.
+  focusPoint.addEventListener('touchstart',e=>{
+    if(e.cancelable && e.touches.length===1)e.preventDefault();
+  },{passive:false});
+
+  // A tap elsewhere on the grid selects on release, after ruling out a swipe.
+  let gesture;
   chart.addEventListener('pointerdown',e=>{
     if(!e.isPrimary||e.button!==0)return;
-    chart.setPointerCapture(e.pointerId); place(e);
+    const mouse=e.pointerType==='mouse';
+    gesture={id:e.pointerId,x:e.clientX,y:e.clientY,drag:mouse||focusPoint.contains(e.target)};
+    chart.setPointerCapture(e.pointerId);
+    if(mouse)place(e);
   });
-  chart.addEventListener('pointermove',e=>{if(chart.hasPointerCapture(e.pointerId))place(e);});
+  chart.addEventListener('pointermove',e=>{
+    if(gesture?.id!==e.pointerId)return;
+    if(gesture.drag)place(e);
+    else if(Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>8)gesture=null;
+  });
+  chart.addEventListener('pointerup',e=>{
+    if(gesture?.id===e.pointerId)place(e);
+  });
+  chart.addEventListener('lostpointercapture',e=>{
+    if(gesture?.id===e.pointerId)gesture=null;
+  });
   function renderStory() {
     const {people,scenes,sentences,inputs,count,fraction,neutral}=model.story;
     const details={

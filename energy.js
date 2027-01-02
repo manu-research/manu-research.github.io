@@ -526,6 +526,42 @@
     showTime();
     if(playing)setPlaying(false);
   });
+
+  // On touchscreens the plot covers the range input, which still handles
+  // keyboard and assistive controls. Wait for a tap or a horizontal drag.
+  let scrub;
+  function seek(clientX) {
+    const bounds=plot.getBoundingClientRect();
+    const minutes=30*round(slots*clamp((clientX-bounds.left)/bounds.width));
+    if(minutes===time.valueAsNumber)return;
+    time.valueAsNumber=minutes;
+    time.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  plot.addEventListener('pointerdown',e=>{
+    if(e.target!==plot || !e.isPrimary || e.button!==0)return;
+    plot.setPointerCapture(e.pointerId);
+    scrub={id:e.pointerId,x:e.clientX,y:e.clientY,dragging:e.pointerType==='mouse'};
+    if(scrub.dragging) {
+      time.focus({preventScroll:true});
+      seek(e.clientX);
+    }
+  });
+  plot.addEventListener('pointermove',e=>{
+    if(scrub?.id!==e.pointerId)return;
+    if(!scrub.dragging) {
+      const dx=abs(e.clientX-scrub.x),dy=abs(e.clientY-scrub.y);
+      if(max(dx,dy)<8)return;
+      if(dy>=dx) {scrub=null;return;}
+      scrub.dragging=true;
+    }
+    seek(e.clientX);
+  });
+  plot.addEventListener('pointerup',e=>{
+    if(scrub?.id===e.pointerId)seek(e.clientX);
+  });
+  plot.addEventListener('lostpointercapture',e=>{
+    if(scrub?.id===e.pointerId)scrub=null;
+  });
   for(const option of choices) {
     option.addEventListener('click',()=>{
       if(playing)setPlaying(false);

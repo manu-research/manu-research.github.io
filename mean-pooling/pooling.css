@@ -180,12 +180,15 @@
 .pair-figure {padding-left:7%}
 .map-panels h3 {font:400 13px/1.5 var(--mono);color:#c8e9df;letter-spacing:.08em;text-transform:uppercase}
 .parameter-map,.pair-map {display:block;width:100%;height:clamp(200px,25.5vw,338px);max-height:342px;fill:none;stroke:none;overflow:visible;margin:18px auto;color:#91bdb1;stroke-width:1}
-.parameter-map {cursor:crosshair;touch-action:none}
+.parameter-map {cursor:crosshair;touch-action:manipulation;user-select:none}
 .axis-text {font:16px var(--mono);fill:var(--faint)}
 .loci {stroke:var(--honey);stroke-width:2;stroke-opacity:.8}
 .loci .hit {stroke-width:3.5;stroke-opacity:1;filter:drop-shadow(0 0 5px #ffb76a90)}
 .cursor {fill:var(--sea);cursor:grab}
 .cursor.hit {fill:var(--honey)}
+.cursor circle {touch-action:none}
+/* Give the draggable point a finger-sized target without enlarging the dot. */
+.cursor circle:first-child {stroke:transparent; stroke-width:28px; vector-effect:non-scaling-stroke}
 .cursor circle:nth-child(2) {stroke:#082522;stroke-width:2}
 .cursor circle:last-child {fill:#082522}
 .pair-lines path {stroke:#65ffda;stroke-opacity:.56;stroke-width:1.35}
@@ -272,15 +275,15 @@
 }
 @media (max-width:735px) {
   .feature {--inset:6%; grid-template-columns:100%;gap:4px;margin-bottom:18px}
-  .paper-result {display:block; padding:18px 0 20px}
+  .paper-result {display:block; padding:18px 0 14px}
   .result-stat {display:flex; gap:10px; align-items:baseline; margin-bottom:6px}
   .result-stat strong {font-size:35px}
-  .paper-result a {width:fit-content;margin:6px 0 0}
+  .paper-result a {width:fit-content;margin:0}
   .feature .takeaway {font-size:15px}
   .feature-copy {padding:32px 6% 0}
   .feature h3 {margin:17px 0 13px;font-size:clamp(37px,7.8vw,51px)}
   .feature .vignette+p {font-size:16px; max-width:none}
-  .feature-links {margin:18px 0 8px; gap:18px}
+  .feature-links {margin:18px 0 0; gap:7px 18px}
   .feature .primary-link {font-size:14px;gap:9px;padding-inline:14px}
   .mini {padding:0 6px 20px}
   .mini .orbit {height:clamp(228px,72vw,333px)}
@@ -370,7 +373,7 @@
   .context-switch {font-size:12px}
   .paper .brand {font-size:22px}
   .paper .brand img {width:34px}
-  .feature-links {gap:10px}
+  .feature-links {gap:4px 10px}
   .feature .primary-link {font-size:12.5px;padding-inline:9px;gap:4px}
   .paper-link {font-size:12.5px;gap:2px}
   .feature .eyebrow {letter-spacing:.01em;font-size:10.5px}
