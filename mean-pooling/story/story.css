@@ -487,6 +487,7 @@ footer span {padding:0 4px}
   footer a {gap:5px}
 }
 @media (max-width:380px) {
+  .step {font-size:12px; gap:8px}
   header {grid-template-columns:1fr auto auto; gap:13px}
   .sequence {font-size:13px}
   .plate .choices {gap:6px}

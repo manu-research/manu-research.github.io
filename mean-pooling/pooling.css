@@ -7,6 +7,7 @@
 .paper .article-title {padding:42px 0 26px}
 .article-title h1 {font-size:clamp(46px,6.35vw,82px); letter-spacing:-.035em; font-weight:455; line-height:1.03; margin:16px 0 9px -.036em; text-wrap:balance}
 .article-title h1 i {color:var(--accent); font-weight:440}
+.findings-shortcut {display:none}
 .vignette {font:450 clamp(20px,2vw,27px)/1.28 var(--serif);letter-spacing:-.02em;color:var(--ink)}
 .vignette em {font:italic 455 .79em/1.4 var(--serif);color:var(--accent);letter-spacing:0}
 .vignette em::before,.vignette em::after {content:""; display:inline-block; width:1.6em; height:1px; background:currentColor; opacity:.55; vertical-align:middle; margin:0 .65em .16em}
@@ -290,7 +291,9 @@
   .paper .article-title {padding:36px 0 25px}
   .article-title h1 {margin:14px 0 9px -.03em;font-size:min(10vw,64px)}
   .article-title h1 i {display:block}
-  .paper-intro {flex-direction:column; align-items:flex-start; gap:16px}
+  .findings-shortcut {display:flex; width:fit-content; min-height:40px}
+  .findings-shortcut svg {transform:rotate(90deg)}
+  .paper-intro {flex-direction:column; align-items:flex-start; gap:16px; margin-top:8px}
   .illustrated-link {width:min(100%,348px)}
   .illustrated-link img {width:56px; height:50px}
   .article-title .vignette {font-size:clamp(19px,4vw,24px)}

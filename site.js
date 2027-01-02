@@ -61,11 +61,12 @@
     const works = [...document.querySelectorAll('#research article[data-kind]')];
     const otherHeading = document.querySelector('#research .other-work');
     const headings = {all: otherHeading.textContent, paper: 'Other papers', project: 'Other projects'};
+    const matches = (work, kind) => kind === 'all' || work.dataset.kind === kind;
     function show(kind) {
       otherHeading.textContent = headings[kind];
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.show === kind)));
       works.forEach(work => {
-        work.hidden = kind !== 'all' && work.dataset.kind !== kind;
+        work.hidden = !matches(work, kind);
         work.classList.remove('first','last');
       });
       const visible = works.filter(work => !work.hidden);
@@ -73,8 +74,13 @@
       visible.at(-1)?.classList.add('last');
       document.getElementById('count').textContent = visible.length + ' items shown';
     }
+    buttons.forEach(button => {
+      const kind = button.dataset.show;
+      const count = works.filter(work => matches(work, kind)).length;
+      button.append(` (${count})`);
+      button.addEventListener('click', () => show(kind));
+    });
     filters.hidden = false;
-    buttons.forEach(button => button.addEventListener('click', () => show(button.dataset.show)));
     // Reveal links to research entries even if a filter currently hides them.
     function revealLinkedWork(fragment) {
       const target = works.find(work => '#' + work.id === fragment);
