@@ -219,8 +219,8 @@
 
     <section id="results" aria-labelledby="results-title">
       <p class="eyebrow">04 <span>/</span> Evaluation</p>
-      <h2 id="results-title">Did separate agents help?</h2>
-      <p class="intro-text">I compared the multi-agent chatbot with a single-agent baseline. Three language models scored the answers against reference answers, judging accuracy, unsupported claims, completeness and presentation.</p>
+      <h2 id="results-title">How did one agent compare with four?</h2>
+      <p class="intro-text">The single-agent baseline and the multi-agent chatbot <strong>both used RAG and GraphRAG</strong>. In the baseline, one agent handled each question. Our chatbot used four separate agents to handle translation, check intent, draft the reply and verify it.</p>
       <figure class="results" aria-labelledby="results-title">
         <div class="chart-head">
           <div class="choices" id="sets" role="group" aria-label="Question set" hidden>
@@ -281,12 +281,12 @@
             <p class="takeaway">Llama and DeepSeek favoured the multi-agent system by 22 and 20 points. Granite favoured the single agent by 2 points. With ten questions, the choice of judge changes the story.</p>
           </div>
         </div>
-        <figcaption>Scores from Tables 1, 3 and 4 of my project report. A judge’s score is a rating out of 100. It doesn’t tell us how many questions the chatbot answered correctly.</figcaption>
+        <figcaption>Three language models compared each response with a reference answer. Each judge awarded up to 100 points for accuracy, support for claims, completeness and presentation. Scores come from Tables 1, 3 and 4 of my project report.</figcaption>
       </figure>
       <p class="observation">These small tests compared whole systems. They can’t tell us how much the verification agent helped on its own.</p>
       <details class="method">
-        <summary>What we know about the baseline</summary>
-        <p>My report describes a single agent with access to both retrieval methods. The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/test_function.py#L149-L185">public evaluation script</a> can also generate baseline answers by asking a model directly. The script alone can’t establish which setting produced the reported scores.</p>
+        <summary>How the script handles the baseline</summary>
+        <p>The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/test_function.py#L149-L185">public evaluation script</a> can score saved answers or generate new baseline answers by asking a model directly. That second option skips retrieval. For the comparison shown here, the single agent used both RAG and GraphRAG.</p>
       </details>
     </section>
 
