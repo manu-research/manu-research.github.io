@@ -118,7 +118,7 @@ h2 {font-size:clamp(34px,3.3vw,45px); padding-top:.12em; font-weight:470}
 .work:last-of-type,.work.last {padding-bottom:3px}
 .work>div {min-width:0}
 .diagram {display:block; width:100%; height:auto; aspect-ratio:240/154; border-radius:10px; align-self:start}
-.note .diagram {display:none}
+#multilingual-qa .actions a {min-height:44px}
 .meta,.date {font:400 12px/1.5 var(--mono); color:var(--muted)}
 .meta {gap:3px 13px; flex-wrap:wrap; letter-spacing:.005em; margin-bottom:10px}
 .meta strong {color:var(--accent); font:640 14px/1.4 var(--sans)}
@@ -138,7 +138,6 @@ summary:hover {text-decoration:underline; text-underline-offset:4px}
 details[open] {width:100%}
 .note {margin-top:12px; padding:5px 0 5px 19px; border-left:2px solid var(--rule); line-height:1.55; color:var(--body); font-weight:400; font-size:15px; overflow-wrap:anywhere}
 .note p+p,.bios p+p {margin-top:1em}
-.note .credit {font-size:14px; color:var(--muted)}
 .note a,.inline-link,.copy {color:var(--accent)}
 .note a {text-decoration:underline}
 .note>a {display:inline-block; margin:12px 20px 0 0; font-size:14px}
@@ -207,11 +206,9 @@ footer a {gap:7px}
   .social a {font-size:13px}
   .summary{font-size:16px}
   .work {grid-template-columns:165px 1fr; gap:24px}
-  /* Keep the verification diagram readable when the thumbnail column narrows. */
+  /* Leave the full diagram to the project page on narrow screens. */
   #multilingual-qa {display:block}
   #multilingual-qa > .diagram {display:none}
-  #multilingual-qa summary {min-height:44px}
-  .note .diagram {display:block; max-width:300px; margin:0 auto 16px}
   .actions {column-gap:16px}
   .work h3+p {font-size:15px}
   .date,.meta {font-size:12px}

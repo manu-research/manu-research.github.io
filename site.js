@@ -1,6 +1,9 @@
 // Core navigation, papers and downloads also work with scripts disabled.
 (() => {
   const root = document.documentElement;
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('a[href="multilingual-chatbot/"]').forEach(a => a.href += 'index.html');
+  }
   const themeButton = document.querySelector('.theme');
   const systemTheme = matchMedia('(prefers-color-scheme: dark)');
   const currentTheme = () => root.dataset.theme || (systemTheme.matches ? 'dark' : 'light');

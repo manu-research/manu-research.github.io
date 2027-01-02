@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 454" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>A flowering knowledge graph grows from an open university handbook</title>
+  <defs>
+    <linearGradient id="sky" x1=".25" y1="0" x2=".7" y2="1">
+      <stop stop-color="#e2d9fa"/><stop offset="1" stop-color="#f3f0fb"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".9" y2=".4">
+      <stop stop-color="#369785"/><stop offset="1" stop-color="#98dac2"/>
+    </linearGradient>
+    <linearGradient id="page"><stop stop-color="#fcfbff"/><stop offset=".76" stop-color="#fffef9"/><stop offset="1" stop-color="#d6c9f1"/></linearGradient>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r=".85" fill="#67509e" opacity=".33"/>
+    </pattern>
+    <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+      <path d="M0 0V5" stroke-width="1.5" stroke="#493477" opacity=".32"/>
+    </pattern>
+    <g id="leaflet" stroke="#205d54" stroke-width="1.7">
+      <path d="M0 0Q-15-42-70-32Q-52 9 0 0Z" fill="url(#leaf)"/>
+      <path d="M0 0Q-34-23-59-28m26 10-5-10m15 15-21 4"/>
+    </g>
+    <g id="petal" stroke="#66478e" stroke-width="1.7">
+      <path d="M0 0C-39-48 25-56 5-8Z" fill="#fffdf6"/>
+      <path d="M0 0-5-26 5-8Z" fill="#d1bfef" stroke="none"/>
+    </g>
+    <g id="sheet" stroke="#4a357b" stroke-width="1.9">
+      <path d="M260 392Q184 341 46 359l49-97q92-8 165 27Z" fill="#c7b9e4"/>
+      <path d="M260 392Q184 341 46 359l49-97q92-8 165 27Z" fill="url(#lines)"/>
+      <path d="M260 384Q178 335 51 351l46-95q91-7 163 33Z" fill="#f5f0ff"/>
+      <path d="M260 379Q186 329 59 346l42-97q92-4 159 40Z" fill="#e7ddff"/>
+      <path d="M260 374Q184 319 65 340l41-100q83-4 154 49Z" fill="#fefcfa"/>
+      <path d="M260 374Q188 315 77 333l36-103q82 2 147 59Z" fill="url(#page)"/>
+      <path d="M259 374Q186 305 87 326M248 363Q196 309 139 309" opacity=".44" stroke-width="1.1"/>
+    </g>
+    <path id="glint" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fbc562" stroke="#6a4773" stroke-width="1.35"/>
+    <circle id="node" r="6" fill="#fffdf3" stroke="#59428b" stroke-width="2.4"/>
+  </defs>
+  <circle cx="261" cy="222" r="192" fill="url(#sky)"/>
+  <circle cx="261" cy="222" r="192" fill="url(#dots)"/>
+  <g stroke="#a68ece" stroke-width="1">
+    <circle cx="261" cy="222" r="207" stroke-dasharray="2 7"/>
+    <circle cx="261" cy="222" r="163" stroke="#ac9bda" opacity=".8"/>
+    <ellipse cx="260" cy="223" rx="239" ry="98" transform="rotate(-20 260 223)" opacity=".7"/>
+  </g>
+  <path d="M275 411q128 2 223-36-99-33-220-42-124-3-256 41 91 32 253 37Z" fill="#705392" opacity=".13"/>
+  <!-- Cloth cover, ribbon, leaves of the handbook -->
+  <path d="M35 369v-8l54-102q87-9 171 31 79-36 171-31l54 102v8q-125-11-207 29-18 21-36 0-91-38-207-29Z" stroke="#332050" stroke-width="2.5" fill="#493477"/>
+  <path d="M35 361q119-10 207 29 18 21 36 0 86-37 207-29" stroke="#a18ad1" stroke-width="2"/>
+  <use href="#sheet"/>
+  <use href="#sheet" transform="translate(520) scale(-1 1)"/>
+  <path d="M260 288v85" stroke="#493477" stroke-width="2"/>
+  <path d="M122 351q-10 22-25 45l19-7 11 14q12-19 18-50Z" fill="#edb251" stroke="#4a357b" stroke-width="1.8"/>
+  <g stroke="#9482b7" stroke-width="2">
+    <path d="M119 253q25 0 55 13" stroke-width="5" stroke="#63499a"/>
+    <path d="M116 265q63 6 103 38M113 273q66 7 103 37M110 282q45 3 69 16M108 290q25 1 51 10"/>
+    <path d="M333 271q32-14 64-17M346 276q25-9 54-13M340 287q26-10 63-15M358 290q23-6 48-9M327 308q39-14 81-17M324 317q27-11 51-15"/>
+  </g>
+  <!-- A graph rooted in the text -->
+  <g stroke="#764ead" stroke-width="1.7" stroke-dasharray="4 5">
+    <path d="m146 302 61-76-76-55m76 55 53-53 57 51 57-94m-57 94 63 83M207 226l-13-100m123 98 7-72"/>
+    <path d="m146 302 114 39 120-34"/>
+  </g>
+  <g stroke="#54377f" stroke-width="3">
+    <path d="M260 341V173q0-24-22-35l-44-12M260 277l-53-51-76-55m129 106 57-53 78-30M260 188l64-36"/>
+    <path d="M260 277v-102q1-49 29-87" stroke="#256f65"/>
+  </g>
+  <use href="#leaflet" transform="translate(257 212) rotate(3) scale(.96)"/>
+  <use href="#leaflet" transform="translate(260 249) scale(-.82 .82) rotate(22)"/>
+  <use href="#leaflet" transform="translate(253 156) rotate(39) scale(.9)"/>
+  <use href="#leaflet" transform="translate(201 222) rotate(-25) scale(.9)"/>
+  <use href="#leaflet" transform="translate(318 223) scale(-.78 .78) rotate(51)"/>
+  <use href="#leaflet" transform="translate(259 304) rotate(12) scale(.58)"/>
+  <g fill="#fff" stroke="#493477" stroke-width="2.4">
+    <use href="#node" x="260" y="173"/><use href="#node" x="324" y="152"/><use href="#node" x="207" y="226"/>
+    <use href="#node" x="131" y="171"/><use href="#node" x="194" y="126"/><use href="#node" x="317" y="224"/>
+    <use href="#node" x="146" y="302"/><use href="#node" x="380" y="307"/><circle cx="260" cy="277" r="9.2" fill="#9469c4"/>
+    <circle cx="260" cy="341" r="8.5" fill="#feca67"/>
+  </g>
+  <g transform="translate(289 88) rotate(13)">
+    <use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/>
+    <use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/>
+    <circle r="14" fill="#f9bd55" stroke="#66478e" stroke-width="1.9"/>
+    <circle r="9" fill="url(#lines)"/>
+    <path d="M-6-4q4-5 10-3" stroke="#fff4a3" stroke-width="3"/>
+  </g>
+  <path d="M148 141c-3-43 37-45 37-26s-45 10-27-29q10-21 35-20" stroke="#7358a5" stroke-dasharray="3 5" stroke-width="1.7"/>
+  <g transform="translate(210 65) rotate(18)" stroke="#483272" stroke-width="1.8">
+    <path d="M0 0c-4-31 25-23 3 0-24-25-28 0-3 0" fill="#fffdf7"/>
+    <ellipse rx="12" ry="7.7" fill="#ffc461"/>
+    <path d="M-4-7v14M4-6V6" stroke-width="3.8"/>
+    <circle cx="10" cy="-1" r="4" fill="#493477"/>
+  </g>
+  <!-- A question and its checked reply -->
+  <g stroke="#483375" stroke-width="2.5">
+    <path d="M58 103h57q16 0 16 16v28q0 16-16 16H99l-23 15v-15H58q-16 0-16-16v-28q0-16 16-16Z" fill="#483375"/>
+    <path d="M56 98h57q16 0 16 16v28q0 16-16 16H97l-23 15v-15H56q-16 0-16-16v-28q0-16 16-16Z" fill="#fffcf7"/>
+    <path d="M73 119c1-15 25-14 23 0-1 9-12 8-12 16" stroke-width="5"/>
+    <circle cx="84" cy="145" r="2" fill="#483375"/>
+    <path d="M396 135h58q18 0 18 18v31q0 18-18 18h-37l-25 15v-16q-14 0-14-18v-30q0-18 18-18Z" fill="#493477"/>
+    <path d="M393 130h58q18 0 18 18v31q0 18-18 18h-37l-25 15v-16q-14 0-14-18v-30q0-18 18-18Z" fill="#a3e1ca"/>
+    <path d="m404 163 12 13 24-27" stroke="#235950" stroke-width="6"/>
+  </g>
+  <use href="#glint" x="373" y="87"/><use href="#glint" x="78" y="218"/><use href="#glint" x="445" y="238"/>
+  <circle cx="346" cy="112" r="2.3" fill="#765695"/><circle cx="85" cy="199" r="2.2" fill="#765695"/>
+</svg>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Can a university chatbot check its own answers? — Manu</title>
+  <meta name="description" content="Explore the multilingual chatbot we built for Western Sydney University International College. Trace a question through RAG, GraphRAG and verification, then compare the evaluation results.">
+  <meta name="author" content="Manu">
+  <meta name="theme-color" content="#fafaf7">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Can a university chatbot check its own answers?">
+  <meta property="og:description" content="A case study in multilingual retrieval, knowledge graphs and answer verification.">
+  <meta property="og:url" content="https://manu-research.github.io/multilingual-chatbot/">
+  <meta property="og:image" content="https://manu-research.github.io/multilingual-chatbot/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Can a university chatbot check its own answers? A knowledge graph grows from an open handbook.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://manu-research.github.io/multilingual-chatbot/">
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <script>
+    try {
+      const preference = localStorage.getItem('appearance');
+      if (preference === 'light' || preference === 'dark') document.documentElement.dataset.theme = preference;
+    } catch {}
+  </script>
+  <script defer src="../site.js"></script>
+  <script defer src="chatbot.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="network" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 8-4 7m7-7 4 7M8 18h8"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M3 7Q3 4 6 4h12q3 0 3 3v8q0 3-3 3h-8l-6 3v-4q-1 0-1-2Z"/><path d="M8 10h8m-8 4h4"/></symbol>
+    <symbol id="language" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></symbol>
+    <symbol id="intent" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M8 10.5l2 2 3.5-4"/></symbol>
+    <symbol id="write" viewBox="0 0 24 24"><path d="M4 20h16M5 16l1-4L17 1l4 4L10 16Zm10-13 4 4"/></symbol>
+    <symbol id="verify" viewBox="0 0 24 24"><path d="m12 2 9 4v5q0 7-9 11-9-4-9-11V6Z"/><path d="m8.5 12 2.5 2.5 5-6"/></symbol>
+    <symbol id="reply" viewBox="0 0 24 24"><path d="m3 11 18-8-6 18-4-7Zm8 3L21 3"/></symbol>
+  </svg>
+  <header class="wrap masthead">
+    <a href="../index.html" class="brand" aria-label="Manu, home"><img src="../mark.svg" width="53" height="40" alt=""> Manu</a>
+    <nav id="menu" aria-label="Case study">
+      <a href="#architecture">Architecture</a>
+      <a href="#retrieval">Retrieval</a>
+      <a href="#verification">Verification</a>
+      <a href="#results">Results</a>
+    </nav>
+    <a class="cv" href="https://github.com/22075779/PPB">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+    <button type="button" class="theme icon-button" aria-label="Switch to dark mode" hidden>
+      <svg class="light-only" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.25A9.15 9.15 0 0 1 9.75 3.3 9 9 0 1 0 20.7 14.25Z"/></svg>
+      <svg class="dark-only" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19m0-14-1.4 1.4M6.4 17.6 5 19"/></svg>
+    </button>
+    <button class="toggle icon-button" aria-expanded="false" aria-controls="menu" aria-label="Open navigation" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></svg>
+    </button>
+  </header>
+  <main id="main" class="wrap">
+    <div class="opening">
+      <div>
+        <p class="eyebrow">AI engineering <span>·</span> Jul 2024 – Jun 2025</p>
+        <h1>Can a university chatbot <i>check its own answers?</i></h1>
+        <p class="lead">A student wants to study pollination. To recommend a subject, the chatbot needs to check what it covers and whether it’s part of the student’s diploma.</p>
+        <p>I led a team of four building a chatbot for Western Sydney University International College. It answered in English, Chinese and Vietnamese. One agent drafted the reply and another checked it.</p>
+        <div class="jump">
+          <a class="start" href="#architecture">Follow a question <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#results">See the results <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <img class="cover" src="handbook.svg" width="520" height="454" alt="">
+    </div>
+
+    <section id="architecture" aria-labelledby="architecture-title">
+      <p class="eyebrow">01 <span>/</span> Architecture</p>
+      <h2 id="architecture-title">From question to reply</h2>
+      <p class="intro-text">Both searches run in English. The language agent translates questions when needed. The green line on the left shows the reply returning to that same agent for translation back into the student’s language.</p>
+      <figure aria-labelledby="architecture-title">
+        <div class="blueprint">
+          <div class="map">
+            <p class="guide" hidden>Select a stage to see what happens there.</p>
+            <div class="flow" role="group" aria-label="Multi-agent architecture">
+              <button type="button" class="node student" data-step="question" disabled><svg aria-hidden="true"><use href="#chat"/></svg>Student question</button>
+              <b class="down" aria-hidden="true"></b>
+              <div class="junction">
+                <b class="return" aria-hidden="true"></b>
+                <button type="button" class="node" data-step="language" disabled><svg aria-hidden="true"><use href="#language"/></svg>Language agent</button>
+                <span class="side answer"><button type="button" class="node" data-step="answer" disabled><svg aria-hidden="true"><use href="#reply"/></svg>Reply</button></span>
+              </div>
+              <b class="down" aria-hidden="true"></b>
+              <div class="junction">
+                <button type="button" class="node intent" data-step="intent" disabled>
+                  <span><svg aria-hidden="true"><use href="#intent"/></svg>Intent classifier</span>
+                  <small>Spam, harmful intent, coherence</small>
+                </button>
+                <span class="side invalid">Invalid<br>Stop</span>
+              </div>
+              <b class="down valid"><span>Valid</span></b>
+              <p class="history">English question + up to 5 recent Q&amp;A pairs</p>
+              <b class="fork" aria-hidden="true"></b>
+              <div class="routes">
+                <button type="button" class="node" data-step="rag" disabled>
+                  <span><svg aria-hidden="true"><use href="#book"/></svg>RAG</span>
+                  <small>University documents</small>
+                </button>
+                <button type="button" class="node" data-step="graph" disabled>
+                  <span><svg aria-hidden="true"><use href="#network"/></svg>GraphRAG</span>
+                  <small>Course connections</small>
+                </button>
+              </div>
+              <b class="fork merge" aria-hidden="true"></b>
+              <button type="button" class="node" data-step="output" disabled><svg aria-hidden="true"><use href="#write"/></svg>Output agent</button>
+              <b class="down" aria-hidden="true"></b>
+              <button type="button" class="node" data-step="verifier" disabled><svg aria-hidden="true"><use href="#verify"/></svg>Verification agent</button>
+              <b class="down" aria-hidden="true"></b>
+              <div class="outcomes"><span>Grounded</span><span>Insufficient</span><span>Hallucinated</span></div>
+            </div>
+          </div>
+          <div class="inspector-slot">
+            <div class="inspector">
+              <button class="dismiss" aria-label="Close stage details" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+              <div class="stage-copy" aria-live="polite" aria-atomic="true">
+                <p class="eyebrow" id="step-number">The return path</p>
+                <h3 id="step-title">Back to the student</h3>
+                <p id="step-text">After verification, the language agent translates the reply back into the language the student used. Invalid questions skip retrieval and get a short message.</p>
+                <div class="example" hidden>
+                  <p class="eyebrow">Worked example</p>
+                  <p id="step-example"></p>
+                </div>
+              </div>
+              <div class="step-controls" hidden>
+                <button type="button" class="previous" aria-label="Previous stage"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button type="button" class="next">Next stage <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <dialog aria-label="Architecture stage"></dialog>
+        </div>
+        <figcaption>Adapted from Figure 2 of my June 2025 project report. This walkthrough uses scripted examples from a fictional Garden Ecology diploma.</figcaption>
+      </figure>
+    </section>
+
+    <section id="retrieval" aria-labelledby="retrieval-title">
+      <p class="eyebrow">02 <span>/</span> Retrieval</p>
+      <h2 id="retrieval-title">What does the handbook say?</h2>
+      <p class="intro-text">A subject description can tell you where a topic is taught. To see whether that subject belongs to your diploma, it helps to follow the connections in a knowledge graph.</p>
+      <div class="lab">
+        <div class="question">
+          <p id="topic-question" aria-live="polite">Which subject in Garden Ecology covers <em>pollination</em>?</p>
+          <div class="choices" id="topics" role="group" aria-label="Choose a topic for the example" hidden>
+            <button type="button" aria-pressed="true">Pollination</button>
+            <button type="button" aria-pressed="false">Bird surveys</button>
+            <button type="button" aria-pressed="false">Composting</button>
+          </div>
+        </div>
+        <div class="sources">
+          <div>
+            <h3><svg aria-hidden="true"><use href="#book"/></svg>Document RAG</h3>
+            <p>Retrieval-augmented generation (RAG) starts with a search. We combined keyword matches with passages similar in meaning to the question.</p>
+            <div class="excerpt">
+              <p class="eyebrow">Subject guide</p>
+              <p class="passage chosen"><b>Plant Biology</b> explores flower structure and <span>pollination by insects</span>.</p>
+              <p class="passage"><b>Field Ecology</b> introduces <span>bird surveys</span> and habitat mapping.</p>
+              <p class="passage"><b>Soil Science</b> covers nutrients, decomposition and <span>composting</span>.</p>
+            </div>
+          </div>
+          <div>
+            <h3><svg aria-hidden="true"><use href="#network"/></svg>GraphRAG</h3>
+            <p>GraphRAG adds a knowledge graph to the search. We looked up names in Neo4j, followed links to related records and retrieved relevant passages too.</p>
+            <div class="graph" role="img" aria-label="Garden Ecology links to three subjects. Plant Biology is linked to pollination.">
+              <svg viewBox="0 0 420 216" aria-hidden="true" preserveAspectRatio="none">
+                <path class="edge chosen" d="M210 31C210 70 72 45 72 98V183"/>
+                <path class="edge" d="M210 31V183"/>
+                <path class="edge" d="M210 31C210 70 348 45 348 98V183"/>
+              </svg>
+              <b class="degree">Garden Ecology</b>
+              <div class="branch chosen"><span>Plant Biology</span><small>Pollination</small></div>
+              <div class="branch"><span>Field Ecology</span><small>Bird surveys</small></div>
+              <div class="branch"><span>Soil Science</span><small>Composting</small></div>
+            </div>
+          </div>
+        </div>
+        <div class="draft">
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#write"/></svg>Combined draft</p>
+          <p id="draft-text" aria-live="polite">Plant Biology is part of the Garden Ecology diploma. It covers pollination by insects.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="verification" aria-labelledby="verification-title">
+      <p class="eyebrow">03 <span>/</span> Verification</p>
+      <h2 id="verification-title">Would you send that answer?</h2>
+      <p class="intro-text">Keep the draft fixed and change what the verifier can see. These examples show how each of its three verdicts affects the student’s reply.</p>
+      <div class="review">
+        <div>
+          <div class="choices" id="evidence" role="group" aria-label="Change the available evidence" hidden>
+            <button type="button" aria-pressed="true">Clear</button>
+            <button type="button" aria-pressed="false">Vague</button>
+            <button type="button" aria-pressed="false">Conflicting</button>
+          </div>
+          <p class="eyebrow">Draft answer</p>
+          <p id="fixed">Plant Biology is part of the Garden Ecology diploma. It covers pollination by insects.</p>
+          <p class="eyebrow">Available evidence</p>
+          <p id="source">The diploma includes Plant Biology. Its guide lists pollination by insects.</p>
+        </div>
+        <div class="decision" data-verdict="grounded" aria-live="polite" aria-atomic="true">
+          <h3 id="verdict">Grounded</h3>
+          <p id="reason">Both claims have support. The student receives the draft unchanged.</p>
+          <p class="eyebrow">The student sees</p>
+          <p id="sent">Plant Biology is part of the Garden Ecology diploma. It covers pollination by insects.</p>
+        </div>
+      </div>
+      <p class="observation">The most revealing case was “insufficient”. The prototype logged a warning and still sent the draft. Only a “hallucinated” verdict replaced it.</p>
+    </section>
+
+    <section id="results" aria-labelledby="results-title">
+      <p class="eyebrow">04 <span>/</span> Evaluation</p>
+      <h2 id="results-title">Did separate agents help?</h2>
+      <p class="intro-text">I compared the multi-agent chatbot with a single-agent baseline. Three language models scored the answers against reference answers, judging accuracy, unsupported claims, completeness and presentation.</p>
+      <figure class="results" aria-labelledby="results-title">
+        <div class="chart-head">
+          <div class="choices" id="sets" role="group" aria-label="Question set" hidden>
+            <button type="button" aria-pressed="true">General (26)</button>
+            <button type="button" aria-pressed="false">Course (10)</button>
+          </div>
+          <div class="legend"><span>Multi-agent</span><span>Single-agent</span></div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="chart">
+            <h3>26 general questions <span>Mean score out of 100</span></h3>
+            <div class="pair">
+              <p>Meta Llama 3 8B</p>
+              <div class="bars">
+                <p style="--score:76.92%"><span class="visually-hidden">Multi-agent </span>76.92</p>
+                <p style="--score:67.31%"><span class="visually-hidden">Single-agent </span>67.31</p>
+              </div>
+            </div>
+            <div class="pair">
+              <p>DeepSeek-R1</p>
+              <div class="bars">
+                <p style="--score:59.04%"><span class="visually-hidden">Multi-agent </span>59.04</p>
+                <p style="--score:52.50%"><span class="visually-hidden">Single-agent </span>52.50</p>
+              </div>
+            </div>
+            <div class="pair">
+              <p>Granite 3.2 8B Instruct</p>
+              <div class="bars">
+                <p style="--score:63.46%"><span class="visually-hidden">Multi-agent </span>63.46</p>
+                <p style="--score:59.81%"><span class="visually-hidden">Single-agent </span>59.81</p>
+              </div>
+            </div>
+            <p class="takeaway">All three judges gave the multi-agent system a higher average score. The two systems were almost tied on semantic similarity to the reference answers, scoring 85.70 and 85.57 respectively.</p>
+          </div>
+          <div class="chart">
+            <h3>10 course and subject questions <span>Mean score out of 100</span></h3>
+            <div class="pair">
+              <p>Meta Llama 3 8B</p>
+              <div class="bars">
+                <p style="--score:71.00%"><span class="visually-hidden">Multi-agent </span>71.00</p>
+                <p style="--score:49.00%"><span class="visually-hidden">Single-agent </span>49.00</p>
+              </div>
+            </div>
+            <div class="pair">
+              <p>DeepSeek-R1</p>
+              <div class="bars">
+                <p style="--score:58.50%"><span class="visually-hidden">Multi-agent </span>58.50</p>
+                <p style="--score:38.50%"><span class="visually-hidden">Single-agent </span>38.50</p>
+              </div>
+            </div>
+            <div class="pair">
+              <p>Granite 3.2 8B Instruct</p>
+              <div class="bars">
+                <p style="--score:64.50%"><span class="visually-hidden">Multi-agent </span>64.50</p>
+                <p style="--score:66.50%"><span class="visually-hidden">Single-agent </span>66.50</p>
+              </div>
+            </div>
+            <p class="takeaway">Llama and DeepSeek favoured the multi-agent system by 22 and 20 points. Granite favoured the single agent by 2 points. With ten questions, the choice of judge changes the story.</p>
+          </div>
+        </div>
+        <figcaption>Scores from Tables 1, 3 and 4 of my project report. A judge’s score is a rating out of 100. It doesn’t tell us how many questions the chatbot answered correctly.</figcaption>
+      </figure>
+      <p class="observation">These small tests compared whole systems. They can’t tell us how much the verification agent helped on its own.</p>
+      <details class="method">
+        <summary>What we know about the baseline</summary>
+        <p>My report describes a single agent with access to both retrieval methods. The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/test_function.py#L149-L185">public evaluation script</a> can also generate baseline answers by asking a model directly. The script alone can’t establish which setting produced the reported scores.</p>
+      </details>
+    </section>
+
+    <section id="engineering" aria-labelledby="engineering-title">
+      <p class="eyebrow">05 <span>/</span> Engineering notes</p>
+      <h2 id="engineering-title">What I’d change next</h2>
+      <p class="intro-text">I’d make sure the verifier always gets the original passages and graph links. Then I’d test the same questions with verification switched on and off, counting how often it catches a wrong answer or blocks a good one.</p>
+      <div class="notes">
+        <div>
+          <h3>Keep the evidence with the draft</h3>
+          <p>In the public prototype, the <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/Graph.py#L286-L301">graph pipeline</a> returns answer text. The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/RAG.py#L48-L53">document pipeline</a> stores passages in a field called <code>documents</code>. The <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/MAS_main.py#L518-L583">code assembling the verifier’s input</a> looks for other fields, so the verifier can miss the sources behind a draft.</p>
+        </div>
+        <div>
+          <h3>Make missing evidence visible</h3>
+          <p>When the evidence is too thin, I’d tell the student what’s missing and point them to the relevant handbook entry. I’d also change the <a href="https://github.com/22075779/PPB/blob/f7ba4cdfb273cb51fea408f90cc293cffa0791a8/MAS_project/MAS_main.py#L347-L380">verification logic</a> so a failed check can’t count as support.</p>
+        </div>
+      </div>
+      <details class="method">
+        <summary>Data, models and separate experiments</summary>
+        <p>We used Scrapy to collect university handbook pages and prepared college guides and PDFs for search. We split the material into passages, combined FAISS vector search with BM25 keyword search, removed duplicates and graded the matches for relevance.</p>
+        <p>We used LangChain and LangGraph to coordinate the workflow, Qwen2.5 through Ollama for the agents, and Neo4j to search the knowledge graph. The graph pipeline could rewrite a follow-up like “What does it cover?” using the preceding conversation.</p>
+        <p>We also experimented with adapting a Qwen model to university text using low-rank adaptation (LoRA), and built a voice prototype with Whisper and text-to-speech. The comparison above focused on the text chatbot and excluded these experiments.</p>
+      </details>
+      <div class="credits">
+        <p>This was my Master of Data Science work-integrated learning project at Western Sydney University International College. I led a team of four under the supervision of <a href="https://researchers.westernsydney.edu.au/en/persons/yi-guo/">Associate Professor Yi Guo</a>.</p>
+        <a class="inline-link" href="https://github.com/22075779/PPB">Team repository <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="../index.html#multilingual-qa"><svg aria-hidden="true"><use href="#arrow"/></svg>Back to Manu’s profile</a>
+    <a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+</body>
+</html>
